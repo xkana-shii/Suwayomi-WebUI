@@ -48,6 +48,15 @@ Thus, there is no need to manually download any builds unless you want to host t
     - Create your own themes
     - Dynamic theme on manga pages
 
+## Fork additions
+
+This fork follows upstream Suwayomi-WebUI (currently merged up to upstream `fa1a4900`) and adds the WebUI side of the
+fork features: nested/smart/hidden category tabs and subcategory chips, scanlator merge and blacklist dialogs,
+coloured bookmarks and filters, unified tracker editing, preferred tracker and metadata autofill, and a MangaBaka
+tracker entry. It needs the matching fork server. Documentation lives in the server repository:
+[FORK_FEATURE_INVENTORY.md](https://github.com/xkana-shii/Suwayomi-Server/blob/main/docs/fork-integration/FORK_FEATURE_INVENTORY.md),
+[UPSTREAM_INTEGRATION_REPORT.md](https://github.com/xkana-shii/Suwayomi-Server/blob/main/docs/fork-integration/UPSTREAM_INTEGRATION_REPORT.md).
+
 ## Preview
 
 An ongoing changelog of all relevant changes since the last stable release can be found [here](https://github.com/Suwayomi/Suwayomi-WebUI/blob/master/CHANGELOG.md)
