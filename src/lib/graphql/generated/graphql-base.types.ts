@@ -59,6 +59,7 @@ export type ApplyMetadataMatchPayload = {
 };
 
 export enum AuthMode {
+    /** @deprecated Please switch to another AuthMode */
     BasicAuth = 'BASIC_AUTH',
     None = 'NONE',
     SimpleLogin = 'SIMPLE_LOGIN',
@@ -841,6 +842,8 @@ export type DownloadStatus = {
 export type DownloadType = {
     __typename?: 'DownloadType';
     chapter: ChapterType;
+    /** Error message from the last failed download attempt. Only set when state is ERROR. */
+    errorMessage?: Maybe<Scalars['String']['output']>;
     manga: MangaType;
     position: Scalars['Int']['output'];
     progress: Scalars['Float']['output'];

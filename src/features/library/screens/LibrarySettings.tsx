@@ -141,6 +141,7 @@ export function LibrarySettings() {
         GET_CATEGORIES_SETTINGS,
     );
     const serverSettings = requestManager.useGetServerSettings();
+    const userSettings = requestManager.useGetUserSettings();
     const {
         settings,
         loading: areMetadataServerSettingsLoading,
@@ -177,12 +178,13 @@ export function LibrarySettings() {
     // -1 for the DEFAULT category
     const categoryCount = (categories.data?.categories.nodes.length ?? 1) - 1;
 
-    const loading = serverSettings.loading || areMetadataServerSettingsLoading || categories.loading;
+    const loading =
+        serverSettings.loading || areMetadataServerSettingsLoading || categories.loading || userSettings.loading;
     if (loading) {
         return <LoadingPlaceholder />;
     }
 
-    const error = serverSettings.error ?? metadataServerSettingsError ?? categories.error;
+    const error = serverSettings.error ?? metadataServerSettingsError ?? categories.error ?? userSettings.error;
     if (error) {
         return (
             <EmptyView
@@ -203,6 +205,12 @@ export function LibrarySettings() {
 
                     if (categories.error) {
                         categories.refetch().catch(defaultPromiseErrorHandler('LibrarySettings::refetchCategories'));
+                    }
+
+                    if (userSettings.error) {
+                        userSettings
+                            .refetch()
+                            .catch(defaultPromiseErrorHandler('LibrarySettings::refetchUserSettings'));
                     }
                 }}
             />
@@ -473,6 +481,7 @@ export function LibrarySettings() {
 
             <GlobalUpdateSettings
                 serverSettings={serverSettings.data!.settings}
+                userSettings={userSettings.data!.userSettings}
                 categories={categories.data!.categories.nodes}
             />
 

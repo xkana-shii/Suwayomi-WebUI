@@ -37,5 +37,5 @@ export const BACKUP_FLAGS_BY_GROUP: Record<BackupFlagGroup, BackupFlag[]> = {
         'includeHistory',
         'includeCategories',
     ],
-    [BackupFlagGroup.SETTINGS]: ['includeClientData', 'includeServerSettings', 'includeUserSettings'],
+    [BackupFlagGroup.SETTINGS]: ['includeClientData', 'includeUserSettings', 'includeServerSettings'],
 };

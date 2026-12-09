@@ -91,7 +91,7 @@ export function Library() {
         (category) =>
             categoryTree.parentOf(category.id) === null &&
             (showHiddenCategories || !category.hidden) &&
-            (category.id !== 0 || (category.id === 0 && category.mangas.totalCount)),
+            (!category.isDefaultCategory || category.mangas.totalCount > 0),
     );
     const tabs = tabsData ?? STABLE_EMPTY_ARRAY;
 

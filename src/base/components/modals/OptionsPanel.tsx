@@ -28,9 +28,9 @@ export const OptionsPanel: React.FC<IProps> = ({ open, onClose, children, minHei
                     maxWidth: 600,
                     marginLeft: 'auto',
                     marginRight: 'auto',
-                    minHeight,
                     borderRadius: 16,
                 },
+                style: { minHeight },
             },
         }}
     >

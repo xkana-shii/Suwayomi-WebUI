@@ -76,13 +76,10 @@ export function CategorySettings() {
         ComponentProps<typeof CategorySettingsCard>['category'] | null
     >(null);
 
-    const categories = useMemo(() => {
-        const res = [...(data?.categories.nodes ?? [])];
-        if (res.length > 0 && res[0].name === 'Default') {
-            res.shift();
-        }
-        return res;
-    }, [data]);
+    const categories = useMemo(
+        () => (data?.categories.nodes ?? []).filter((category) => !category.isDefaultCategory),
+        [data],
+    );
 
     // fork (Komikku port): nested categories, shown depth first
     const tree = useMemo(() => new CategoryTree(categories), [categories]);
