@@ -1475,6 +1475,7 @@ msgstr "Could not save theme changes"
 msgid "Could not search source"
 msgstr "Could not search source"
 
+#: src/App.tsx
 #: src/features/settings/screens/About.tsx
 msgid "Could not send shutdown command"
 msgstr "Could not send shutdown command"
@@ -4299,10 +4300,16 @@ msgstr "Shows a dialog in case the version of the server has changed"
 msgid "Shows one release per chapter number: the scanlator of a matching range rule, else the first scanlator in the order below. Hidden duplicates are never deleted."
 msgstr "Shows one release per chapter number: the scanlator of a matching range rule, else the first scanlator in the order below. Hidden duplicates are never deleted."
 
+#: src/features/authentication/components/SplashScreen.tsx
 #: src/features/settings/screens/About.tsx
 msgid "Shut down server"
 msgstr "Shut down server"
 
+#: src/features/authentication/components/SplashScreen.tsx
+msgid "Shut down the server?"
+msgstr "Shut down the server?"
+
+#: src/App.tsx
 #: src/features/settings/screens/About.tsx
 msgid "Shutdown command sent. The server should stop shortly."
 msgstr "Shutdown command sent. The server should stop shortly."
@@ -4689,6 +4696,10 @@ msgid "The previous chapter has a different scanlator than the current one.\n"
 msgstr "The previous chapter has a different scanlator than the current one.\n"
 "Previous: {nextScanlator}\n"
 "Current: {currentScanlator}"
+
+#: src/features/authentication/components/SplashScreen.tsx
+msgid "The server stops and has to be started again manually."
+msgstr "The server stops and has to be started again manually."
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "The theme name must be unique and has a limit of 16 characters"

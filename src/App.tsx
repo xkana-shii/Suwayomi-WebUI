@@ -38,6 +38,9 @@ import { useLingui } from '@lingui/react/macro';
 import { TypographyMaxLines } from '@/base/components/texts/TypographyMaxLines.tsx';
 import Stack from '@mui/material/Stack';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
+import { Notifications } from '@/base/notification/Notifications.ts';
+import { requestManager } from '@/lib/requests/RequestManager.ts';
+import { SHUTDOWN_SERVER } from '@/lib/graphql/server/ServerInfoMutation.ts';
 
 const { Browse } = loadable(() => import('@/features/browse/screens/Browse.tsx'), lazyLoadFallback);
 const { DownloadQueue } = loadable(() => import('@/features/downloads/screens/DownloadQueue.tsx'), lazyLoadFallback);
@@ -151,6 +154,21 @@ const InitializeGuard = ({ children }: PropsWithChildren) => {
 
         return (
             <SplashScreen
+                onShutdown={
+                    error
+                        ? async () => {
+                              try {
+                                  await requestManager.graphQLClient.client.mutate({
+                                      mutation: SHUTDOWN_SERVER,
+                                      variables: { input: {} },
+                                  });
+                                  Notifications.info(t`Shutdown command sent. The server should stop shortly.`);
+                              } catch (e) {
+                                  Notifications.error(t`Could not send shutdown command`, getErrorMessage(e));
+                              }
+                          }
+                        : undefined
+                }
                 message={
                     <Stack sx={{ pt: 4, alignItems: 'center' }}>
                         <TypographyMaxLines>{!!message && t(message)}</TypographyMaxLines>
