@@ -87,6 +87,21 @@ export type GetRestoreStatusQuery = {
     } | null;
 };
 
+export type GetKeptBackupDataQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetKeptBackupDataQuery = {
+    __typename: 'Query';
+    keptBackupData: {
+        __typename: 'KeptBackupData';
+        syncItemCount: number;
+        mangaCount: number;
+        extensionStores: Array<{ __typename: 'KeptExtensionStore'; name: string; indexUrl: string }>;
+        savedSearches: Array<{ __typename: 'KeptSavedSearch'; name: string; sourceId: string }>;
+        sourceCategories: Array<{ __typename: 'KeptSourceCategory'; name: string; sourceIds: Array<string> }>;
+        feeds: Array<{ __typename: 'KeptFeed'; sourceId: string; global: boolean; savedSearchName: string | null }>;
+    };
+};
+
 export type CategoryMetaFieldsFragment = {
     __typename: 'CategoryMetaType';
     categoryId: number;

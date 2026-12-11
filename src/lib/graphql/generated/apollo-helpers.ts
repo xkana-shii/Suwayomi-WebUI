@@ -863,6 +863,45 @@ export type JvmInfoFieldPolicy = {
     vmVendor?: FieldPolicy<any> | FieldReadFunction<any>;
     vmVersion?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type KeptBackupDataKeySpecifier = (
+    | 'extensionStores'
+    | 'feeds'
+    | 'mangaCount'
+    | 'savedSearches'
+    | 'sourceCategories'
+    | 'syncItemCount'
+    | KeptBackupDataKeySpecifier
+)[];
+export type KeptBackupDataFieldPolicy = {
+    extensionStores?: FieldPolicy<any> | FieldReadFunction<any>;
+    feeds?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    savedSearches?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceCategories?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncItemCount?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type KeptExtensionStoreKeySpecifier = ('indexUrl' | 'name' | KeptExtensionStoreKeySpecifier)[];
+export type KeptExtensionStoreFieldPolicy = {
+    indexUrl?: FieldPolicy<any> | FieldReadFunction<any>;
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type KeptFeedKeySpecifier = ('global' | 'savedSearchName' | 'sourceId' | KeptFeedKeySpecifier)[];
+export type KeptFeedFieldPolicy = {
+    global?: FieldPolicy<any> | FieldReadFunction<any>;
+    savedSearchName?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type KeptSavedSearchKeySpecifier = ('name' | 'query' | 'sourceId' | KeptSavedSearchKeySpecifier)[];
+export type KeptSavedSearchFieldPolicy = {
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+    query?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type KeptSourceCategoryKeySpecifier = ('name' | 'sourceIds' | KeptSourceCategoryKeySpecifier)[];
+export type KeptSourceCategoryFieldPolicy = {
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceIds?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type KoSyncConnectPayloadKeySpecifier = (
     | 'clientMutationId'
     | 'message'
@@ -1733,6 +1772,7 @@ export type QueryKeySpecifier = (
     | 'extensionStores'
     | 'extensions'
     | 'getWebUIUpdateStatus'
+    | 'keptBackupData'
     | 'koSyncStatus'
     | 'lastSyncStatus'
     | 'lastUpdateTimestamp'
@@ -1775,6 +1815,7 @@ export type QueryFieldPolicy = {
     extensionStores?: FieldPolicy<any> | FieldReadFunction<any>;
     extensions?: FieldPolicy<any> | FieldReadFunction<any>;
     getWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
+    keptBackupData?: FieldPolicy<any> | FieldReadFunction<any>;
     koSyncStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     lastSyncStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     lastUpdateTimestamp?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3686,6 +3727,26 @@ export type StrictTypedTypePolicies = {
     JvmInfo?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | JvmInfoKeySpecifier | (() => undefined | JvmInfoKeySpecifier);
         fields?: JvmInfoFieldPolicy;
+    };
+    KeptBackupData?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | KeptBackupDataKeySpecifier | (() => undefined | KeptBackupDataKeySpecifier);
+        fields?: KeptBackupDataFieldPolicy;
+    };
+    KeptExtensionStore?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | KeptExtensionStoreKeySpecifier | (() => undefined | KeptExtensionStoreKeySpecifier);
+        fields?: KeptExtensionStoreFieldPolicy;
+    };
+    KeptFeed?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | KeptFeedKeySpecifier | (() => undefined | KeptFeedKeySpecifier);
+        fields?: KeptFeedFieldPolicy;
+    };
+    KeptSavedSearch?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | KeptSavedSearchKeySpecifier | (() => undefined | KeptSavedSearchKeySpecifier);
+        fields?: KeptSavedSearchFieldPolicy;
+    };
+    KeptSourceCategory?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | KeptSourceCategoryKeySpecifier | (() => undefined | KeptSourceCategoryKeySpecifier);
+        fields?: KeptSourceCategoryFieldPolicy;
     };
     KoSyncConnectPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | KoSyncConnectPayloadKeySpecifier | (() => undefined | KoSyncConnectPayloadKeySpecifier);

@@ -29,6 +29,7 @@ import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts'
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { BackupFlagInclusionDialog } from '@/features/backup/component/BackupFlagInclusionDialog.tsx';
+import { KeptBackupDataList } from '@/features/backup/component/KeptBackupDataList.tsx';
 import {
     BackupValidationDialog,
     type BackupValidationDialogResult,
@@ -399,6 +400,7 @@ export function Backup() {
                         handleUpdate={(ttl: number) => updateSetting('backupTTL', ttl)}
                     />
                 </List>
+                <KeptBackupDataList />
             </List>
             <input ref={mergedInputRef} type="file" style={{ display: 'none' }} />
         </>

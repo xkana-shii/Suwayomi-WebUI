@@ -1985,6 +1985,10 @@ msgstr "Entries in excluded categories will not be downloaded even if they are a
 msgid "Entries in excluded categories will not be updated even if they are also in included categories"
 msgstr "Entries in excluded categories will not be updated even if they are also in included categories"
 
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Entries with merged or extra metadata"
+msgstr "Entries with merged or extra metadata"
+
 #. placeholder {0}: entry.mangaTitle
 #. placeholder {1}: entry.mangaId
 #. placeholder {2}: entry.sourceId
@@ -2075,6 +2079,10 @@ msgstr "Extension info"
 msgid "Extension installed"
 msgstr "Extension installed"
 
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Extension repositories"
+msgstr "Extension repositories"
+
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Extension stores"
@@ -2151,6 +2159,10 @@ msgstr "Features and changes in this version might not be completely ready yet a
 "Make sure that you have automatic backups enabled to prevent loss of your library!\n"
 "\n"
 "After changing this setting go to the \"About\" page and check for a webUI update and install it"
+
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Feeds"
+msgstr "Feeds"
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Feel free to translate the project on Weblate (<0>WebUI</0> and <1>Server</1>)"
@@ -2671,6 +2683,10 @@ msgstr "Keep remote"
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Keep screen on"
 msgstr "Keep screen on"
+
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Kept from other apps"
+msgstr "Kept from other apps"
 
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Keybinds"
@@ -3470,6 +3486,10 @@ msgstr "Original size"
 msgid "Other"
 msgstr "Other"
 
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Other synced items"
+msgstr "Other synced items"
+
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Overlay"
 msgstr "Overlay"
@@ -3817,6 +3837,10 @@ msgstr "Restore"
 msgid "Restore Backup"
 msgstr "Restore Backup"
 
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Restored from a backup of another app (e.g. Komikku). Suwayomi doesn't use this data, but keeps it and writes it back into backups and sync."
+msgstr "Restored from a backup of another app (e.g. Komikku). Suwayomi doesn't use this data, but keeps it and writes it back into backups and sync."
+
 #: src/features/settings/Settings.constants.ts
 msgid "Restoring"
 msgstr "Restoring"
@@ -3887,6 +3911,10 @@ msgstr "Save dynamic color theme"
 #: src/features/source/browse/components/SourceOptions.tsx
 msgid "Save search"
 msgstr "Save search"
+
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Saved searches"
+msgstr "Saved searches"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Saved theme changes"
@@ -4368,6 +4396,10 @@ msgstr "Sort"
 #: src/features/source/browse/screens/SourceMangas.tsx
 msgid "Source"
 msgstr "Source"
+
+#: src/features/backup/component/KeptBackupDataList.tsx
+msgid "Source categories"
+msgstr "Source categories"
 
 #: src/features/source/configuration/screens/SourceConfigure.tsx
 msgid "Source Configuration"

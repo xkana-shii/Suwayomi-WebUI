@@ -31,3 +31,30 @@ export const GET_RESTORE_STATUS = gql`
         }
     }
 `;
+
+// fork: Komikku data restores keep without applying it
+export const GET_KEPT_BACKUP_DATA = gql`
+    query GET_KEPT_BACKUP_DATA {
+        keptBackupData {
+            extensionStores {
+                name
+                indexUrl
+            }
+            savedSearches {
+                name
+                sourceId
+            }
+            sourceCategories {
+                name
+                sourceIds
+            }
+            feeds {
+                sourceId
+                global
+                savedSearchName
+            }
+            syncItemCount
+            mangaCount
+        }
+    }
+`;

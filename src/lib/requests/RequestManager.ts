@@ -94,6 +94,8 @@ import type {
     GetMangaToMigrateToFetchMutationVariables,
     GetMigratableSourcesQuery,
     GetMigratableSourcesQueryVariables,
+    GetKeptBackupDataQuery,
+    GetKeptBackupDataQueryVariables,
     GetRestoreStatusQuery,
     GetRestoreStatusQueryVariables,
     GetServerSettingsQuery,
@@ -350,7 +352,7 @@ import {
     INSTALL_MISSING_EXTENSIONS_FROM_BACKUP,
     RESTORE_BACKUP,
 } from '@/lib/graphql/backup/BackupMutation.ts';
-import { GET_RESTORE_STATUS, VALIDATE_BACKUP } from '@/lib/graphql/backup/BackupQuery.ts';
+import { GET_KEPT_BACKUP_DATA, GET_RESTORE_STATUS, VALIDATE_BACKUP } from '@/lib/graphql/backup/BackupQuery.ts';
 import { DOWNLOAD_STATUS_SUBSCRIPTION } from '@/lib/graphql/download/DownloaderSubscription.ts';
 import { UPDATER_SUBSCRIPTION } from '@/lib/graphql/updater/UpdaterSubscription.ts';
 import { GET_SERVER_SETTINGS } from '@/lib/graphql/settings/SettingsQuery.ts';
@@ -3541,6 +3543,12 @@ export class RequestManager {
         options?: QueryHookOptions<GetRestoreStatusQuery, GetRestoreStatusQueryVariables>,
     ): AbortableApolloUseQueryResponse<GetRestoreStatusQuery, GetRestoreStatusQueryVariables> {
         return this.doRequest(GQLMethod.USE_QUERY, GET_RESTORE_STATUS, { id }, options);
+    }
+
+    public useGetKeptBackupData(
+        options?: QueryHookOptions<GetKeptBackupDataQuery, GetKeptBackupDataQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetKeptBackupDataQuery, GetKeptBackupDataQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_KEPT_BACKUP_DATA, {}, options);
     }
 
     public startDownloads(

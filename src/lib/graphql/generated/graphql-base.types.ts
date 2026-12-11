@@ -1291,6 +1291,42 @@ export type JvmInfo = {
     vmVersion: Scalars['String']['output'];
 };
 
+export type KeptBackupData = {
+    __typename?: 'KeptBackupData';
+    extensionStores: Array<KeptExtensionStore>;
+    feeds: Array<KeptFeed>;
+    mangaCount: Scalars['Int']['output'];
+    savedSearches: Array<KeptSavedSearch>;
+    sourceCategories: Array<KeptSourceCategory>;
+    syncItemCount: Scalars['Int']['output'];
+};
+
+export type KeptExtensionStore = {
+    __typename?: 'KeptExtensionStore';
+    indexUrl: Scalars['String']['output'];
+    name: Scalars['String']['output'];
+};
+
+export type KeptFeed = {
+    __typename?: 'KeptFeed';
+    global: Scalars['Boolean']['output'];
+    savedSearchName?: Maybe<Scalars['String']['output']>;
+    sourceId: Scalars['LongString']['output'];
+};
+
+export type KeptSavedSearch = {
+    __typename?: 'KeptSavedSearch';
+    name: Scalars['String']['output'];
+    query: Scalars['String']['output'];
+    sourceId: Scalars['LongString']['output'];
+};
+
+export type KeptSourceCategory = {
+    __typename?: 'KeptSourceCategory';
+    name: Scalars['String']['output'];
+    sourceIds: Array<Scalars['LongString']['output']>;
+};
+
 export type KoSyncConnectPayload = {
     __typename?: 'KoSyncConnectPayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
@@ -2725,6 +2761,7 @@ export type Query = {
     extensionStores: ExtensionStoreNodeList;
     extensions: ExtensionNodeList;
     getWebUIUpdateStatus: WebUiUpdateStatus;
+    keptBackupData: KeptBackupData;
     koSyncStatus: KoSyncStatusPayload;
     lastSyncStatus?: Maybe<SyncStatus>;
     lastUpdateTimestamp: LastUpdateTimestampPayload;
