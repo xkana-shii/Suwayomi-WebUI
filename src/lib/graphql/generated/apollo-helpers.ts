@@ -1255,6 +1255,7 @@ export type MutationKeySpecifier = (
     | 'fetchTrack'
     | 'installExternalExtension'
     | 'installMissingExtensionsFromBackup'
+    | 'installMissingExtensionsFromLibrary'
     | 'login'
     | 'loginTrackerCredentials'
     | 'loginTrackerOAuth'
@@ -1361,6 +1362,7 @@ export type MutationFieldPolicy = {
     fetchTrack?: FieldPolicy<any> | FieldReadFunction<any>;
     installExternalExtension?: FieldPolicy<any> | FieldReadFunction<any>;
     installMissingExtensionsFromBackup?: FieldPolicy<any> | FieldReadFunction<any>;
+    installMissingExtensionsFromLibrary?: FieldPolicy<any> | FieldReadFunction<any>;
     login?: FieldPolicy<any> | FieldReadFunction<any>;
     loginTrackerCredentials?: FieldPolicy<any> | FieldReadFunction<any>;
     loginTrackerOAuth?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1686,6 +1688,7 @@ export type PartialUserSettingsTypeKeySpecifier = (
     | 'syncDataHistory'
     | 'syncDataManga'
     | 'syncDataTracking'
+    | 'syncDataUserSettings'
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
@@ -1721,6 +1724,7 @@ export type PartialUserSettingsTypeFieldPolicy = {
     syncDataHistory?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataManga?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataTracking?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncDataUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3175,6 +3179,7 @@ export type UserSettingsKeySpecifier = (
     | 'syncDataHistory'
     | 'syncDataManga'
     | 'syncDataTracking'
+    | 'syncDataUserSettings'
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
@@ -3210,6 +3215,7 @@ export type UserSettingsFieldPolicy = {
     syncDataHistory?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataManga?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataTracking?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncDataUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3244,6 +3250,7 @@ export type UserSettingsTypeKeySpecifier = (
     | 'syncDataHistory'
     | 'syncDataManga'
     | 'syncDataTracking'
+    | 'syncDataUserSettings'
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
@@ -3279,6 +3286,7 @@ export type UserSettingsTypeFieldPolicy = {
     syncDataHistory?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataManga?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataTracking?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncDataUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;

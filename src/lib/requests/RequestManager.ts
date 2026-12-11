@@ -116,6 +116,8 @@ import type {
     InstallExternalExtensionMutationVariables,
     InstallMissingExtensionsFromBackupMutation,
     InstallMissingExtensionsFromBackupMutationVariables,
+    InstallMissingExtensionsFromLibraryMutation,
+    InstallMissingExtensionsFromLibraryMutationVariables,
     KoSyncLoginMutation,
     KoSyncLoginMutationVariables,
     KoSyncLogoutMutation,
@@ -350,6 +352,7 @@ import { CustomCache } from '@/lib/storage/CustomCache.ts';
 import {
     CREATE_BACKUP,
     INSTALL_MISSING_EXTENSIONS_FROM_BACKUP,
+    INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY,
     RESTORE_BACKUP,
 } from '@/lib/graphql/backup/BackupMutation.ts';
 import { GET_KEPT_BACKUP_DATA, GET_RESTORE_STATUS, VALIDATE_BACKUP } from '@/lib/graphql/backup/BackupQuery.ts';
@@ -3529,6 +3532,18 @@ export class RequestManager {
             InstallMissingExtensionsFromBackupMutation,
             InstallMissingExtensionsFromBackupMutationVariables
         >(GQLMethod.MUTATION, INSTALL_MISSING_EXTENSIONS_FROM_BACKUP, { backup }, options);
+    }
+
+    public installMissingExtensionsFromLibrary(
+        options?: MutationOptions<
+            InstallMissingExtensionsFromLibraryMutation,
+            InstallMissingExtensionsFromLibraryMutationVariables
+        >,
+    ): AbortableApolloMutationResponse<InstallMissingExtensionsFromLibraryMutation> {
+        return this.doRequest<
+            InstallMissingExtensionsFromLibraryMutation,
+            InstallMissingExtensionsFromLibraryMutationVariables
+        >(GQLMethod.MUTATION, INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY, undefined, options);
     }
 
     public validateBackupFile(

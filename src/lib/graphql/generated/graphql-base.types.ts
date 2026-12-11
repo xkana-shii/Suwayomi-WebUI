@@ -1265,6 +1265,10 @@ export type InstallMissingExtensionsFromBackupSource = {
     name: Scalars['String']['output'];
 };
 
+export type InstallMissingExtensionsFromLibraryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type IntFilterInput = {
     distinctFrom?: InputMaybe<Scalars['Int']['input']>;
     distinctFromAll?: InputMaybe<Array<Scalars['Int']['input']>>;
@@ -1786,6 +1790,7 @@ export type Mutation = {
     fetchTrack: FetchTrackPayload;
     installExternalExtension?: Maybe<InstallExternalExtensionPayload>;
     installMissingExtensionsFromBackup: InstallMissingExtensionsFromBackupPayload;
+    installMissingExtensionsFromLibrary: InstallMissingExtensionsFromBackupPayload;
     login: LoginPayload;
     loginTrackerCredentials: LoginTrackerCredentialsPayload;
     loginTrackerOAuth: LoginTrackerOAuthPayload;
@@ -2012,6 +2017,10 @@ export type MutationInstallExternalExtensionArgs = {
 
 export type MutationInstallMissingExtensionsFromBackupArgs = {
     input: InstallMissingExtensionsFromBackupInput;
+};
+
+export type MutationInstallMissingExtensionsFromLibraryArgs = {
+    input: InstallMissingExtensionsFromLibraryInput;
 };
 
 export type MutationLoginArgs = {
@@ -2649,6 +2658,7 @@ export type PartialUserSettingsType = UserSettings & {
     syncDataHistory?: Maybe<Scalars['Boolean']['output']>;
     syncDataManga?: Maybe<Scalars['Boolean']['output']>;
     syncDataTracking?: Maybe<Scalars['Boolean']['output']>;
+    syncDataUserSettings?: Maybe<Scalars['Boolean']['output']>;
     syncInterval?: Maybe<Scalars['Duration']['output']>;
     syncYomiApiKey?: Maybe<Scalars['String']['output']>;
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
@@ -2684,6 +2694,7 @@ export type PartialUserSettingsTypeInput = {
     syncDataHistory?: InputMaybe<Scalars['Boolean']['input']>;
     syncDataManga?: InputMaybe<Scalars['Boolean']['input']>;
     syncDataTracking?: InputMaybe<Scalars['Boolean']['input']>;
+    syncDataUserSettings?: InputMaybe<Scalars['Boolean']['input']>;
     syncInterval?: InputMaybe<Scalars['Duration']['input']>;
     syncYomiApiKey?: InputMaybe<Scalars['String']['input']>;
     syncYomiEnabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -4724,6 +4735,7 @@ export type UserSettings = {
     syncDataHistory?: Maybe<Scalars['Boolean']['output']>;
     syncDataManga?: Maybe<Scalars['Boolean']['output']>;
     syncDataTracking?: Maybe<Scalars['Boolean']['output']>;
+    syncDataUserSettings?: Maybe<Scalars['Boolean']['output']>;
     syncInterval?: Maybe<Scalars['Duration']['output']>;
     syncYomiApiKey?: Maybe<Scalars['String']['output']>;
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
@@ -4760,6 +4772,7 @@ export type UserSettingsType = UserSettings & {
     syncDataHistory: Scalars['Boolean']['output'];
     syncDataManga: Scalars['Boolean']['output'];
     syncDataTracking: Scalars['Boolean']['output'];
+    syncDataUserSettings: Scalars['Boolean']['output'];
     syncInterval: Scalars['Duration']['output'];
     syncYomiApiKey: Scalars['String']['output'];
     syncYomiEnabled: Scalars['Boolean']['output'];

@@ -1340,6 +1340,10 @@ msgstr "Could not fetch sources"
 msgid "Could not find source. Check your installed extensions."
 msgstr "Could not find source. Check your installed extensions."
 
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Could not install missing extensions"
+msgstr "Could not install missing extensions"
+
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Could not install the extension"
 msgstr "Could not install the extension"
@@ -2589,6 +2593,14 @@ msgstr "Install all"
 msgid "Install external extension"
 msgstr "Install external extension"
 
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Install missing extensions"
+msgstr "Install missing extensions"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Install the extensions for library entries whose source is not installed"
+msgstr "Install the extensions for library entries whose source is not installed"
+
 #: src/features/extension/Extensions.constants.ts
 msgid "Installed"
 msgstr "Installed"
@@ -2602,6 +2614,7 @@ msgid "Installing extension file…"
 msgstr "Installing extension file…"
 
 #: src/features/backup/screens/Backup.tsx
+#: src/features/settings/screens/ServerSettings.tsx
 msgid "Installing missing extensions…"
 msgstr "Installing missing extensions…"
 
@@ -3106,6 +3119,7 @@ msgid "Misc"
 msgstr "Misc"
 
 #: src/features/backup/screens/Backup.tsx
+#: src/features/settings/screens/ServerSettings.tsx
 msgid "Missing extensions installed."
 msgstr "Missing extensions installed."
 
@@ -3245,6 +3259,7 @@ msgid "No match found"
 msgstr "No match found"
 
 #: src/features/backup/screens/Backup.tsx
+#: src/features/settings/screens/ServerSettings.tsx
 msgid "No missing extensions needed installation."
 msgstr "No missing extensions needed installation."
 
@@ -4375,6 +4390,7 @@ msgid "SOCKS version"
 msgstr "SOCKS version"
 
 #: src/features/backup/screens/Backup.tsx
+#: src/features/settings/screens/ServerSettings.tsx
 msgid "Some missing extensions could not be installed."
 msgstr "Some missing extensions could not be installed."
 

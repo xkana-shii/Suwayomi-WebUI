@@ -29,7 +29,7 @@ import {
 import type { MetadataUpdateSettings } from '@/features/app-updates/AppUpdateChecker.types.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
-import type { PartialSettingsTypeInput, PartialUserSettingsType } from '@/lib/graphql/generated/graphql-base.types.ts';
+import type { PartialUserSettingsType } from '@/lib/graphql/generated/graphql-base.types.ts';
 import {
     AuthMode,
     CbzMediaType,
@@ -75,16 +75,17 @@ const convertSyncDataToBackupFlags = (settings: UserSettingsType): BackupFlagInc
     includeHistory: settings.syncDataHistory,
     includeTracking: settings.syncDataTracking,
     includeClientData: false,
-    includeUserSettings: false,
+    includeUserSettings: settings.syncDataUserSettings,
     includeServerSettings: false,
 });
 
-const convertBackupFlagsToSyncData = (flags: BackupFlagInclusionState): PartialSettingsTypeInput => ({
+const convertBackupFlagsToSyncData = (flags: BackupFlagInclusionState): PartialUserSettingsType => ({
     syncDataManga: flags.includeManga,
     syncDataChapters: flags.includeChapters,
     syncDataCategories: flags.includeCategories,
     syncDataHistory: flags.includeHistory,
     syncDataTracking: flags.includeTracking,
+    syncDataUserSettings: flags.includeUserSettings,
 });
 
 const getLogFilesCleanupDisplayValue = (ttl: number): string => {
@@ -100,6 +101,31 @@ const getLogFilesCleanupDisplayValue = (ttl: number): string => {
 
 export const ServerSettings = () => {
     const { t } = useLingui();
+
+    const installMissingExtensionsFromLibrary = async () => {
+        try {
+            Notifications.info(t`Installing missing extensions…`);
+
+            const response = await requestManager.installMissingExtensionsFromLibrary().response;
+            const payload = response.data?.installMissingExtensionsFromLibrary;
+
+            if (!payload) {
+                throw response.error ?? new Error('installMissingExtensionsFromLibrary returned no data');
+            }
+
+            requestManager.clearExtensionCache();
+
+            if (payload.installedExtensions.length) {
+                Notifications.success(t`Missing extensions installed.`);
+            } else if (payload.unmatchedSources.length) {
+                Notifications.warn(t`Some missing extensions could not be installed.`);
+            } else {
+                Notifications.info(t`No missing extensions needed installation.`);
+            }
+        } catch (e) {
+            Notifications.error(t`Could not install missing extensions`, getErrorMessage(e));
+        }
+    };
 
     useAppTitle(t`Server`);
 
@@ -882,6 +908,12 @@ export const ServerSettings = () => {
                         slotProps={{
                             secondary: { sx: { display: 'flex', flexDirection: 'column' } },
                         }}
+                    />
+                </ListItemButton>
+                <ListItemButton onClick={installMissingExtensionsFromLibrary}>
+                    <ListItemText
+                        primary={t`Install missing extensions`}
+                        secondary={t`Install the extensions for library entries whose source is not installed`}
                     />
                 </ListItemButton>
                 <SelectSetting

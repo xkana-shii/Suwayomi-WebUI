@@ -60,6 +60,32 @@ export type InstallMissingExtensionsFromBackupMutation = {
     };
 };
 
+export type InstallMissingExtensionsFromLibraryMutationVariables = Exact<{ [key: string]: never }>;
+
+export type InstallMissingExtensionsFromLibraryMutation = {
+    __typename: 'Mutation';
+    installMissingExtensionsFromLibrary: {
+        __typename: 'InstallMissingExtensionsFromBackupPayload';
+        matchedExtensionPkgNames: Array<string>;
+        requestedSources: Array<{ __typename: 'InstallMissingExtensionsFromBackupSource'; id: string; name: string }>;
+        unmatchedSources: Array<{ __typename: 'InstallMissingExtensionsFromBackupSource'; id: string; name: string }>;
+        installedExtensions: Array<{
+            __typename: 'ExtensionType';
+            pkgName: string;
+            name: string;
+            lang: string;
+            versionCode: number;
+            versionName: string;
+            iconUrl: string;
+            repo: string | null;
+            isNsfw: boolean;
+            isInstalled: boolean;
+            isObsolete: boolean;
+            hasUpdate: boolean;
+        }>;
+    };
+};
+
 export type ValidateBackupQueryVariables = Exact<{
     backup: unknown;
 }>;
@@ -5773,6 +5799,7 @@ export type UserSettingsFragment = {
     syncDataHistory: boolean;
     syncDataManga: boolean;
     syncDataTracking: boolean;
+    syncDataUserSettings: boolean;
     syncInterval: string;
     syncYomiApiKey: string;
     syncYomiEnabled: boolean;
@@ -5843,6 +5870,7 @@ export type ResetUserSettingsMutation = {
             syncDataHistory: boolean;
             syncDataManga: boolean;
             syncDataTracking: boolean;
+            syncDataUserSettings: boolean;
             syncInterval: string;
             syncYomiApiKey: string;
             syncYomiEnabled: boolean;
@@ -5900,6 +5928,7 @@ export type UpdateUserSettingsMutation = {
             syncDataHistory: boolean;
             syncDataManga: boolean;
             syncDataTracking: boolean;
+            syncDataUserSettings: boolean;
             syncInterval: string;
             syncYomiApiKey: string;
             syncYomiEnabled: boolean;
@@ -5953,6 +5982,7 @@ export type GetUserSettingsQuery = {
         syncDataHistory: boolean;
         syncDataManga: boolean;
         syncDataTracking: boolean;
+        syncDataUserSettings: boolean;
         syncInterval: string;
         syncYomiApiKey: string;
         syncYomiEnabled: boolean;
