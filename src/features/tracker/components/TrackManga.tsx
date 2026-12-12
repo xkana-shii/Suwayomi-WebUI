@@ -6,7 +6,10 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { UnifiedTrackerEditor } from '@/features/tracker/components/UnifiedTrackerEditor.tsx';
+import { UnifiedTrackerCard } from '@/features/tracker/components/cards/UnifiedTrackerCard.tsx';
+import { TrackerIconRow } from '@/features/tracker/components/TrackerIconRow.tsx';
+import { useGetMangaMetadata, updateMangaMetadata } from '@/features/manga/services/MangaMetadata.ts';
+import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -16,9 +19,14 @@ import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { LoadingPlaceholder } from '@/base/components/feedback/LoadingPlaceholder.tsx';
 import { Trackers } from '@/features/tracker/services/Trackers.ts';
 import { TrackerCard, TrackerMode } from '@/features/tracker/components/cards/TrackerCard.tsx';
-import type { GetMangaTrackRecordsQuery, GetTrackersBindQuery } from '@/lib/graphql/generated/graphql.ts';
+import type {
+    GetMangaMetaQuery,
+    GetMangaMetaQueryVariables,
+    GetMangaTrackRecordsQuery,
+    GetTrackersBindQuery,
+} from '@/lib/graphql/generated/graphql.ts';
 import { GET_TRACKERS_BIND } from '@/lib/graphql/tracker/TrackerQuery.ts';
-import { GET_MANGA_TRACK_RECORDS } from '@/lib/graphql/manga/MangaQuery.ts';
+import { GET_MANGA_META, GET_MANGA_TRACK_RECORDS } from '@/lib/graphql/manga/MangaQuery.ts';
 import type { MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
@@ -84,6 +92,35 @@ export const TrackManga = ({ manga }: { manga: MangaIdInfo & MangaTitleInfo }) =
         ).catch((e) => Notifications.error(t`Could not load latest track info from tracker`, getErrorMessage(e)));
     }, [mangaTrackRecords]);
 
+    const bound = loggedInTrackers.flatMap((tracker) => {
+        const record = trackersInUseIds.includes(tracker.id)
+            ? Trackers.getTrackRecordFor(tracker, mangaTrackRecords)
+            : undefined;
+        return record ? [{ tracker, record }] : [];
+    });
+    const untracked = loggedInTrackers.filter((tracker) => !trackersInUseIds.includes(tracker.id));
+    const isUnified = bound.length >= 2;
+
+    const { data: metaData } = requestManager.useGetManga<GetMangaMetaQuery, GetMangaMetaQueryVariables>(
+        GET_MANGA_META,
+        manga.id,
+    );
+    const metaManga = metaData?.manga ?? { id: manga.id, meta: STABLE_EMPTY_ARRAY };
+    const mangaMeta = useGetMangaMetadata(metaManga);
+    const {
+        settings: { preferredMetadataTrackerId },
+    } = useMetadataServerSettings();
+    const togglePreferred = (tracker: { id: number }) => {
+        if (!metaData) {
+            return;
+        }
+        updateMangaMetadata(
+            metaManga,
+            'preferredTrackerId',
+            mangaMeta.preferredTrackerId === tracker.id ? 0 : tracker.id,
+        ).catch((e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e)));
+    };
+
     const trackerComponents = useMemo(
         () =>
             loggedInTrackers.map((tracker) => {
@@ -91,7 +128,7 @@ export const TrackManga = ({ manga }: { manga: MangaIdInfo & MangaTitleInfo }) =
                 const trackRecord = Trackers.getTrackRecordFor(tracker, mangaTrackRecords);
 
                 const isSearchForTracker = mode === TrackerMode.SEARCH;
-                if (isSearchActive && !isSearchForTracker) {
+                if (isSearchActive ? !isSearchForTracker : mode === TrackerMode.UNTRACKED) {
                     return null;
                 }
 
@@ -143,14 +180,32 @@ export const TrackManga = ({ manga }: { manga: MangaIdInfo & MangaTitleInfo }) =
                     '.MuiPaper-root .MuiCardContent-root': { paddingBottom: '0' },
                 }}
             >
-                {/* fork (Komikku port): one edit for every tracker of the entry */}
-                {!!trackersInUse.length && (
-                    <UnifiedTrackerEditor
+                {/* fork (Komikku port): several linked trackers share one card, unlinked ones are only icons */}
+                {isUnified ? (
+                    <UnifiedTrackerCard
                         mangaId={manga.id}
-                        trackerNames={Object.fromEntries(trackers.map((tracker) => [tracker.id, tracker.name]))}
+                        bound={bound}
+                        untracked={untracked}
+                        preferredId={mangaMeta.preferredTrackerId || preferredMetadataTrackerId}
+                        onSearch={setSearchModeForTracker}
+                        onTogglePreferred={togglePreferred}
                     />
+                ) : (
+                    <>
+                        {trackerComponents}
+                        <Box sx={{ p: 2 }}>
+                            <TrackerIconRow
+                                icons={untracked.map((tracker) => ({
+                                    id: tracker.id,
+                                    name: tracker.name,
+                                    icon: tracker.icon,
+                                    badge: 'untracked',
+                                    onPress: () => setSearchModeForTracker(tracker.id),
+                                }))}
+                            />
+                        </Box>
+                    </>
                 )}
-                {trackerComponents}
             </OptionalDialogContent>
         );
     }

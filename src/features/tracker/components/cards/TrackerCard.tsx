@@ -6,7 +6,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { TrackerUntrackedCard } from '@/features/tracker/components/cards/TrackerUntrackedCard.tsx';
 import { TrackerSearch } from '@/features/tracker/components/TrackerSearch.tsx';
 import { TrackerActiveCard } from '@/features/tracker/components/cards/TrackerActiveCard.tsx';
 
@@ -32,10 +31,6 @@ export const TrackerCard = ({
     mode: TrackerMode;
     setSearchMode: (id?: number) => void;
 }) => {
-    if (mode === TrackerMode.UNTRACKED) {
-        return <TrackerUntrackedCard tracker={tracker} onClick={() => setSearchMode(tracker.id)} />;
-    }
-
     if (mode === TrackerMode.SEARCH) {
         return (
             <TrackerSearch
@@ -54,7 +49,6 @@ export const TrackerCard = ({
 
     return (
         <TrackerActiveCard
-            mangaId={manga.id}
             tracker={tracker}
             trackRecord={trackRecord!}
             onClick={() => {

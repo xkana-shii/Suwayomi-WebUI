@@ -496,10 +496,6 @@ msgstr "Add subcategory"
 msgid "Add To Library"
 msgstr "Add To Library"
 
-#: src/features/tracker/components/cards/TrackerUntrackedCard.tsx
-msgid "Add tracking"
-msgstr "Add tracking"
-
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Added manga to library!"
 msgstr "Added manga to library!"
@@ -545,6 +541,10 @@ msgstr "Alpha"
 msgid "Also remove from {0}"
 msgstr "Also remove from {0}"
 
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
+msgid "Also remove from the tracking service"
+msgstr "Also remove from the tracking service"
+
 #: src/features/tracker/components/TrackerAutofillButton.tsx
 msgid "Always use this tracker"
 msgstr "Always use this tracker"
@@ -566,17 +566,9 @@ msgstr "Appearance"
 msgid "Apply"
 msgstr "Apply"
 
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Apply one change to every tracker of this entry"
-msgstr "Apply one change to every tracker of this entry"
-
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Apply safe area padding"
 msgstr "Apply safe area padding"
-
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Apply to all trackers"
-msgstr "Apply to all trackers"
 
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 msgid "Applying..."
@@ -767,10 +759,6 @@ msgstr "Basic Authentication"
 msgid "Basic Authentication deprecation"
 msgstr "Basic Authentication deprecation"
 
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Before the start date"
-msgstr "Before the start date"
-
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Behaviour"
 msgstr "Behaviour"
@@ -946,6 +934,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/source/configuration/components/MultiSelectListPreference.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -1026,7 +1015,7 @@ msgstr "Channel"
 #: src/features/reader/overlay/navigation/desktop/components/ReaderNavBarDesktopChapterNavigation.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Chapter"
 msgstr "Chapter"
 
@@ -1427,6 +1416,11 @@ msgstr "Could not remove extension store \"{name}\""
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Could not remove non library manga from categories"
 msgstr "Could not remove non library manga from categories"
+
+#. placeholder {0}: tracker.name
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
+msgid "Could not remove the tracking of {0}"
+msgstr "Could not remove the tracking of {0}"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Could not reset filters"
@@ -1909,12 +1903,9 @@ msgstr "Edge"
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/theme/components/ThemePreview.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Edit"
 msgstr "Edit"
-
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Edit all trackers"
-msgstr "Edit all trackers"
 
 #: src/features/chapter/bookmark/BookmarkedFilterWithColors.tsx
 msgid "Edit bookmark colors"
@@ -2092,10 +2083,6 @@ msgstr "Extension repositories"
 msgid "Extension stores"
 msgstr "Extension stores"
 
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Failed"
-msgstr "Failed"
-
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 msgid "Failed to apply metadata"
 msgstr "Failed to apply metadata"
@@ -2144,6 +2131,8 @@ msgstr "Failed to reset metadata"
 #: src/features/source/services/Sources.ts
 #: src/features/theme/AppThemeContext.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
+#: src/features/tracker/components/TrackManga.tsx
 #: src/features/tracker/screens/TrackingSettings.tsx
 #: src/features/updates/components/UpdatesFilterButton.tsx
 msgid "Failed to save changes"
@@ -2213,7 +2202,7 @@ msgid "Filter mode"
 msgstr "Filter mode"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Finish date"
 msgstr "Finish date"
 
@@ -2337,10 +2326,12 @@ msgid "Global update (last update: {date})"
 msgstr "Global update (last update: {date})"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "global.error.label.failed_to_copy"
 msgstr "global.error.label.failed_to_copy"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "global.label.copied"
 msgstr "global.label.copied"
 
@@ -3295,6 +3286,10 @@ msgstr "None (top level)"
 msgid "Not in the current chapter list"
 msgstr "Not in the current chapter list"
 
+#: src/features/tracker/components/TrackerIconRow.tsx
+msgid "Not tracked"
+msgstr "Not tracked"
+
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
 msgstr "Not yet published"
@@ -3386,6 +3381,7 @@ msgstr "Offset double spreads"
 #: src/features/source/configuration/components/MultiSelectListPreference.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Ok"
 msgstr "Ok"
 
@@ -3584,7 +3580,7 @@ msgstr "Prefer a scanlator for a range of chapter numbers. Where rules overlap, 
 msgid "Preferred"
 msgstr "Preferred"
 
-#: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/TrackerIconRow.tsx
 msgid "Preferred tracker"
 msgstr "Preferred tracker"
 
@@ -3638,6 +3634,14 @@ msgstr "Progress bar size"
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarType.tsx
 msgid "Progress bar style"
 msgstr "Progress bar style"
+
+#: src/features/tracker/components/TrackerIconRow.tsx
+msgid "Progress differs"
+msgstr "Progress differs"
+
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
+msgid "Progress differs between trackers"
+msgstr "Progress differs between trackers"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Prompt"
@@ -3756,6 +3760,7 @@ msgstr "Remind later"
 #: src/base/components/settings/DateSetting.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Remove"
 msgstr "Remove"
 
@@ -3803,6 +3808,10 @@ msgstr "Remove selected from blacklist"
 #: src/features/manga/Manga.constants.ts
 msgid "Remove selected from the library"
 msgstr "Remove selected from the library"
+
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
+msgid "Remove trackers"
+msgstr "Remove trackers"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Removed non library manga from categories"
@@ -3965,12 +3974,9 @@ msgstr "Schema"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Score"
 msgstr "Score"
-
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Score (0-10)"
-msgstr "Score (0-10)"
 
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Screen"
@@ -4141,11 +4147,6 @@ msgstr "Server version {0} ({1}) available for download"
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 msgid "Server was updated to version {version} ({0})"
 msgstr "Server was updated to version {version} ({0})"
-
-#. placeholder {0}: tracker.name
-#: src/features/tracker/components/cards/TrackerActiveCard.tsx
-msgid "Set {0} as preferred tracker"
-msgstr "Set {0} as preferred tracker"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Set as active theme"
@@ -4344,10 +4345,6 @@ msgstr "Skip filtered chapters"
 msgid "Skip updating entries"
 msgstr "Skip updating entries"
 
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Skipped"
-msgstr "Skipped"
-
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Small"
 msgstr "Small"
@@ -4456,7 +4453,7 @@ msgid "Start"
 msgstr "Start"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Start date"
 msgstr "Start date"
 
@@ -4495,7 +4492,7 @@ msgstr "Static navigation"
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -4550,6 +4547,10 @@ msgstr "Sync data"
 msgid "Sync disabled"
 msgstr "Sync disabled"
 
+#: src/features/tracker/components/TrackerIconRow.tsx
+msgid "Sync failed"
+msgstr "Sync failed"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Sync in progress"
 msgstr "Sync in progress"
@@ -4570,6 +4571,11 @@ msgstr "Sync started"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Sync status"
 msgstr "Sync status"
+
+#. placeholder {0}: primaryTracker.name
+#: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
+msgid "Sync to {0}"
+msgstr "Sync to {0}"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Sync to a newer state"
@@ -4930,10 +4936,6 @@ msgstr "Unable to load sources"
 msgid "Unable to load user settings"
 msgstr "Unable to load user settings"
 
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Unchanged"
-msgstr "Unchanged"
-
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Uncheck a scanlator to hide all its chapters. The order is used by Smart Scanlator Merge."
 msgstr "Uncheck a scanlator to hide all its chapters. The order is used by Smart Scanlator Merge."
@@ -5035,10 +5037,6 @@ msgstr "Update progress after reading"
 msgid "Update the details and chapters of a manga in the background when its page is opened. The saved data is shown right away."
 msgstr "Update the details and chapters of a manga in the background when its page is opened. The saved data is shown right away."
 
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Updated"
-msgstr "Updated"
-
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Updated version"
@@ -5057,10 +5055,6 @@ msgstr "Updates every {0} days"
 #: src/features/extension/Extensions.constants.ts
 msgid "Updating"
 msgstr "Updating"
-
-#: src/features/tracker/components/UnifiedTrackerEditor.tsx
-msgid "Updating…"
-msgstr "Updating…"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Uploading"
