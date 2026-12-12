@@ -6,6 +6,12 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import StarIcon from '@mui/icons-material/Star';
+import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
+import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
+import { updateMangaMetadata, useGetMangaMetadata } from '@/features/manga/services/MangaMetadata.ts';
+import type { GetMangaMetaQuery, GetMangaMetaQueryVariables } from '@/lib/graphql/generated/graphql.ts';
+import { GET_MANGA_META } from '@/lib/graphql/manga/MangaQuery.ts';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Box from '@mui/material/Box';
@@ -170,10 +176,15 @@ const TrackerUpdatePrivateStatus = ({
 
 type TTrackRecordActive = Pick<TTrackRecordBind, 'id' | 'remoteUrl' | 'title' | 'private'>;
 const TrackerActiveHeader = ({
+    isPreferred,
+    onTogglePreferred,
     trackRecord,
     tracker,
     openSearch,
 }: {
+    isPreferred: boolean;
+    /** undefined for trackers that cannot be preferred */
+    onTogglePreferred?: () => void;
     trackRecord: TTrackRecordActive;
     tracker: TTrackerActive;
     openSearch: () => void;
@@ -254,11 +265,14 @@ const TrackerActiveHeader = ({
         copyTextToClipboard(trackRecord.title ?? tracker.name ?? '', t`tracking.action.copy_title.label`);
     }, [trackRecord.title, tracker.name, copyTextToClipboard, t]);
 
+    // fork (Komikku port): holding the icon makes the tracker the manga's preferred one
+    const onHoldIcon = onTogglePreferred ?? onHoldCopyUrl;
+
     const handleContextMenuIcon = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
         didLongPress.current = true;
-        onHoldCopyUrl();
+        onHoldIcon();
     };
     const handleContextMenuName = (e: React.MouseEvent) => {
         e.preventDefault();
@@ -295,57 +309,85 @@ const TrackerActiveHeader = ({
                     ) : null
                 }
             >
-                <TrackerActiveLink url={trackRecord.remoteUrl}>
-                    {/* wrap avatar in a div to attach long-press / contextmenu handlers without changing layout */}
-                    <div
-                        role="button"
-                        tabIndex={0}
-                        onMouseDown={(e: React.MouseEvent) => {
-                            e.stopPropagation();
-                            startHold(onHoldCopyUrl);
-                        }}
-                        onMouseUp={(e: React.MouseEvent) => {
-                            e.stopPropagation();
-                            clearHoldTimer();
-                        }}
-                        onMouseLeave={(e: React.MouseEvent) => {
-                            e.stopPropagation();
-                            clearHoldTimer();
-                        }}
-                        onTouchStart={(e: React.TouchEvent) => {
-                            (e as React.TouchEvent).stopPropagation();
-                            startHold(onHoldCopyUrl);
-                        }}
-                        onTouchEnd={(e: React.TouchEvent) => {
-                            (e as React.TouchEvent).stopPropagation();
-                            clearHoldTimer();
-                        }}
-                        onContextMenu={handleContextMenuIcon}
-                        onKeyDown={(e: React.KeyboardEvent) => {
-                            // Support keyboard activation for accessibility (Enter / Space)
-                            if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                onHoldCopyUrl();
-                            }
-                        }}
-                        aria-label={tracker.name ? `${tracker.name} (${t`tracking.action.copy_url.label`})` : undefined}
-                    >
-                        <AvatarSpinner
-                            alt={`${tracker.name}`}
-                            iconUrl={requestManager.getValidImgUrlFor(tracker.icon)}
-                            slots={{
-                                avatarProps: {
-                                    variant: 'rounded',
-                                    sx: { width: 64, height: 64 },
-                                },
-                                spinnerImageProps: {
-                                    ignoreQueue: true,
-                                },
+                <Badge
+                    anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+                    badgeContent={
+                        isPreferred ? (
+                            <Stack sx={{ p: '2px', backgroundColor: 'primary.main', borderRadius: 100 }}>
+                                <StarIcon
+                                    fontSize="small"
+                                    titleAccess={t`Preferred tracker`}
+                                    sx={{ color: 'primary.contrastText' }}
+                                />
+                            </Stack>
+                        ) : null
+                    }
+                >
+                    <TrackerActiveLink url={trackRecord.remoteUrl}>
+                        {/* wrap avatar in a div to attach long-press / contextmenu handlers without changing layout */}
+                        <div
+                            role="button"
+                            tabIndex={0}
+                            onClickCapture={(e: React.MouseEvent) => {
+                                // releasing after a long press must not follow the link
+                                if (didLongPress.current) {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                }
                             }}
-                        />
-                    </div>
-                </TrackerActiveLink>
+                            onMouseDown={(e: React.MouseEvent) => {
+                                e.stopPropagation();
+                                if (e.button === 0) {
+                                    startHold(onHoldIcon);
+                                }
+                            }}
+                            onMouseUp={(e: React.MouseEvent) => {
+                                e.stopPropagation();
+                                clearHoldTimer();
+                            }}
+                            onMouseLeave={(e: React.MouseEvent) => {
+                                e.stopPropagation();
+                                clearHoldTimer();
+                            }}
+                            onTouchStart={(e: React.TouchEvent) => {
+                                (e as React.TouchEvent).stopPropagation();
+                                startHold(onHoldIcon);
+                            }}
+                            onTouchEnd={(e: React.TouchEvent) => {
+                                (e as React.TouchEvent).stopPropagation();
+                                clearHoldTimer();
+                            }}
+                            onContextMenu={handleContextMenuIcon}
+                            onKeyDown={(e: React.KeyboardEvent) => {
+                                // Support keyboard activation for accessibility (Enter / Space)
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    onHoldIcon();
+                                }
+                            }}
+                            aria-label={
+                                onTogglePreferred
+                                    ? t`Set ${tracker.name} as preferred tracker`
+                                    : `${tracker.name} (${t`tracking.action.copy_url.label`})`
+                            }
+                        >
+                            <AvatarSpinner
+                                alt={`${tracker.name}`}
+                                iconUrl={requestManager.getValidImgUrlFor(tracker.icon)}
+                                slots={{
+                                    avatarProps: {
+                                        variant: 'rounded',
+                                        sx: { width: 64, height: 64 },
+                                    },
+                                    spinnerImageProps: {
+                                        ignoreQueue: true,
+                                    },
+                                }}
+                            />
+                        </div>
+                    </TrackerActiveLink>
+                </Badge>
             </Badge>
 
             <ListItemButton
@@ -460,15 +502,31 @@ const TrackerActiveCardInfoRow = ({ children }: { children: React.ReactNode }) =
 const isUnsetScore = (score: string | number): boolean => !Math.trunc(Number(score));
 
 export const TrackerActiveCard = ({
+    mangaId,
     trackRecord,
     tracker,
     onClick,
 }: {
+    mangaId: number;
     trackRecord: TTrackRecordBind;
     tracker: TTrackerBind;
     onClick: () => void;
 }) => {
     const { t } = useLingui();
+
+    // fork (Komikku port): the manga's preferred tracker, falling back to the global one
+    const { data } = requestManager.useGetManga<GetMangaMetaQuery, GetMangaMetaQueryVariables>(GET_MANGA_META, mangaId);
+    const manga = data?.manga ?? { id: mangaId, meta: STABLE_EMPTY_ARRAY };
+    const { preferredTrackerId } = useGetMangaMetadata(manga);
+    const {
+        settings: { preferredMetadataTrackerId },
+    } = useMetadataServerSettings();
+    const isPreferred =
+        tracker.supportsMangaMetadata && (preferredTrackerId || preferredMetadataTrackerId) === tracker.id;
+    const togglePreferred = () =>
+        updateMangaMetadata(manga, 'preferredTrackerId', preferredTrackerId === tracker.id ? 0 : tracker.id).catch(
+            (e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e)),
+        );
 
     const isScoreUnset = isUnsetScore(trackRecord.displayScore);
     const currentScore = isScoreUnset ? tracker.scores[0] : trackRecord.displayScore;
@@ -493,7 +551,13 @@ export const TrackerActiveCard = ({
     return (
         <Card sx={CARD_STYLING}>
             <CardContent sx={{ padding: 0 }}>
-                <TrackerActiveHeader trackRecord={trackRecord} tracker={tracker} openSearch={onClick} />
+                <TrackerActiveHeader
+                    trackRecord={trackRecord}
+                    tracker={tracker}
+                    openSearch={onClick}
+                    isPreferred={isPreferred}
+                    onTogglePreferred={data && tracker.supportsMangaMetadata ? togglePreferred : undefined}
+                />
                 <Card sx={{ backgroundColor: 'background.default' }}>
                     <CardContent sx={{ padding: '0' }}>
                         <Box sx={{ padding: 1 }}>

@@ -54,6 +54,7 @@ export const TrackerCard = ({
 
     return (
         <TrackerActiveCard
+            mangaId={manga.id}
             tracker={tracker}
             trackRecord={trackRecord!}
             onClick={() => {

@@ -610,7 +610,6 @@ msgstr "Artist"
 msgid "Ascending"
 msgstr "Ascending"
 
-#: src/features/tracker/components/PreferredTrackerSelect.tsx
 #: src/features/tracker/screens/TrackingSettings.tsx
 msgid "Ask"
 msgstr "Ask"
@@ -2145,7 +2144,6 @@ msgstr "Failed to reset metadata"
 #: src/features/source/services/Sources.ts
 #: src/features/theme/AppThemeContext.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
-#: src/features/tracker/components/PreferredTrackerSelect.tsx
 #: src/features/tracker/screens/TrackingSettings.tsx
 #: src/features/updates/components/UpdatesFilterButton.tsx
 msgid "Failed to save changes"
@@ -2275,10 +2273,6 @@ msgstr "FlareSolverr will automatically rotate expired sessions based on the TTL
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Flavor"
 msgstr "Flavor"
-
-#: src/features/tracker/components/PreferredTrackerSelect.tsx
-msgid "Follow global ({globalName})"
-msgstr "Follow global ({globalName})"
 
 #: src/features/theme/Themes.ts
 msgid "Forest Dew"
@@ -3590,7 +3584,10 @@ msgstr "Prefer a scanlator for a range of chapter numbers. Where rules overlap, 
 msgid "Preferred"
 msgstr "Preferred"
 
-#: src/features/tracker/components/PreferredTrackerSelect.tsx
+#: src/features/tracker/components/cards/TrackerActiveCard.tsx
+msgid "Preferred tracker"
+msgstr "Preferred tracker"
+
 #: src/features/tracker/screens/TrackingSettings.tsx
 msgid "Preferred tracker for metadata"
 msgstr "Preferred tracker for metadata"
@@ -4144,6 +4141,11 @@ msgstr "Server version {0} ({1}) available for download"
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 msgid "Server was updated to version {version} ({0})"
 msgstr "Server was updated to version {version} ({0})"
+
+#. placeholder {0}: tracker.name
+#: src/features/tracker/components/cards/TrackerActiveCard.tsx
+msgid "Set {0} as preferred tracker"
+msgstr "Set {0} as preferred tracker"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Set as active theme"
