@@ -1679,6 +1679,7 @@ export type MangaType = {
     inLibrary: Scalars['Boolean']['output'];
     /** @deprecated Use user.inLibraryAt instead */
     inLibraryAt: Scalars['LongString']['output'];
+    inLibraryAtMillis: Scalars['Int']['output'];
     initialized: Scalars['Boolean']['output'];
     /** fork (Komikku port): alternative titles, score, banner, links and more, kept from Komikku */
     komikkuDetails: MangaKomikkuDetailsType;
@@ -1719,6 +1720,8 @@ export type MangaUserType = {
     firstUnreadChapter?: Maybe<ChapterType>;
     inLibrary: Scalars['Boolean']['output'];
     inLibraryAt: Scalars['LongString']['output'];
+    /** fork (Komikku port): the milliseconds of inLibraryAt, to order manga added within the same second */
+    inLibraryAtMillis: Scalars['Int']['output'];
     lastReadChapter?: Maybe<ChapterType>;
     latestReadChapter?: Maybe<ChapterType>;
     mangaId: Scalars['Int']['output'];

@@ -124,6 +124,7 @@ export const MANGA_LIBRARY_FIELDS = gql`
         genre
         lastFetchedAt
         inLibraryAt
+        inLibraryAtMillis
         status
 
         artist

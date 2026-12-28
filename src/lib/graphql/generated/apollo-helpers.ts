@@ -1120,6 +1120,7 @@ export type MangaTypeKeySpecifier = (
     | 'id'
     | 'inLibrary'
     | 'inLibraryAt'
+    | 'inLibraryAtMillis'
     | 'initialized'
     | 'komikkuDetails'
     | 'lastFetchedAt'
@@ -1162,6 +1163,7 @@ export type MangaTypeFieldPolicy = {
     id?: FieldPolicy<any> | FieldReadFunction<any>;
     inLibrary?: FieldPolicy<any> | FieldReadFunction<any>;
     inLibraryAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    inLibraryAtMillis?: FieldPolicy<any> | FieldReadFunction<any>;
     initialized?: FieldPolicy<any> | FieldReadFunction<any>;
     komikkuDetails?: FieldPolicy<any> | FieldReadFunction<any>;
     lastFetchedAt?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1195,6 +1197,7 @@ export type MangaUserTypeKeySpecifier = (
     | 'firstUnreadChapter'
     | 'inLibrary'
     | 'inLibraryAt'
+    | 'inLibraryAtMillis'
     | 'lastReadChapter'
     | 'latestReadChapter'
     | 'mangaId'
@@ -1207,6 +1210,7 @@ export type MangaUserTypeFieldPolicy = {
     firstUnreadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
     inLibrary?: FieldPolicy<any> | FieldReadFunction<any>;
     inLibraryAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    inLibraryAtMillis?: FieldPolicy<any> | FieldReadFunction<any>;
     lastReadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
     latestReadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
     mangaId?: FieldPolicy<any> | FieldReadFunction<any>;

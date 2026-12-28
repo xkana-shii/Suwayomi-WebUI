@@ -10,9 +10,10 @@ import Stack from '@mui/material/Stack';
 import { CategoryTree } from '@/features/category/CategoryTree.ts';
 import type { ChipProps } from '@mui/material/Chip';
 import Chip from '@mui/material/Chip';
+import Collapse from '@mui/material/Collapse';
 import Tab from '@mui/material/Tab';
 import { styled, useTheme } from '@mui/material/styles';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useQueryParam, NumberParam, StringParam } from 'use-query-params';
 import Button from '@mui/material/Button';
 import { Link } from 'react-router-dom';
@@ -107,9 +108,10 @@ export function Library() {
 
     const activeTab: (typeof tabs)[number] | undefined = tabs.find((tab) => tab.id === tabSearchParam) ?? tabs[0];
 
-    // a subcategory chip narrows the tab to that subcategory's subtree
-    const [subcategoryId, setSubcategoryId] = useState<number | null>(null);
-    useEffect(() => setSubcategoryId(null), [activeTab?.id]);
+    // a subcategory chip narrows the tab to that subcategory's subtree; every tab keeps its own selection, as in Komikku
+    const [subcategorySelection, setSubcategorySelection] = useState<Record<number, number>>({});
+    // tapping the selected tab shows or hides the chip row, tapping another tab keeps the row as it is
+    const [isSubcategoryRowVisible, setIsSubcategoryRowVisible] = useState(true);
     // hidden categories (and everything below them) are left out unless shown, as in Komikku
     const isHiddenInTree = useCallback(
         (id: number) =>
@@ -117,16 +119,48 @@ export function Library() {
             [categoryTree.get(id), ...categoryTree.ancestors(id)].some((category) => !!category?.hidden),
         [categoryTree, showHiddenCategories],
     );
-    const subcategories = useMemo(
+    // a selection that was deleted or moved out of the tab shows the whole tab
+    const selectedSubcategoryId = activeTab ? subcategorySelection[activeTab.id] : undefined;
+    const subcategoryId =
+        activeTab &&
+        selectedSubcategoryId !== undefined &&
+        selectedSubcategoryId !== activeTab.id &&
+        categoryTree.get(selectedSubcategoryId) &&
+        categoryTree.ancestors(selectedSubcategoryId).some((category) => category.id === activeTab.id)
+            ? selectedSubcategoryId
+            : null;
+    const selectSubcategory = useCallback(
+        (rootId: number, id: number | null) =>
+            setSubcategorySelection((current) => {
+                const { [rootId]: _removed, ...others } = current;
+                return id === null || id === rootId ? others : { ...others, [rootId]: id };
+            }),
+        [],
+    );
+    // the selected path below the tab (outermost first), then the children of its deepest category
+    const subcategoryPath = useMemo(
+        () =>
+            subcategoryId === null
+                ? []
+                : [...categoryTree.ancestors(subcategoryId).reverse(), categoryTree.get(subcategoryId)!].filter(
+                      (category) =>
+                          category.id !== activeTab?.id &&
+                          categoryTree.ancestors(category.id).some((a) => a.id === activeTab?.id),
+                  ),
+        [categoryTree, subcategoryId, activeTab?.id],
+    );
+    const subcategoryChildren = useMemo(
         () =>
             activeTab
                 ? categoryTree
-                      .descendantIds(activeTab.id)
-                      .filter((id) => !isHiddenInTree(id))
-                      .map((id) => categoryTree.get(id)!)
+                      .children(subcategoryPath.at(-1)?.id ?? activeTab.id)
+                      .filter((category) => showHiddenCategories || !category.hidden)
                 : [],
-        [categoryTree, activeTab?.id, isHiddenInTree],
+        [categoryTree, activeTab?.id, subcategoryPath, showHiddenCategories],
     );
+    const hasSubcategories = activeTab
+        ? categoryTree.children(activeTab.id).some((category) => showHiddenCategories || !category.hidden)
+        : false;
     const scopeCategoryId = subcategoryId ?? activeTab?.id;
     const scopeSubcategoryIds = useMemo(
         () =>
@@ -231,29 +265,40 @@ export function Library() {
         );
     }, [isSelectModeActive, selectedMangas]);
 
-    const subcategoryChips = !!subcategories.length && (
-        <Stack
-            direction="row"
-            sx={{ gap: 1, px: 2, pt: 1, flexWrap: 'wrap' }}
-            role="toolbar"
-            aria-label={t`Subcategories`}
-        >
-            <Chip
-                label={t`All`}
-                color={subcategoryId === null ? 'primary' : 'default'}
-                variant={subcategoryId === null ? 'filled' : 'outlined'}
-                onClick={() => setSubcategoryId(null)}
-            />
-            {subcategories.map((subcategory) => (
+    const subcategoryChips = hasSubcategories && activeTab && (
+        <Collapse in={isSubcategoryRowVisible || tabs.length === 1} unmountOnExit>
+            <Stack
+                direction="row"
+                sx={{ gap: 1, px: 2, pt: 1, flexWrap: 'nowrap', overflowX: 'auto', flexShrink: 0 }}
+                role="toolbar"
+                aria-label={t`Subcategories`}
+            >
                 <Chip
-                    key={subcategory.id}
-                    label={categoryTree.path(subcategory.id).split(' / ').slice(1).join(' / ')}
-                    color={subcategoryId === subcategory.id ? 'primary' : 'default'}
-                    variant={subcategoryId === subcategory.id ? 'filled' : 'outlined'}
-                    onClick={() => setSubcategoryId(subcategory.id)}
+                    label={t`All`}
+                    color={subcategoryId === null ? 'primary' : 'default'}
+                    variant={subcategoryId === null ? 'filled' : 'outlined'}
+                    onClick={() => selectSubcategory(activeTab.id, null)}
                 />
-            ))}
-        </Stack>
+                {subcategoryPath.map((category) => (
+                    <Chip
+                        key={category.id}
+                        label={category.name}
+                        color="primary"
+                        variant="filled"
+                        onClick={() => selectSubcategory(activeTab.id, category.id)}
+                    />
+                ))}
+                {subcategoryChildren.map((category) => (
+                    <Chip
+                        key={category.id}
+                        label={category.name}
+                        color="default"
+                        variant="outlined"
+                        onClick={() => selectSubcategory(activeTab.id, category.id)}
+                    />
+                ))}
+            </Stack>
+        </Collapse>
     );
 
     const triggerGlobalSearchButton = useMemo(
@@ -385,6 +430,7 @@ export function Library() {
                         <Tab
                             sx={{ flexGrow: 1, maxWidth: 'unset' }}
                             key={tab.id}
+                            onClick={() => tab.id === activeTab.id && setIsSubcategoryRowVisible((visible) => !visible)}
                             label={
                                 <TitleWithSizeTag>
                                     {tab.name}

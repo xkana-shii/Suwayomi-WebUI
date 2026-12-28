@@ -246,7 +246,12 @@ const sortManga = <Manga extends TMangaSort>(
             case 'alphabetically':
                 return (a, b) => sortByString(a.title, b.title);
             case 'dateAdded':
-                return (a, b) => sortByNumber(a.inLibraryAt, b.inLibraryAt);
+                // seconds plus the milliseconds Komikku keeps, so manga added in the same second keep Komikku's order
+                return (a, b) =>
+                    sortByNumber(
+                        Number(a.inLibraryAt) * 1000 + (a.inLibraryAtMillis ?? 0),
+                        Number(b.inLibraryAt) * 1000 + (b.inLibraryAtMillis ?? 0),
+                    );
             case 'unreadChapters':
                 return (a, b) => sortByNumber(a.unreadCount, b.unreadCount);
             case 'lastRead':

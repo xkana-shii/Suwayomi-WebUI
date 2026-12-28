@@ -451,6 +451,7 @@ export type GetCategoryMangasQuery = {
                 genre: Array<string>;
                 lastFetchedAt: string | null;
                 inLibraryAt: string;
+                inLibraryAtMillis: number;
                 status: Types.MangaStatus;
                 artist: string | null;
                 author: string | null;
@@ -2262,6 +2263,7 @@ export type MangaLibraryFieldsFragment = {
     genre: Array<string>;
     lastFetchedAt: string | null;
     inLibraryAt: string;
+    inLibraryAtMillis: number;
     status: Types.MangaStatus;
     artist: string | null;
     author: string | null;
@@ -2350,6 +2352,7 @@ export type MangaScreenFieldsFragment = {
     genre: Array<string>;
     lastFetchedAt: string | null;
     inLibraryAt: string;
+    inLibraryAtMillis: number;
     id: number;
     title: string;
     thumbnailUrl: string | null;
@@ -2460,6 +2463,7 @@ export type RefreshMangaMutation = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             id: number;
             title: string;
             thumbnailUrl: string | null;
@@ -2729,6 +2733,7 @@ export type UpdateMangaDetailsMutation = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             id: number;
             title: string;
             thumbnailUrl: string | null;
@@ -2821,6 +2826,7 @@ export type UpdateMangaKomikkuDetailsMutation = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             id: number;
             title: string;
             thumbnailUrl: string | null;
@@ -2913,6 +2919,7 @@ export type ResetMangaMetadataToSourceMutation = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             id: number;
             title: string;
             thumbnailUrl: string | null;
@@ -3006,6 +3013,7 @@ export type UploadMangaCoverMutation = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             id: number;
             title: string;
             thumbnailUrl: string | null;
@@ -3140,6 +3148,7 @@ export type GetMangaScreenQuery = {
         genre: Array<string>;
         lastFetchedAt: string | null;
         inLibraryAt: string;
+        inLibraryAtMillis: number;
         id: number;
         title: string;
         thumbnailUrl: string | null;
@@ -3387,6 +3396,7 @@ export type GetMangasLibraryQuery = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             status: Types.MangaStatus;
             artist: string | null;
             author: string | null;
@@ -3605,6 +3615,7 @@ export type ApplyMetadataMatchMutation = {
             genre: Array<string>;
             lastFetchedAt: string | null;
             inLibraryAt: string;
+            inLibraryAtMillis: number;
             id: number;
             title: string;
             thumbnailUrl: string | null;
