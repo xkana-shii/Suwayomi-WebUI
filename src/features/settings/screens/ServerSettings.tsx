@@ -56,6 +56,7 @@ import type {
     ServerSettings as ServerSettingsType,
     UserSettings as UserSettingsType,
 } from '@/features/settings/Settings.types.ts';
+import { useSyncProgressLabel, useSyncTimingsLabel } from '@/features/sync/components/SyncProgressText.tsx';
 import { KoreaderSyncSettings } from '@/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx';
 import { Confirmation } from '@/base/AppAwaitableComponent.ts';
 import { BackupFlagInclusionDialog } from '@/features/backup/component/BackupFlagInclusionDialog.tsx';
@@ -130,6 +131,10 @@ export const ServerSettings = () => {
     useAppTitle(t`Server`);
 
     const syncStatusRequest = requestManager.useGetSyncStatus();
+    const lastSyncStatus = syncStatusRequest.data?.lastSyncStatus;
+    const syncIsRunning = !!lastSyncStatus && ![SyncState.Success, SyncState.Error].includes(lastSyncStatus.state);
+    const syncProgressLabel = useSyncProgressLabel(syncIsRunning ? lastSyncStatus?.progress : null);
+    const syncTimingsLabel = useSyncTimingsLabel(lastSyncStatus?.progress?.timings);
     const {
         settings: { serverInformAvailableUpdate, serverInformVersionUpdated },
         loading: areMetadataServerSettingsLoading,
@@ -877,7 +882,9 @@ export const ServerSettings = () => {
                             <>
                                 {syncDate && t`Last sync: ${syncDate}`}{' '}
                                 {syncState && t`— State: ${t(SYNC_STATE_TRANSLATION[syncState])}`}
+                                {!!syncProgressLabel && `\n${syncProgressLabel}`}
                                 {!!syncStatus?.errorMessage && `\nError: ${syncStatus.errorMessage}`}
+                                {!isSyncing && !!syncTimingsLabel && `\n${syncTimingsLabel}`}
                             </>
                         }
                     />

@@ -15,5 +15,24 @@ export const SYNC_STATUS_FIELDS = gql`
         errorMessage
         startDate
         state
+        progress {
+            stage
+            startedAt
+            stageStartedAt
+            done
+            total
+            unit
+            attempt
+            maxAttempts
+            note
+            timings {
+                stage
+                millis
+            }
+            details {
+                name
+                value
+            }
+        }
     }
 `;

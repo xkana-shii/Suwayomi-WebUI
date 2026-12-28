@@ -4,6 +4,7 @@ export type AboutServerPayloadKeySpecifier = (
     | 'buildType'
     | 'discord'
     | 'github'
+    | 'instanceId'
     | 'name'
     | 'platformInfo'
     | 'revision'
@@ -15,6 +16,7 @@ export type AboutServerPayloadFieldPolicy = {
     buildType?: FieldPolicy<any> | FieldReadFunction<any>;
     discord?: FieldPolicy<any> | FieldReadFunction<any>;
     github?: FieldPolicy<any> | FieldReadFunction<any>;
+    instanceId?: FieldPolicy<any> | FieldReadFunction<any>;
     name?: FieldPolicy<any> | FieldReadFunction<any>;
     platformInfo?: FieldPolicy<any> | FieldReadFunction<any>;
     revision?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2663,10 +2665,48 @@ export type SyncConflictInfoTypeFieldPolicy = {
     deviceName?: FieldPolicy<any> | FieldReadFunction<any>;
     remotePage?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type SyncDetailKeySpecifier = ('name' | 'value' | SyncDetailKeySpecifier)[];
+export type SyncDetailFieldPolicy = {
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+    value?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SyncProgressStatusKeySpecifier = (
+    | 'attempt'
+    | 'details'
+    | 'done'
+    | 'maxAttempts'
+    | 'note'
+    | 'stage'
+    | 'stageStartedAt'
+    | 'startedAt'
+    | 'timings'
+    | 'total'
+    | 'unit'
+    | SyncProgressStatusKeySpecifier
+)[];
+export type SyncProgressStatusFieldPolicy = {
+    attempt?: FieldPolicy<any> | FieldReadFunction<any>;
+    details?: FieldPolicy<any> | FieldReadFunction<any>;
+    done?: FieldPolicy<any> | FieldReadFunction<any>;
+    maxAttempts?: FieldPolicy<any> | FieldReadFunction<any>;
+    note?: FieldPolicy<any> | FieldReadFunction<any>;
+    stage?: FieldPolicy<any> | FieldReadFunction<any>;
+    stageStartedAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    startedAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    timings?: FieldPolicy<any> | FieldReadFunction<any>;
+    total?: FieldPolicy<any> | FieldReadFunction<any>;
+    unit?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SyncStageDurationKeySpecifier = ('millis' | 'stage' | SyncStageDurationKeySpecifier)[];
+export type SyncStageDurationFieldPolicy = {
+    millis?: FieldPolicy<any> | FieldReadFunction<any>;
+    stage?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type SyncStatusKeySpecifier = (
     | 'backupRestoreId'
     | 'endDate'
     | 'errorMessage'
+    | 'progress'
     | 'startDate'
     | 'state'
     | SyncStatusKeySpecifier
@@ -2675,6 +2715,7 @@ export type SyncStatusFieldPolicy = {
     backupRestoreId?: FieldPolicy<any> | FieldReadFunction<any>;
     endDate?: FieldPolicy<any> | FieldReadFunction<any>;
     errorMessage?: FieldPolicy<any> | FieldReadFunction<any>;
+    progress?: FieldPolicy<any> | FieldReadFunction<any>;
     startDate?: FieldPolicy<any> | FieldReadFunction<any>;
     state?: FieldPolicy<any> | FieldReadFunction<any>;
 };
@@ -4143,6 +4184,18 @@ export type StrictTypedTypePolicies = {
     SyncConflictInfoType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SyncConflictInfoTypeKeySpecifier | (() => undefined | SyncConflictInfoTypeKeySpecifier);
         fields?: SyncConflictInfoTypeFieldPolicy;
+    };
+    SyncDetail?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SyncDetailKeySpecifier | (() => undefined | SyncDetailKeySpecifier);
+        fields?: SyncDetailFieldPolicy;
+    };
+    SyncProgressStatus?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SyncProgressStatusKeySpecifier | (() => undefined | SyncProgressStatusKeySpecifier);
+        fields?: SyncProgressStatusFieldPolicy;
+    };
+    SyncStageDuration?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SyncStageDurationKeySpecifier | (() => undefined | SyncStageDurationKeySpecifier);
+        fields?: SyncStageDurationFieldPolicy;
     };
     SyncStatus?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SyncStatusKeySpecifier | (() => undefined | SyncStatusKeySpecifier);

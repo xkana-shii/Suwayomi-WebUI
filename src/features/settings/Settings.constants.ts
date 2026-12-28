@@ -26,6 +26,7 @@ import {
     KoreaderSyncChecksumMethod,
     KoreaderSyncConflictStrategy,
     StartSyncResult,
+    SyncStage,
     SyncState,
     WebUiChannel,
     WebUiFlavor,
@@ -153,6 +154,11 @@ const WEB_UI_FLAVOR_TO_TRANSLATION: { [flavor in WebUiFlavor]: SelectSettingValu
     [WebUiFlavor.Vui]: {
         text: msg`VUI`,
         description: msg`A preview focused web frontend built with svelte`,
+        disclaimer: msg`After changing this setting go to the "About" page and check for a webUI update and install it`,
+    },
+    [WebUiFlavor.Tsumiru]: {
+        text: msg`Tsumiru`,
+        description: msg`A web frontend that is developed apart from the server`,
         disclaimer: msg`After changing this setting go to the "About" page and check for a webUI update and install it`,
     },
     [WebUiFlavor.Custom]: {
@@ -384,6 +390,19 @@ export const SYNC_START_RESULT_TRANSLATION: Record<StartSyncResult, MessageDescr
     [StartSyncResult.Success]: msg`Sync started`,
     [StartSyncResult.SyncDisabled]: msg`Sync disabled`,
     [StartSyncResult.SyncInProgress]: msg`Sync in progress`,
+};
+
+export const SYNC_STAGE_TRANSLATION: Record<SyncStage, MessageDescriptor> = {
+    [SyncStage.Collecting]: msg`Reading the library`,
+    [SyncStage.Uploading]: msg`Sending to the server`,
+    [SyncStage.WaitingForServer]: msg`Waiting for the server`,
+    [SyncStage.Downloading]: msg`Receiving from the server`,
+    [SyncStage.Decoding]: msg`Decoding the answer`,
+    [SyncStage.Comparing]: msg`Comparing with the library`,
+    [SyncStage.Applying]: msg`Applying to the library`,
+    [SyncStage.Checkpoint]: msg`Saving the progress`,
+    [SyncStage.Done]: msg`Done`,
+    [SyncStage.Failed]: msg`Failed`,
 };
 
 export const SYNC_STATE_TRANSLATION: Record<SyncState, MessageDescriptor> = {

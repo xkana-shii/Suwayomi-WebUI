@@ -19,6 +19,8 @@ export type AboutServerPayload = {
     buildType: Scalars['String']['output'];
     discord: Scalars['String']['output'];
     github: Scalars['String']['output'];
+    /** Unique identifier for this server instance */
+    instanceId: Scalars['String']['output'];
     name: Scalars['String']['output'];
     platformInfo: PlatformInfo;
     /** @deprecated The version includes the revision as the patch number */
@@ -3965,6 +3967,52 @@ export type SyncConflictInfoType = {
     remotePage: Scalars['Int']['output'];
 };
 
+export type SyncDetail = {
+    __typename?: 'SyncDetail';
+    name: Scalars['String']['output'];
+    value: Scalars['String']['output'];
+};
+
+export type SyncProgressStatus = {
+    __typename?: 'SyncProgressStatus';
+    attempt: Scalars['Int']['output'];
+    details: Array<SyncDetail>;
+    done: Scalars['LongString']['output'];
+    maxAttempts: Scalars['Int']['output'];
+    note?: Maybe<Scalars['String']['output']>;
+    stage: SyncStage;
+    stageStartedAt: Scalars['LongString']['output'];
+    startedAt: Scalars['LongString']['output'];
+    timings: Array<SyncStageDuration>;
+    total?: Maybe<Scalars['LongString']['output']>;
+    unit: SyncProgressUnit;
+};
+
+export enum SyncProgressUnit {
+    Bytes = 'BYTES',
+    Items = 'ITEMS',
+    None = 'NONE',
+}
+
+export enum SyncStage {
+    Applying = 'APPLYING',
+    Checkpoint = 'CHECKPOINT',
+    Collecting = 'COLLECTING',
+    Comparing = 'COMPARING',
+    Decoding = 'DECODING',
+    Done = 'DONE',
+    Downloading = 'DOWNLOADING',
+    Failed = 'FAILED',
+    Uploading = 'UPLOADING',
+    WaitingForServer = 'WAITING_FOR_SERVER',
+}
+
+export type SyncStageDuration = {
+    __typename?: 'SyncStageDuration';
+    millis: Scalars['LongString']['output'];
+    stage: SyncStage;
+};
+
 export enum SyncState {
     CreatingBackup = 'CREATING_BACKUP',
     Downloading = 'DOWNLOADING',
@@ -3981,6 +4029,7 @@ export type SyncStatus = {
     backupRestoreId?: Maybe<Scalars['String']['output']>;
     endDate?: Maybe<Scalars['LongString']['output']>;
     errorMessage?: Maybe<Scalars['String']['output']>;
+    progress?: Maybe<SyncProgressStatus>;
     startDate: Scalars['LongString']['output'];
     state: SyncState;
 };
@@ -4821,6 +4870,7 @@ export enum WebUiChannel {
 
 export enum WebUiFlavor {
     Custom = 'CUSTOM',
+    Tsumiru = 'TSUMIRU',
     Vui = 'VUI',
     Webui = 'WEBUI',
 }

@@ -418,6 +418,10 @@ msgstr "A migration is already in progress"
 msgid "A preview focused web frontend built with svelte"
 msgstr "A preview focused web frontend built with svelte"
 
+#: src/features/settings/Settings.constants.ts
+msgid "A web frontend that is developed apart from the server"
+msgstr "A web frontend that is developed apart from the server"
+
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "A—Z"
 msgstr "A—Z"
@@ -573,6 +577,10 @@ msgstr "Apply"
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Apply safe area padding"
 msgstr "Apply safe area padding"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Applying to the library"
+msgstr "Applying to the library"
 
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 msgid "Applying..."
@@ -1176,6 +1184,10 @@ msgstr "Comic"
 msgid "Compact grid"
 msgstr "Compact grid"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Comparing with the library"
+msgstr "Comparing with the library"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Compatible"
 msgstr "Compatible"
@@ -1621,6 +1633,10 @@ msgstr "Day"
 msgid "Debug information"
 msgstr "Debug information"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Decoding the answer"
+msgstr "Decoding the answer"
+
 #: src/features/reader/hotkeys/settings/components/ReaderSettingHotkey.tsx
 msgid "Decrease auto scroll speed"
 msgstr "Decrease auto scroll speed"
@@ -1794,6 +1810,7 @@ msgid "Don't show this dialog again"
 msgstr "Don't show this dialog again"
 
 #: src/features/migration/screens/MigrationExecute.tsx
+#: src/features/settings/Settings.constants.ts
 msgid "Done"
 msgstr "Done"
 
@@ -2089,6 +2106,10 @@ msgstr "Extension repositories"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Extension stores"
 msgstr "Extension stores"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Failed"
+msgstr "Failed"
 
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 msgid "Failed to apply metadata"
@@ -3715,6 +3736,14 @@ msgstr "Reading direction"
 msgid "Reading mode"
 msgstr "Reading mode"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Reading the library"
+msgstr "Reading the library"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Receiving from the server"
+msgstr "Receiving from the server"
+
 #: src/base/components/AppbarSearch.tsx
 msgid "Recent searches"
 msgstr "Recent searches"
@@ -3950,6 +3979,10 @@ msgstr "Saved searches"
 msgid "Saved theme changes"
 msgstr "Saved theme changes"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Saving the progress"
+msgstr "Saving the progress"
+
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Saving theme changes…"
 msgstr "Saving theme changes…"
@@ -4113,6 +4146,10 @@ msgstr "Selected"
 #: src/features/chapter/components/ChapterSettingsSection.tsx
 msgid "Selected subcategory"
 msgstr "Selected subcategory"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Sending to the server"
+msgstr "Sending to the server"
 
 #: src/features/reader/filters/settings/components/ReaderSettingSepia.tsx
 msgid "Sepia"
@@ -4882,6 +4919,10 @@ msgstr "tracking.action.copy_url.label"
 msgid "Tree Frog Green"
 msgstr "Tree Frog Green"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Tsumiru"
+msgstr "Tsumiru"
+
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Type"
@@ -5150,6 +5191,10 @@ msgstr "Vertical"
 #: src/features/settings/Settings.constants.ts
 msgid "VUI"
 msgstr "VUI"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Waiting for the server"
+msgstr "Waiting for the server"
 
 #: src/base/components/feedback/SnackbarWithDescription.tsx
 msgid "Warning"

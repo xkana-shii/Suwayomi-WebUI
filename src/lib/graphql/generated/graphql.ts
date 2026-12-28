@@ -4884,6 +4884,20 @@ export type SyncStatusFieldsFragment = {
     errorMessage: string | null;
     startDate: string;
     state: Types.SyncState;
+    progress: {
+        __typename: 'SyncProgressStatus';
+        stage: Types.SyncStage;
+        startedAt: string;
+        stageStartedAt: string;
+        done: string;
+        total: string | null;
+        unit: Types.SyncProgressUnit;
+        attempt: number;
+        maxAttempts: number;
+        note: string | null;
+        timings: Array<{ __typename: 'SyncStageDuration'; stage: Types.SyncStage; millis: string }>;
+        details: Array<{ __typename: 'SyncDetail'; name: string; value: string }>;
+    } | null;
 };
 
 export type StartSyncMutationVariables = Exact<{
@@ -4906,6 +4920,20 @@ export type GetSyncStatusQuery = {
         errorMessage: string | null;
         startDate: string;
         state: Types.SyncState;
+        progress: {
+            __typename: 'SyncProgressStatus';
+            stage: Types.SyncStage;
+            startedAt: string;
+            stageStartedAt: string;
+            done: string;
+            total: string | null;
+            unit: Types.SyncProgressUnit;
+            attempt: number;
+            maxAttempts: number;
+            note: string | null;
+            timings: Array<{ __typename: 'SyncStageDuration'; stage: Types.SyncStage; millis: string }>;
+            details: Array<{ __typename: 'SyncDetail'; name: string; value: string }>;
+        } | null;
     } | null;
 };
 
@@ -4920,6 +4948,20 @@ export type SyncSubscription = {
         errorMessage: string | null;
         startDate: string;
         state: Types.SyncState;
+        progress: {
+            __typename: 'SyncProgressStatus';
+            stage: Types.SyncStage;
+            startedAt: string;
+            stageStartedAt: string;
+            done: string;
+            total: string | null;
+            unit: Types.SyncProgressUnit;
+            attempt: number;
+            maxAttempts: number;
+            note: string | null;
+            timings: Array<{ __typename: 'SyncStageDuration'; stage: Types.SyncStage; millis: string }>;
+            details: Array<{ __typename: 'SyncDetail'; name: string; value: string }>;
+        } | null;
     };
 };
 

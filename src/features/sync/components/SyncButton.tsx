@@ -16,6 +16,8 @@ import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { StartSyncResult, SyncState } from '@/lib/graphql/generated/graphql-base.types.ts';
 import { SYNC_START_RESULT_TRANSLATION, SYNC_STATE_TRANSLATION } from '@/features/settings/Settings.constants.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
+import { useSyncProgressLabel } from '@/features/sync/components/SyncProgressText.tsx';
+import { getSyncProgressPercent } from '@/features/sync/utils/SyncProgress.util.ts';
 
 export function SyncButton() {
     const { t } = useLingui();
@@ -25,6 +27,9 @@ export function SyncButton() {
 
     const syncState = syncStatusData?.lastSyncStatus?.state;
     const isSyncing = !!syncState && ![SyncState.Success, SyncState.Error].includes(syncState);
+    const progress = syncStatusData?.lastSyncStatus?.progress;
+    const progressLabel = useSyncProgressLabel(isSyncing ? progress : null);
+    const percent = isSyncing ? getSyncProgressPercent(progress) : null;
 
     if (!settingsData?.userSettings.syncYomiEnabled) {
         return null;
@@ -45,9 +50,14 @@ export function SyncButton() {
     };
 
     return (
-        <CustomTooltip title={isSyncing ? t(SYNC_STATE_TRANSLATION[syncState]) : t`Sync now`}>
+        <CustomTooltip title={isSyncing ? (progressLabel ?? t(SYNC_STATE_TRANSLATION[syncState])) : t`Sync now`}>
             {isSyncing ? (
-                <CircularProgress size={24} color="inherit" />
+                <CircularProgress
+                    size={24}
+                    color="inherit"
+                    variant={percent === null ? 'indeterminate' : 'determinate'}
+                    value={percent ?? undefined}
+                />
             ) : (
                 <IconButton onClick={startSync} disabled={isSyncing} color="inherit">
                     <CloudSyncIcon />
