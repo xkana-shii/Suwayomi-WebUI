@@ -3980,6 +3980,8 @@ export type SyncProgressStatus = {
     done: Scalars['LongString']['output'];
     maxAttempts: Scalars['Int']['output'];
     note?: Maybe<Scalars['String']['output']>;
+    part: Scalars['Int']['output'];
+    partCount: Scalars['Int']['output'];
     stage: SyncStage;
     stageStartedAt: Scalars['LongString']['output'];
     startedAt: Scalars['LongString']['output'];

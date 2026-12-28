@@ -25,6 +25,8 @@ export const SYNC_STATUS_FIELDS = gql`
             attempt
             maxAttempts
             note
+            part
+            partCount
             timings {
                 stage
                 millis

@@ -4895,6 +4895,8 @@ export type SyncStatusFieldsFragment = {
         attempt: number;
         maxAttempts: number;
         note: string | null;
+        part: number;
+        partCount: number;
         timings: Array<{ __typename: 'SyncStageDuration'; stage: Types.SyncStage; millis: string }>;
         details: Array<{ __typename: 'SyncDetail'; name: string; value: string }>;
     } | null;
@@ -4931,6 +4933,8 @@ export type GetSyncStatusQuery = {
             attempt: number;
             maxAttempts: number;
             note: string | null;
+            part: number;
+            partCount: number;
             timings: Array<{ __typename: 'SyncStageDuration'; stage: Types.SyncStage; millis: string }>;
             details: Array<{ __typename: 'SyncDetail'; name: string; value: string }>;
         } | null;
@@ -4959,6 +4963,8 @@ export type SyncSubscription = {
             attempt: number;
             maxAttempts: number;
             note: string | null;
+            part: number;
+            partCount: number;
             timings: Array<{ __typename: 'SyncStageDuration'; stage: Types.SyncStage; millis: string }>;
             details: Array<{ __typename: 'SyncDetail'; name: string; value: string }>;
         } | null;

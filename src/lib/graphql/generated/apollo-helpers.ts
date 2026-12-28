@@ -2676,6 +2676,8 @@ export type SyncProgressStatusKeySpecifier = (
     | 'done'
     | 'maxAttempts'
     | 'note'
+    | 'part'
+    | 'partCount'
     | 'stage'
     | 'stageStartedAt'
     | 'startedAt'
@@ -2690,6 +2692,8 @@ export type SyncProgressStatusFieldPolicy = {
     done?: FieldPolicy<any> | FieldReadFunction<any>;
     maxAttempts?: FieldPolicy<any> | FieldReadFunction<any>;
     note?: FieldPolicy<any> | FieldReadFunction<any>;
+    part?: FieldPolicy<any> | FieldReadFunction<any>;
+    partCount?: FieldPolicy<any> | FieldReadFunction<any>;
     stage?: FieldPolicy<any> | FieldReadFunction<any>;
     stageStartedAt?: FieldPolicy<any> | FieldReadFunction<any>;
     startedAt?: FieldPolicy<any> | FieldReadFunction<any>;

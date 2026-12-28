@@ -17,6 +17,8 @@ export type SyncProgressInfo = {
     unit: SyncProgressUnit;
     attempt: number;
     maxAttempts: number;
+    part?: number;
+    partCount?: number;
 };
 
 /** the share of the stage that is done, in percent, or null when its size is not known */
@@ -58,6 +60,9 @@ export const formatSyncProgress = (progress: SyncProgressInfo, now: number): str
         parts.push(formatSyncBytes(done));
     }
     parts.push(formatSyncDuration(now - Number(progress.stageStartedAt)));
+    if (progress.partCount && progress.partCount > 1) {
+        parts.push(`${progress.part}/${progress.partCount}`);
+    }
     if (progress.maxAttempts > 1) {
         parts.push(`${progress.attempt}/${progress.maxAttempts}`);
     }
