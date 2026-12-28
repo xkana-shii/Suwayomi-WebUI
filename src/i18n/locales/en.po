@@ -162,6 +162,10 @@ msgstr "{childCount} subcategories"
 msgid "{colorCount} colors"
 msgstr "{colorCount} colors"
 
+#: src/features/library/screens/ClearDatabase.tsx
+msgid "{count, plural, one {# entry} other {# entries}}"
+msgstr "{count, plural, one {# entry} other {# entries}}"
+
 #: src/features/updates/LibraryUpdateNotifier.ts
 msgid "{count, plural, one {# new chapter} other {# new chapters}}"
 msgstr "{count, plural, one {# new chapter} other {# new chapters}}"
@@ -585,7 +589,7 @@ msgstr "Are you sure you want to shut down the server?"
 #: src/features/category/components/CategorySettingsCard.tsx
 #: src/features/chapter/services/Chapters.ts
 #: src/features/extension/store/screens/ExtensionStores.tsx
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/manga/services/Mangas.ts
 #: src/features/source/browse/components/SourceOptions.tsx
@@ -919,7 +923,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 #: src/features/chapter/bookmark/BookmarkColorFilterDialog.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
@@ -1105,6 +1109,7 @@ msgstr "Clear cache"
 msgid "Clear cookies and cache"
 msgstr "Clear cookies and cache"
 
+#: src/features/library/screens/ClearDatabase.tsx
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Clear database"
 msgstr "Clear database"
@@ -1182,10 +1187,6 @@ msgstr "Completed"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Compression level"
 msgstr "Compression level"
-
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Confirm"
-msgstr "Confirm"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
@@ -1283,7 +1284,7 @@ msgstr "Could not check for update"
 msgid "Could not check for updates"
 msgstr "Could not check for updates"
 
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 msgid "Could not clear database"
 msgstr "Could not clear database"
 
@@ -1319,10 +1320,6 @@ msgstr "Could not delete category"
 #: src/features/theme/components/ThemeList.tsx
 msgid "Could not delete theme \"{0}\""
 msgstr "Could not delete theme \"{0}\""
-
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Could not fetch sources"
-msgstr "Could not fetch sources"
 
 #: src/features/manga/components/details/MangaDetails.tsx
 msgid "Could not find source. Check your installed extensions."
@@ -1400,10 +1397,6 @@ msgstr "Could not migrate manga"
 #: src/features/library/components/LibraryToolbarMenu.tsx
 msgid "Could not open random entry"
 msgstr "Could not open random entry"
-
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Could not refresh source list after clearing"
-msgstr "Could not refresh source list after clearing"
 
 #: src/features/downloads/screens/DownloadQueue.tsx
 msgid "Could not remove all downloads from the queue"
@@ -1610,9 +1603,9 @@ msgstr "Darken"
 msgid "Database"
 msgstr "Database"
 
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Database cleared"
-msgstr "Database cleared"
+#: src/features/library/screens/ClearDatabase.tsx
+msgid "Database is clean"
+msgstr "Database is clean"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Database url"
@@ -1662,7 +1655,7 @@ msgstr "Default category when adding new manga to the library"
 #: src/features/chapter/Chapter.constants.ts
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
 #: src/features/extension/store/screens/ExtensionStores.tsx
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 #: src/features/reader/hotkeys/settings/components/Hotkey.tsx
 #: src/features/settings/components/images/KeyValueItem.tsx
 #: src/features/settings/components/images/Processing.tsx
@@ -1714,7 +1707,7 @@ msgstr "Deleted theme \"{0}\""
 msgid "Deleting theme \"{0}\"…"
 msgstr "Deleting theme \"{0}\"…"
 
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 msgid "Deleting…"
 msgstr "Deleting…"
 
@@ -1971,6 +1964,10 @@ msgstr "Enabled languages"
 #: src/features/source/components/SourceLanguageSelect.tsx
 msgid "Enabled languages and sources"
 msgstr "Enabled languages and sources"
+
+#: src/features/library/screens/ClearDatabase.tsx
+msgid "Entries deleted"
+msgstr "Entries deleted"
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Entries in excluded categories will not be downloaded even if they are also in included categories"
@@ -2631,7 +2628,7 @@ msgstr "Invalid json"
 msgid "Invert"
 msgstr "Invert"
 
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 msgid "Invert selection"
 msgstr "Invert selection"
 
@@ -2663,7 +2660,7 @@ msgstr "JWT audience claim"
 msgid "JWT refresh token expiry"
 msgstr "JWT refresh token expiry"
 
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 msgid "Keep entries with read chapters"
 msgstr "Keep entries with read chapters"
 
@@ -3265,10 +3262,6 @@ msgstr "No sources found. Install Some extensions first."
 msgid "No sources installed"
 msgstr "No sources installed"
 
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "No sources selected"
-msgstr "No sources selected"
-
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
 #: src/features/downloads/screens/DownloadSettings.tsx
@@ -3305,10 +3298,6 @@ msgstr "Notes"
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Notes saved"
 msgstr "Notes saved"
-
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Nothing to clear"
-msgstr "Nothing to clear"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Notify about new chapters"
@@ -3371,6 +3360,7 @@ msgstr "Offset double spreads"
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/chapter/bookmark/BookmarkColorFilterDialog.tsx
 #: src/features/chapter/services/Chapters.ts
+#: src/features/library/screens/ClearDatabase.tsx
 #: src/features/manga/services/Mangas.ts
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsEntries.tsx
 #: src/features/settings/screens/About.tsx
@@ -3683,6 +3673,10 @@ msgstr "Random"
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Range rules"
 msgstr "Range rules"
+
+#: src/features/library/screens/ClearDatabase.tsx
+msgid "Read chapters and progress of non-library entries will be lost"
+msgstr "Read chapters and progress of non-library entries will be lost"
 
 #: src/features/reader/settings/screens/GlobalReaderSettings.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -4086,7 +4080,7 @@ msgstr "Select a device to use its server stored UI settings"
 #: src/base/collection/components/SelectableCollectionSelectAll.tsx
 #: src/base/collection/components/SelectableCollectionSelectMode.tsx
 #: src/base/components/settings/CheckboxListSetting.tsx
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 msgid "Select all"
 msgstr "Select all"
 
@@ -4903,6 +4897,7 @@ msgstr "Unable to load client settings"
 #: src/features/global-search/screens/SearchAll.tsx
 #: src/features/history/screens/History.tsx
 #: src/features/history/screens/HistorySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 #: src/features/library/screens/Library.tsx
 #: src/features/library/screens/LibraryDuplicates.tsx
 #: src/features/library/screens/LibrarySettings.tsx
@@ -5287,7 +5282,7 @@ msgstr "You have not read any series yet."
 msgid "You have to add a extension store to be able to install extensions"
 msgstr "You have to add a extension store to be able to install extensions"
 
-#: src/features/library/screens/LibrarySettings.tsx
+#: src/features/library/screens/ClearDatabase.tsx
 msgid "You're about to remove entries from the database"
 msgstr "You're about to remove entries from the database"
 

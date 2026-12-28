@@ -67,6 +67,10 @@ export const AppRoutes = {
                         match: 'duplicates',
                         path: '/settings/library/duplicates',
                     },
+                    clearDatabase: {
+                        match: 'clear-database',
+                        path: '/settings/library/clear-database',
+                    },
                 },
             },
             download: {

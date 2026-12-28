@@ -99,6 +99,7 @@ const { LibraryDuplicates } = loadable(
     () => import('@/features/library/screens/LibraryDuplicates.tsx'),
     lazyLoadFallback,
 );
+const { ClearDatabase } = loadable(() => import('@/features/library/screens/ClearDatabase.tsx'), lazyLoadFallback);
 const { Appearance } = loadable(() => import('@/features/settings/screens/Appearance.tsx'), lazyLoadFallback);
 const { GlobalReaderSettings } = loadable(
     () => import('@/features/reader/settings/screens/GlobalReaderSettings.tsx'),
@@ -267,6 +268,10 @@ const MainApp = () => {
                                 <Route
                                     path={AppRoutes.settings.children.library.children.duplicates.match}
                                     element={<LibraryDuplicates />}
+                                />
+                                <Route
+                                    path={AppRoutes.settings.children.library.children.clearDatabase.match}
+                                    element={<ClearDatabase />}
                                 />
                             </Route>
                             <Route path={AppRoutes.settings.children.download.match}>
