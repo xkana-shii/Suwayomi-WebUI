@@ -3393,6 +3393,10 @@ msgstr "On"
 msgid "On hold"
 msgstr "On hold"
 
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "One \"Name: value\" per line, sent with every sync request"
+msgstr "One \"Name: value\" per line, sent with every sync request"
+
 #: src/features/tracker/Tracker.constants.ts
 msgid "Oneshot"
 msgstr "Oneshot"
@@ -4600,6 +4604,10 @@ msgstr "SyncYomi API key"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "SyncYomi enabled"
 msgstr "SyncYomi enabled"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "SyncYomi extra headers"
+msgstr "SyncYomi extra headers"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "SyncYomi host"

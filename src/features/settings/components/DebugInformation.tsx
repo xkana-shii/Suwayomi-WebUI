@@ -65,6 +65,7 @@ const PRIVACY_UNSAFE_SERVER_SETTINGS: (keyof ServerSettings | keyof UserSettings
     'databaseUsername',
     'databasePassword',
     'syncYomiApiKey',
+    'syncYomiExtraHeaders',
     'jwtAudience',
     'socksProxyHost',
     'socksProxyPort',

@@ -1692,6 +1692,7 @@ export type PartialUserSettingsTypeKeySpecifier = (
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
+    | 'syncYomiExtraHeaders'
     | 'syncYomiHost'
     | 'updateMangas'
     | PartialUserSettingsTypeKeySpecifier
@@ -1728,6 +1729,7 @@ export type PartialUserSettingsTypeFieldPolicy = {
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncYomiExtraHeaders?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
 };
@@ -3183,6 +3185,7 @@ export type UserSettingsKeySpecifier = (
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
+    | 'syncYomiExtraHeaders'
     | 'syncYomiHost'
     | 'updateMangas'
     | UserSettingsKeySpecifier
@@ -3219,6 +3222,7 @@ export type UserSettingsFieldPolicy = {
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncYomiExtraHeaders?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
 };
@@ -3254,6 +3258,7 @@ export type UserSettingsTypeKeySpecifier = (
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
+    | 'syncYomiExtraHeaders'
     | 'syncYomiHost'
     | 'updateMangas'
     | UserSettingsTypeKeySpecifier
@@ -3290,6 +3295,7 @@ export type UserSettingsTypeFieldPolicy = {
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncYomiExtraHeaders?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
 };

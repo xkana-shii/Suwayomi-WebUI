@@ -954,6 +954,14 @@ export const ServerSettings = () => {
                         handleChange={(apiKey) => updateUserSetting('syncYomiApiKey', apiKey)}
                         isPassword
                     />
+                    {/* fork (Komikku port): headers for an access proxy in front of the sync server */}
+                    <TextSetting
+                        settingName={t`SyncYomi extra headers`}
+                        settingDescription={t`One "Name: value" per line, sent with every sync request`}
+                        value={userSettings.syncYomiExtraHeaders}
+                        handleChange={(headers) => updateUserSetting('syncYomiExtraHeaders', headers)}
+                        multiline
+                    />
                 </List>
             </List>
             <List

@@ -5802,6 +5802,7 @@ export type UserSettingsFragment = {
     syncDataUserSettings: boolean;
     syncInterval: string;
     syncYomiApiKey: string;
+    syncYomiExtraHeaders: string;
     syncYomiEnabled: boolean;
     syncYomiHost: string;
     serveConversions: Array<{
@@ -5873,6 +5874,7 @@ export type ResetUserSettingsMutation = {
             syncDataUserSettings: boolean;
             syncInterval: string;
             syncYomiApiKey: string;
+            syncYomiExtraHeaders: string;
             syncYomiEnabled: boolean;
             syncYomiHost: string;
             serveConversions: Array<{
@@ -5931,6 +5933,7 @@ export type UpdateUserSettingsMutation = {
             syncDataUserSettings: boolean;
             syncInterval: string;
             syncYomiApiKey: string;
+            syncYomiExtraHeaders: string;
             syncYomiEnabled: boolean;
             syncYomiHost: string;
             serveConversions: Array<{
@@ -5985,6 +5988,7 @@ export type GetUserSettingsQuery = {
         syncDataUserSettings: boolean;
         syncInterval: string;
         syncYomiApiKey: string;
+        syncYomiExtraHeaders: string;
         syncYomiEnabled: boolean;
         syncYomiHost: string;
         serveConversions: Array<{

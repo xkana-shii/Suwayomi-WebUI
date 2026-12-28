@@ -24,6 +24,8 @@ export type TextSettingDialogProps = {
     value?: string;
     handleChange: (value: string) => void;
     isPassword?: boolean;
+    /** fork: several lines, e.g. one header per line */
+    multiline?: boolean;
     placeholder?: string;
     isDialogOpen: boolean;
     setIsDialogOpen: (open: boolean) => void;
@@ -40,6 +42,7 @@ export const TextSettingDialog = ({
     value,
     handleChange,
     isPassword = false,
+    multiline = false,
     placeholder = '',
     isDialogOpen,
     setIsDialogOpen,
@@ -102,6 +105,8 @@ export const TextSettingDialog = ({
                     }}
                     autoFocus
                     placeholder={placeholder}
+                    multiline={multiline}
+                    minRows={multiline ? 3 : undefined}
                     value={dialogValue}
                     error={error}
                     helperText={error ? t`Invalid input` : ''}

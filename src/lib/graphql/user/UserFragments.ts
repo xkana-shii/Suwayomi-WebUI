@@ -59,6 +59,7 @@ export const USER_SETTINGS = gql`
         syncDataUserSettings
         syncInterval
         syncYomiApiKey
+        syncYomiExtraHeaders
         syncYomiEnabled
         syncYomiHost
     }

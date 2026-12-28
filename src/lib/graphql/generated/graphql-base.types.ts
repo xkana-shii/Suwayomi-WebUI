@@ -2662,6 +2662,7 @@ export type PartialUserSettingsType = UserSettings & {
     syncInterval?: Maybe<Scalars['Duration']['output']>;
     syncYomiApiKey?: Maybe<Scalars['String']['output']>;
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
+    syncYomiExtraHeaders?: Maybe<Scalars['String']['output']>;
     syncYomiHost?: Maybe<Scalars['String']['output']>;
     updateMangas?: Maybe<Scalars['Boolean']['output']>;
 };
@@ -2698,6 +2699,7 @@ export type PartialUserSettingsTypeInput = {
     syncInterval?: InputMaybe<Scalars['Duration']['input']>;
     syncYomiApiKey?: InputMaybe<Scalars['String']['input']>;
     syncYomiEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+    syncYomiExtraHeaders?: InputMaybe<Scalars['String']['input']>;
     syncYomiHost?: InputMaybe<Scalars['String']['input']>;
     updateMangas?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -4739,6 +4741,7 @@ export type UserSettings = {
     syncInterval?: Maybe<Scalars['Duration']['output']>;
     syncYomiApiKey?: Maybe<Scalars['String']['output']>;
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
+    syncYomiExtraHeaders?: Maybe<Scalars['String']['output']>;
     syncYomiHost?: Maybe<Scalars['String']['output']>;
     updateMangas?: Maybe<Scalars['Boolean']['output']>;
 };
@@ -4776,6 +4779,7 @@ export type UserSettingsType = UserSettings & {
     syncInterval: Scalars['Duration']['output'];
     syncYomiApiKey: Scalars['String']['output'];
     syncYomiEnabled: Scalars['Boolean']['output'];
+    syncYomiExtraHeaders: Scalars['String']['output'];
     syncYomiHost: Scalars['String']['output'];
     updateMangas: Scalars['Boolean']['output'];
 };
