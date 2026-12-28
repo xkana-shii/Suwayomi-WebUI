@@ -1022,6 +1022,54 @@ export type MangaEdgeFieldPolicy = {
     cursor?: FieldPolicy<any> | FieldReadFunction<any>;
     node?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type MangaExternalLinkTypeKeySpecifier = ('label' | 'language' | 'url' | MangaExternalLinkTypeKeySpecifier)[];
+export type MangaExternalLinkTypeFieldPolicy = {
+    label?: FieldPolicy<any> | FieldReadFunction<any>;
+    language?: FieldPolicy<any> | FieldReadFunction<any>;
+    url?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type MangaExtraInfoTypeKeySpecifier = ('label' | 'value' | MangaExtraInfoTypeKeySpecifier)[];
+export type MangaExtraInfoTypeFieldPolicy = {
+    label?: FieldPolicy<any> | FieldReadFunction<any>;
+    value?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type MangaKomikkuDetailsTypeKeySpecifier = (
+    | 'altTitles'
+    | 'banner'
+    | 'contentRating'
+    | 'customAltTitles'
+    | 'customScore'
+    | 'externalLinks'
+    | 'extraInfo'
+    | 'followers'
+    | 'includedLanguages'
+    | 'language'
+    | 'likes'
+    | 'mangaId'
+    | 'originalLanguage'
+    | 'score'
+    | 'views'
+    | 'votes'
+    | MangaKomikkuDetailsTypeKeySpecifier
+)[];
+export type MangaKomikkuDetailsTypeFieldPolicy = {
+    altTitles?: FieldPolicy<any> | FieldReadFunction<any>;
+    banner?: FieldPolicy<any> | FieldReadFunction<any>;
+    contentRating?: FieldPolicy<any> | FieldReadFunction<any>;
+    customAltTitles?: FieldPolicy<any> | FieldReadFunction<any>;
+    customScore?: FieldPolicy<any> | FieldReadFunction<any>;
+    externalLinks?: FieldPolicy<any> | FieldReadFunction<any>;
+    extraInfo?: FieldPolicy<any> | FieldReadFunction<any>;
+    followers?: FieldPolicy<any> | FieldReadFunction<any>;
+    includedLanguages?: FieldPolicy<any> | FieldReadFunction<any>;
+    language?: FieldPolicy<any> | FieldReadFunction<any>;
+    likes?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    originalLanguage?: FieldPolicy<any> | FieldReadFunction<any>;
+    score?: FieldPolicy<any> | FieldReadFunction<any>;
+    views?: FieldPolicy<any> | FieldReadFunction<any>;
+    votes?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type MangaMetaTypeKeySpecifier = ('key' | 'manga' | 'mangaId' | 'value' | MangaMetaTypeKeySpecifier)[];
 export type MangaMetaTypeFieldPolicy = {
     key?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1073,6 +1121,7 @@ export type MangaTypeKeySpecifier = (
     | 'inLibrary'
     | 'inLibraryAt'
     | 'initialized'
+    | 'komikkuDetails'
     | 'lastFetchedAt'
     | 'lastReadChapter'
     | 'latestFetchedChapter'
@@ -1114,6 +1163,7 @@ export type MangaTypeFieldPolicy = {
     inLibrary?: FieldPolicy<any> | FieldReadFunction<any>;
     inLibraryAt?: FieldPolicy<any> | FieldReadFunction<any>;
     initialized?: FieldPolicy<any> | FieldReadFunction<any>;
+    komikkuDetails?: FieldPolicy<any> | FieldReadFunction<any>;
     lastFetchedAt?: FieldPolicy<any> | FieldReadFunction<any>;
     lastReadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
     latestFetchedChapter?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1311,6 +1361,7 @@ export type MutationKeySpecifier = (
     | 'updateManga'
     | 'updateMangaCategories'
     | 'updateMangaDetails'
+    | 'updateMangaKomikkuDetails'
     | 'updateMangaScanlatorSettings'
     | 'updateMangas'
     | 'updateMangasCategories'
@@ -1418,6 +1469,7 @@ export type MutationFieldPolicy = {
     updateManga?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangaCategories?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangaDetails?: FieldPolicy<any> | FieldReadFunction<any>;
+    updateMangaKomikkuDetails?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangaScanlatorSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangasCategories?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3035,6 +3087,17 @@ export type UpdateMangaDetailsPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type UpdateMangaKomikkuDetailsPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'details'
+    | 'manga'
+    | UpdateMangaKomikkuDetailsPayloadKeySpecifier
+)[];
+export type UpdateMangaKomikkuDetailsPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    details?: FieldPolicy<any> | FieldReadFunction<any>;
+    manga?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type UpdateMangaPayloadKeySpecifier = ('clientMutationId' | 'manga' | UpdateMangaPayloadKeySpecifier)[];
 export type UpdateMangaPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3869,6 +3932,21 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | MangaEdgeKeySpecifier | (() => undefined | MangaEdgeKeySpecifier);
         fields?: MangaEdgeFieldPolicy;
     };
+    MangaExternalLinkType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MangaExternalLinkTypeKeySpecifier | (() => undefined | MangaExternalLinkTypeKeySpecifier);
+        fields?: MangaExternalLinkTypeFieldPolicy;
+    };
+    MangaExtraInfoType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MangaExtraInfoTypeKeySpecifier | (() => undefined | MangaExtraInfoTypeKeySpecifier);
+        fields?: MangaExtraInfoTypeFieldPolicy;
+    };
+    MangaKomikkuDetailsType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | MangaKomikkuDetailsTypeKeySpecifier
+            | (() => undefined | MangaKomikkuDetailsTypeKeySpecifier);
+        fields?: MangaKomikkuDetailsTypeFieldPolicy;
+    };
     MangaMetaType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MangaMetaTypeKeySpecifier | (() => undefined | MangaMetaTypeKeySpecifier);
         fields?: MangaMetaTypeFieldPolicy;
@@ -4341,6 +4419,13 @@ export type StrictTypedTypePolicies = {
             | UpdateMangaDetailsPayloadKeySpecifier
             | (() => undefined | UpdateMangaDetailsPayloadKeySpecifier);
         fields?: UpdateMangaDetailsPayloadFieldPolicy;
+    };
+    UpdateMangaKomikkuDetailsPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | UpdateMangaKomikkuDetailsPayloadKeySpecifier
+            | (() => undefined | UpdateMangaKomikkuDetailsPayloadKeySpecifier);
+        fields?: UpdateMangaKomikkuDetailsPayloadFieldPolicy;
     };
     UpdateMangaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | UpdateMangaPayloadKeySpecifier | (() => undefined | UpdateMangaPayloadKeySpecifier);

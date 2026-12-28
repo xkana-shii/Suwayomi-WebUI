@@ -1506,6 +1506,19 @@ export type MangaEdge = Edge & {
     node: MangaType;
 };
 
+export type MangaExternalLinkType = {
+    __typename?: 'MangaExternalLinkType';
+    label: Scalars['String']['output'];
+    language?: Maybe<Scalars['String']['output']>;
+    url: Scalars['String']['output'];
+};
+
+export type MangaExtraInfoType = {
+    __typename?: 'MangaExtraInfoType';
+    label: Scalars['String']['output'];
+    value: Scalars['String']['output'];
+};
+
 export type MangaFilterInput = {
     and?: InputMaybe<Array<MangaFilterInput>>;
     artist?: InputMaybe<StringFilterInput>;
@@ -1536,6 +1549,34 @@ export enum MangaJobStatus {
     Running = 'RUNNING',
     Skipped = 'SKIPPED',
 }
+
+/** fork (Komikku port): the details Komikku keeps of a manga that the sources of Suwayomi do not provide. They come from a restored backup or a sync, and the user can edit the alternative titles and the score. */
+export type MangaKomikkuDetailsType = {
+    __typename?: 'MangaKomikkuDetailsType';
+    /** The alternative titles of the source or tracker */
+    altTitles: Array<Scalars['String']['output']>;
+    banner?: Maybe<Scalars['String']['output']>;
+    /** 0 everyone, 1 teen, 2 mature, 3 adults */
+    contentRating?: Maybe<Scalars['Int']['output']>;
+    /** The alternative titles the user entered, null when they did not edit them */
+    customAltTitles?: Maybe<Array<Scalars['String']['output']>>;
+    /** The score from 0 to 100 the user entered, null when they did not edit it */
+    customScore?: Maybe<Scalars['Int']['output']>;
+    externalLinks: Array<MangaExternalLinkType>;
+    extraInfo: Array<MangaExtraInfoType>;
+    followers?: Maybe<Scalars['LongString']['output']>;
+    /** The chapter languages the user wants to see, empty for all */
+    includedLanguages: Array<Scalars['String']['output']>;
+    /** Language tag of the entry */
+    language?: Maybe<Scalars['String']['output']>;
+    likes?: Maybe<Scalars['LongString']['output']>;
+    mangaId: Scalars['Int']['output'];
+    originalLanguage?: Maybe<Scalars['String']['output']>;
+    /** The score from 0 to 100 of the source or tracker */
+    score?: Maybe<Scalars['Int']['output']>;
+    views?: Maybe<Scalars['LongString']['output']>;
+    votes?: Maybe<Scalars['Int']['output']>;
+};
 
 export type MangaMetaType = MetaType & {
     __typename?: 'MangaMetaType';
@@ -1639,6 +1680,8 @@ export type MangaType = {
     /** @deprecated Use user.inLibraryAt instead */
     inLibraryAt: Scalars['LongString']['output'];
     initialized: Scalars['Boolean']['output'];
+    /** fork (Komikku port): alternative titles, score, banner, links and more, kept from Komikku */
+    komikkuDetails: MangaKomikkuDetailsType;
     lastFetchedAt?: Maybe<Scalars['LongString']['output']>;
     /** @deprecated Use user.lastReadChapter instead */
     lastReadChapter?: Maybe<ChapterType>;
@@ -1849,6 +1892,7 @@ export type Mutation = {
     updateManga?: Maybe<UpdateMangaPayload>;
     updateMangaCategories?: Maybe<UpdateMangaCategoriesPayload>;
     updateMangaDetails?: Maybe<UpdateMangaDetailsPayload>;
+    updateMangaKomikkuDetails: UpdateMangaKomikkuDetailsPayload;
     updateMangaScanlatorSettings: UpdateMangaScanlatorSettingsPayload;
     updateMangas?: Maybe<UpdateMangasPayload>;
     updateMangasCategories?: Maybe<UpdateMangasCategoriesPayload>;
@@ -2231,6 +2275,10 @@ export type MutationUpdateMangaCategoriesArgs = {
 
 export type MutationUpdateMangaDetailsArgs = {
     input: UpdateMangaDetailsInput;
+};
+
+export type MutationUpdateMangaKomikkuDetailsArgs = {
+    input: UpdateMangaKomikkuDetailsInput;
 };
 
 export type MutationUpdateMangaScanlatorSettingsArgs = {
@@ -4484,6 +4532,22 @@ export type UpdateMangaInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     id: Scalars['Int']['input'];
     patch: UpdateMangaPatchInput;
+};
+
+export type UpdateMangaKomikkuDetailsInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    /** The user's alternative titles; null removes the edit and shows the ones of the source again */
+    customAltTitles?: InputMaybe<Array<Scalars['String']['input']>>;
+    /** The user's score from 0 to 100; null removes the edit */
+    customScore?: InputMaybe<Scalars['Int']['input']>;
+    id: Scalars['Int']['input'];
+};
+
+export type UpdateMangaKomikkuDetailsPayload = {
+    __typename?: 'UpdateMangaKomikkuDetailsPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    details: MangaKomikkuDetailsType;
+    manga: MangaType;
 };
 
 export type UpdateMangaPatchInput = {

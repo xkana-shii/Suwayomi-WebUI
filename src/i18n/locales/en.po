@@ -512,6 +512,10 @@ msgstr "Added manga to library!"
 msgid "Added to library"
 msgstr "Added to library"
 
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Adults"
+msgstr "Adults"
+
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Advanced"
 msgstr "Advanced"
@@ -552,6 +556,10 @@ msgstr "Also remove from {0}"
 #: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Also remove from the tracking service"
 msgstr "Also remove from the tracking service"
+
+#: src/features/manga/components/details/EditMangaMetadataDialog.tsx
+msgid "Alternative titles"
+msgstr "Alternative titles"
 
 #: src/features/tracker/components/TrackerAutofillButton.tsx
 msgid "Always use this tracker"
@@ -1988,6 +1996,10 @@ msgstr "Enabled languages"
 msgid "Enabled languages and sources"
 msgstr "Enabled languages and sources"
 
+#: src/features/manga/components/details/EditMangaMetadataDialog.tsx
+msgid "Enter a number from 0 to 10"
+msgstr "Enter a number from 0 to 10"
+
 #: src/features/library/screens/ClearDatabase.tsx
 msgid "Entries deleted"
 msgstr "Entries deleted"
@@ -2046,6 +2058,10 @@ msgstr "Every 6 hours"
 #: src/features/settings/Settings.constants.ts
 msgid "Every hour"
 msgstr "Every hour"
+
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Everyone"
+msgstr "Everyone"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Example for possible values: 1 (bytes), 1KB (kilobytes), 1MB (megabytes), 1GB (gigabytes)"
@@ -2290,6 +2306,10 @@ msgstr "FlareSolverr will automatically rotate expired sessions based on the TTL
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Flavor"
 msgstr "Flavor"
+
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Followers"
+msgstr "Followers"
 
 #: src/features/theme/Themes.ts
 msgid "Forest Dew"
@@ -2836,6 +2856,10 @@ msgstr "Light"
 msgid "Lighten"
 msgstr "Lighten"
 
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Likes"
+msgstr "Likes"
+
 #: src/features/reader/settings/layout/components/ReaderSettingWidth.tsx
 msgid "Limit reader width"
 msgstr "Limit reader width"
@@ -3034,6 +3058,10 @@ msgstr "Match the library search even with typos or words in a different order, 
 #: src/features/migration/components/migration-entry/MigrationEntry.tsx
 msgid "Matches"
 msgstr "Matches"
+
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Mature"
+msgstr "Mature"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Maximum log file size"
@@ -4019,6 +4047,10 @@ msgstr "Schema"
 msgid "Score"
 msgstr "Score"
 
+#: src/features/manga/components/details/EditMangaMetadataDialog.tsx
+msgid "Score (0-10)"
+msgstr "Score (0-10)"
+
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Screen"
 msgstr "Screen"
@@ -4674,6 +4706,10 @@ msgstr "Tap zones"
 msgid "Target mode"
 msgstr "Target mode"
 
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Teen"
+msgstr "Teen"
+
 #: src/features/settings/Settings.constants.ts
 msgid "That haven't been started"
 msgstr "That haven't been started"
@@ -5195,6 +5231,10 @@ msgstr "Version"
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Vertical"
 msgstr "Vertical"
+
+#: src/features/manga/components/details/MangaKomikkuInfo.tsx
+msgid "Views"
+msgstr "Views"
 
 #: src/features/settings/Settings.constants.ts
 msgid "VUI"

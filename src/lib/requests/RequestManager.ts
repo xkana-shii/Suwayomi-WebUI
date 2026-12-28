@@ -297,6 +297,7 @@ import {
     UPDATE_MANGA,
     UPDATE_MANGA_CATEGORIES,
     UPDATE_MANGA_DETAILS,
+    UPDATE_MANGA_KOMIKKU_DETAILS,
     UPDATE_MANGA_METADATA,
     UPDATE_MANGAS,
     UPDATE_MANGAS_CATEGORIES,
@@ -2687,6 +2688,15 @@ export class RequestManager {
         },
     ): AbortableApolloMutationResponse<any> {
         return this.doRequest(GQLMethod.MUTATION, UPDATE_MANGA_DETAILS, { input: { id, patch } });
+    }
+
+    public updateMangaKomikkuDetails(
+        id: number,
+        details: { customAltTitles: string[] | null; customScore: number | null },
+    ): AbortableApolloMutationResponse<any> {
+        return this.doRequest(GQLMethod.MUTATION, UPDATE_MANGA_KOMIKKU_DETAILS, {
+            input: { id, ...details },
+        });
     }
 
     public resetMangaMetadataToSource(id: number, resetCover = true): AbortableApolloMutationResponse<any> {

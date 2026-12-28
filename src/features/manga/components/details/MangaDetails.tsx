@@ -53,6 +53,8 @@ import { Thumbnail } from '@/features/manga/components/details/Thumbnail.tsx';
 import { DescriptionGenre } from '@/features/manga/components/details/DescriptionGenre.tsx';
 import { EditMangaMetadataDialog } from '@/features/manga/components/details/EditMangaMetadataDialog.tsx';
 import { SearchLink } from '@/features/manga/components/details/SearchLink.tsx';
+import type { MangaKomikkuDetailsInfo } from '@/features/manga/components/details/MangaKomikkuInfo.tsx';
+import { KomikkuAltTitles, MangaKomikkuInfo } from '@/features/manga/components/details/MangaKomikkuInfo.tsx';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { IconBrowser } from '@/assets/icons/IconBrowser.tsx';
 import { IconWebView } from '@/assets/icons/IconWebView.tsx';
@@ -226,7 +228,8 @@ export const MangaDetails = ({
         MangaThumbnailInfo &
         MangaSourceIdInfo &
         MangaTrackRecordInfo &
-        MangaMetaInfo & {
+        MangaMetaInfo &
+        MangaKomikkuDetailsInfo & {
             source?: Pick<SourceType, 'id' | 'displayName'> | null;
         };
     mode: MangaLocationState['mode'];
@@ -267,6 +270,7 @@ export const MangaDetails = ({
                                 </CustomTooltip>
                             </ClipBoardGuard>
                         </Stack>
+                        <KomikkuAltTitles manga={manga} />
                         {manga.author && (
                             <Metadata
                                 title={t`Author`}
@@ -301,6 +305,7 @@ export const MangaDetails = ({
                     </CustomTooltip>
                 </MangaButtonsContainer>
             </TopContentWrapper>
+            <MangaKomikkuInfo manga={manga} />
             <DescriptionGenre manga={manga} mode={mode} />
             {isEditDialogOpen && <EditMangaMetadataDialog manga={manga} onClose={() => setIsEditDialogOpen(false)} />}
         </DetailsWrapper>

@@ -43,6 +43,7 @@ import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { Mangas } from '@/features/manga/services/Mangas.ts';
 import { SpinnerImage } from '@/base/components/SpinnerImage.tsx';
 import { MANGA_STATUS_TO_TRANSLATION } from '@/features/manga/Manga.constants.ts';
+import type { MangaKomikkuDetailsInfo } from '@/features/manga/components/details/MangaKomikkuInfo.tsx';
 import type {
     MangaArtistInfo,
     MangaAuthorInfo,
@@ -66,7 +67,8 @@ type EditableManga = MangaIdInfo &
     MangaArtistInfo &
     MangaDescriptionInfo &
     MangaGenreInfo &
-    MangaThumbnailInfo & {
+    MangaThumbnailInfo &
+    MangaKomikkuDetailsInfo & {
         meta?: MangaMetaEntry[] | null;
     };
 
@@ -189,6 +191,14 @@ const EditTab = ({ manga, onClose }: { manga: EditableManga; onClose: () => void
     const [author, setAuthor] = useState(initialAuthor);
     const [artist, setArtist] = useState(initialArtist);
     const [description, setDescription] = useState(initialDescription);
+    const initialAltTitles = (manga.komikkuDetails?.customAltTitles ?? []).join('\n');
+    const initialScore =
+        manga.komikkuDetails?.customScore != null ? (manga.komikkuDetails.customScore / 10).toFixed(1) : '';
+    const [altTitles, setAltTitles] = useState(initialAltTitles);
+    const [score, setScore] = useState(initialScore);
+    const parsedScore = score.trim() === '' ? null : Math.round(Number(score.trim().replace(',', '.')) * 10);
+    const isScoreValid =
+        parsedScore === null || (Number.isFinite(parsedScore) && parsedScore >= 0 && parsedScore <= 100);
     const [genre, setGenre] = useState<string[]>(manga.genre ?? []);
     const [status, setStatus] = useState<MangaStatus>(manga.status);
     const [coverFile, setCoverFile] = useState<File | null>(null);
@@ -220,6 +230,21 @@ const EditTab = ({ manga, onClose }: { manga: EditableManga; onClose: () => void
             const hasTextChanges = Object.values(patch).some((v) => v !== undefined);
             if (hasTextChanges) {
                 await requestManager.updateMangaDetails(manga.id, patch).response;
+            }
+
+            if (altTitles !== initialAltTitles || score !== initialScore) {
+                const titles = [
+                    ...new Set(
+                        altTitles
+                            .split('\n')
+                            .map((line) => line.trim())
+                            .filter(Boolean),
+                    ),
+                ];
+                await requestManager.updateMangaKomikkuDetails(manga.id, {
+                    customAltTitles: titles.length ? titles : null,
+                    customScore: parsedScore,
+                }).response;
             }
 
             if (coverFile) {
@@ -382,6 +407,29 @@ const EditTab = ({ manga, onClose }: { manga: EditableManga; onClose: () => void
                     />
 
                     <PreviewTextField
+                        fieldLabel={t`Alternative titles`}
+                        previewValue={(manga.komikkuDetails?.altTitles ?? []).join('\n')}
+                        value={altTitles}
+                        onChange={setAltTitles}
+                        multiline
+                        minRows={2}
+                        maxRows={6}
+                    />
+                    <TextField
+                        label={t`Score (0-10)`}
+                        placeholder={
+                            manga.komikkuDetails?.score != null ? (manga.komikkuDetails.score / 10).toFixed(1) : ''
+                        }
+                        value={score}
+                        onChange={(e) => setScore(e.target.value)}
+                        error={!isScoreValid}
+                        helperText={isScoreValid ? undefined : t`Enter a number from 0 to 10`}
+                        slotProps={{ htmlInput: { inputMode: 'decimal' } }}
+                        fullWidth
+                        size="small"
+                    />
+
+                    <PreviewTextField
                         fieldLabel={t`Description`}
                         previewValue={manga.description ?? ''}
                         value={description}
@@ -406,7 +454,7 @@ const EditTab = ({ manga, onClose }: { manga: EditableManga; onClose: () => void
                     <Button onClick={onClose} color="primary">
                         {t`Cancel`}
                     </Button>
-                    <Button onClick={handleSubmit} color="primary" disabled={isSaving || isResetting}>
+                    <Button onClick={handleSubmit} color="primary" disabled={isSaving || isResetting || !isScoreValid}>
                         {isSaving ? t`Saving...` : t`Save`}
                     </Button>
                 </Box>

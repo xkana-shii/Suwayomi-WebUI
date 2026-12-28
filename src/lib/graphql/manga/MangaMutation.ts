@@ -186,6 +186,18 @@ export const UPDATE_MANGA_DETAILS = gql`
     }
 `;
 
+export const UPDATE_MANGA_KOMIKKU_DETAILS = gql`
+    ${MANGA_SCREEN_FIELDS}
+
+    mutation UPDATE_MANGA_KOMIKKU_DETAILS($input: UpdateMangaKomikkuDetailsInput!) {
+        updateMangaKomikkuDetails(input: $input) {
+            manga {
+                ...MANGA_SCREEN_FIELDS
+            }
+        }
+    }
+`;
+
 export const RESET_MANGA_METADATA_TO_SOURCE = gql`
     ${MANGA_SCREEN_FIELDS}
 

@@ -2362,6 +2362,29 @@ export type MangaScreenFieldsFragment = {
     bookmarkColors: Array<number>;
     hasDuplicateChapters: boolean;
     meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+    komikkuDetails: {
+        __typename: 'MangaKomikkuDetailsType';
+        mangaId: number;
+        altTitles: Array<string>;
+        customAltTitles: Array<string> | null;
+        banner: string | null;
+        language: string | null;
+        originalLanguage: string | null;
+        contentRating: number | null;
+        score: number | null;
+        customScore: number | null;
+        votes: number | null;
+        views: string | null;
+        likes: string | null;
+        followers: string | null;
+        externalLinks: Array<{
+            __typename: 'MangaExternalLinkType';
+            label: string;
+            url: string;
+            language: string | null;
+        }>;
+        extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+    };
     source: {
         __typename: 'SourceType';
         id: string;
@@ -2449,6 +2472,29 @@ export type RefreshMangaMutation = {
             bookmarkColors: Array<number>;
             hasDuplicateChapters: boolean;
             meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+            komikkuDetails: {
+                __typename: 'MangaKomikkuDetailsType';
+                mangaId: number;
+                altTitles: Array<string>;
+                customAltTitles: Array<string> | null;
+                banner: string | null;
+                language: string | null;
+                originalLanguage: string | null;
+                contentRating: number | null;
+                score: number | null;
+                customScore: number | null;
+                votes: number | null;
+                views: string | null;
+                likes: string | null;
+                followers: string | null;
+                externalLinks: Array<{
+                    __typename: 'MangaExternalLinkType';
+                    label: string;
+                    url: string;
+                    language: string | null;
+                }>;
+                extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+            };
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2695,6 +2741,29 @@ export type UpdateMangaDetailsMutation = {
             bookmarkColors: Array<number>;
             hasDuplicateChapters: boolean;
             meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+            komikkuDetails: {
+                __typename: 'MangaKomikkuDetailsType';
+                mangaId: number;
+                altTitles: Array<string>;
+                customAltTitles: Array<string> | null;
+                banner: string | null;
+                language: string | null;
+                originalLanguage: string | null;
+                contentRating: number | null;
+                score: number | null;
+                customScore: number | null;
+                votes: number | null;
+                views: string | null;
+                likes: string | null;
+                followers: string | null;
+                externalLinks: Array<{
+                    __typename: 'MangaExternalLinkType';
+                    label: string;
+                    url: string;
+                    language: string | null;
+                }>;
+                extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+            };
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2733,6 +2802,98 @@ export type UpdateMangaDetailsMutation = {
     } | null;
 };
 
+export type UpdateMangaKomikkuDetailsMutationVariables = Exact<{
+    input: Types.UpdateMangaKomikkuDetailsInput;
+}>;
+
+export type UpdateMangaKomikkuDetailsMutation = {
+    __typename: 'Mutation';
+    updateMangaKomikkuDetails: {
+        __typename: 'UpdateMangaKomikkuDetailsPayload';
+        manga: {
+            __typename: 'MangaType';
+            artist: string | null;
+            author: string | null;
+            description: string | null;
+            status: Types.MangaStatus;
+            realUrl: string | null;
+            sourceId: string;
+            genre: Array<string>;
+            lastFetchedAt: string | null;
+            inLibraryAt: string;
+            id: number;
+            title: string;
+            thumbnailUrl: string | null;
+            thumbnailUrlLastFetched: string | null;
+            inLibrary: boolean;
+            initialized: boolean;
+            unreadCount: number;
+            downloadCount: number;
+            bookmarkCount: number;
+            bookmarkColors: Array<number>;
+            hasDuplicateChapters: boolean;
+            meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+            komikkuDetails: {
+                __typename: 'MangaKomikkuDetailsType';
+                mangaId: number;
+                altTitles: Array<string>;
+                customAltTitles: Array<string> | null;
+                banner: string | null;
+                language: string | null;
+                originalLanguage: string | null;
+                contentRating: number | null;
+                score: number | null;
+                customScore: number | null;
+                votes: number | null;
+                views: string | null;
+                likes: string | null;
+                followers: string | null;
+                externalLinks: Array<{
+                    __typename: 'MangaExternalLinkType';
+                    label: string;
+                    url: string;
+                    language: string | null;
+                }>;
+                extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+            };
+            source: {
+                __typename: 'SourceType';
+                id: string;
+                name: string;
+                displayName: string;
+                lang: string;
+                iconUrl: string;
+            } | null;
+            trackRecords: {
+                __typename: 'TrackRecordNodeList';
+                totalCount: number;
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+            };
+            firstUnreadChapter: {
+                __typename: 'ChapterType';
+                id: number;
+                sourceOrder: number;
+                isRead: boolean;
+                mangaId: number;
+                chapterNumber: number;
+                name: string;
+                scanlator: string | null;
+            } | null;
+            lastReadChapter: { __typename: 'ChapterType'; id: number; sourceOrder: number; lastReadAt: string } | null;
+            latestReadChapter: {
+                __typename: 'ChapterType';
+                id: number;
+                sourceOrder: number;
+                lastReadAt: string;
+            } | null;
+            latestFetchedChapter: { __typename: 'ChapterType'; id: number; fetchedAt: string } | null;
+            latestUploadedChapter: { __typename: 'ChapterType'; id: number; uploadDate: string } | null;
+            highestNumberedChapter: { __typename: 'ChapterType'; id: number; chapterNumber: number } | null;
+            chapters: { __typename: 'ChapterNodeList'; totalCount: number };
+        };
+    };
+};
+
 export type ResetMangaMetadataToSourceMutationVariables = Exact<{
     input: Types.ResetMangaMetadataToSourceInput;
 }>;
@@ -2764,6 +2925,29 @@ export type ResetMangaMetadataToSourceMutation = {
             bookmarkColors: Array<number>;
             hasDuplicateChapters: boolean;
             meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+            komikkuDetails: {
+                __typename: 'MangaKomikkuDetailsType';
+                mangaId: number;
+                altTitles: Array<string>;
+                customAltTitles: Array<string> | null;
+                banner: string | null;
+                language: string | null;
+                originalLanguage: string | null;
+                contentRating: number | null;
+                score: number | null;
+                customScore: number | null;
+                votes: number | null;
+                views: string | null;
+                likes: string | null;
+                followers: string | null;
+                externalLinks: Array<{
+                    __typename: 'MangaExternalLinkType';
+                    label: string;
+                    url: string;
+                    language: string | null;
+                }>;
+                extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+            };
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2834,6 +3018,29 @@ export type UploadMangaCoverMutation = {
             bookmarkColors: Array<number>;
             hasDuplicateChapters: boolean;
             meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+            komikkuDetails: {
+                __typename: 'MangaKomikkuDetailsType';
+                mangaId: number;
+                altTitles: Array<string>;
+                customAltTitles: Array<string> | null;
+                banner: string | null;
+                language: string | null;
+                originalLanguage: string | null;
+                contentRating: number | null;
+                score: number | null;
+                customScore: number | null;
+                votes: number | null;
+                views: string | null;
+                likes: string | null;
+                followers: string | null;
+                externalLinks: Array<{
+                    __typename: 'MangaExternalLinkType';
+                    label: string;
+                    url: string;
+                    language: string | null;
+                }>;
+                extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+            };
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2945,6 +3152,29 @@ export type GetMangaScreenQuery = {
         bookmarkColors: Array<number>;
         hasDuplicateChapters: boolean;
         meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+        komikkuDetails: {
+            __typename: 'MangaKomikkuDetailsType';
+            mangaId: number;
+            altTitles: Array<string>;
+            customAltTitles: Array<string> | null;
+            banner: string | null;
+            language: string | null;
+            originalLanguage: string | null;
+            contentRating: number | null;
+            score: number | null;
+            customScore: number | null;
+            votes: number | null;
+            views: string | null;
+            likes: string | null;
+            followers: string | null;
+            externalLinks: Array<{
+                __typename: 'MangaExternalLinkType';
+                label: string;
+                url: string;
+                language: string | null;
+            }>;
+            extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+        };
         source: {
             __typename: 'SourceType';
             id: string;
@@ -3387,6 +3617,29 @@ export type ApplyMetadataMatchMutation = {
             bookmarkColors: Array<number>;
             hasDuplicateChapters: boolean;
             meta: Array<{ __typename: 'MangaMetaType'; mangaId: number; key: string; value: string }>;
+            komikkuDetails: {
+                __typename: 'MangaKomikkuDetailsType';
+                mangaId: number;
+                altTitles: Array<string>;
+                customAltTitles: Array<string> | null;
+                banner: string | null;
+                language: string | null;
+                originalLanguage: string | null;
+                contentRating: number | null;
+                score: number | null;
+                customScore: number | null;
+                votes: number | null;
+                views: string | null;
+                likes: string | null;
+                followers: string | null;
+                externalLinks: Array<{
+                    __typename: 'MangaExternalLinkType';
+                    label: string;
+                    url: string;
+                    language: string | null;
+                }>;
+                extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
+            };
             source: {
                 __typename: 'SourceType';
                 id: string;

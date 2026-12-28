@@ -188,6 +188,31 @@ export const MANGA_SCREEN_FIELDS = gql`
             ...MANGA_META_FIELDS
         }
 
+        komikkuDetails {
+            mangaId
+            altTitles
+            customAltTitles
+            banner
+            language
+            originalLanguage
+            contentRating
+            score
+            customScore
+            votes
+            views
+            likes
+            followers
+            externalLinks {
+                label
+                url
+                language
+            }
+            extraInfo {
+                label
+                value
+            }
+        }
+
         sourceId
         source {
             id
