@@ -412,6 +412,8 @@ import { GET_SYNC_STATUS } from '@/lib/graphql/sync/SyncQuery.ts';
 import { WEBVIEW_CLEAR_CACHE_COOKIES } from '@/lib/graphql/web-view/WebViewMutation.ts';
 import type { Subscriber } from 'rxjs';
 import { GET_USER_SETTINGS } from '@/lib/graphql/user/UserQuery.ts';
+import { t } from '@lingui/core/macro';
+import merge from 'lodash/fp/merge';
 
 enum GQLMethod {
     QUERY = 'QUERY',
@@ -473,6 +475,7 @@ type ImageRequestOptions = {
     shouldDecode?: boolean;
     disableCors?: boolean;
     ignoreQueue?: boolean;
+    timeout?: number;
 };
 
 export type AbortabaleApolloQueryResponse<Data = any> = {
@@ -530,6 +533,10 @@ export const SPECIAL_ED_SOURCES = {
 // TODO - correctly update cache after all mutations instead of refetching queries
 export class RequestManager {
     public static readonly API_VERSION = '/api/v1/';
+
+    private static readonly IMAGE_REQUEST_TIMEOUT = d(90).seconds.inWholeMilliseconds;
+
+    private static readonly FILE_REQUEST_TIMEOUT = d(10).minutes.inWholeMilliseconds;
 
     public readonly graphQLClient = new GraphQLClient(this.refreshAccessToken.bind(this));
 
@@ -1062,7 +1069,13 @@ export class RequestManager {
 
     private async fetchImageViaTag(
         url: string,
-        { priority, shouldDecode, disableCors, ignoreQueue }: ImageRequestOptions = {},
+        {
+            priority,
+            shouldDecode,
+            disableCors,
+            ignoreQueue,
+            timeout = RequestManager.IMAGE_REQUEST_TIMEOUT,
+        }: ImageRequestOptions = {},
     ): Promise<ImageRequest> {
         const imgRequest = new ControlledPromise<string>();
         imgRequest.promise.catch(() => {});
@@ -1085,6 +1098,11 @@ export class RequestManager {
             async () => {
                 // throws error in case request was already aborted
                 await Promise.race([imgRequest.promise, Promise.resolve()]);
+
+                const timeoutSignal = AbortSignal.timeout(timeout);
+                timeoutSignal.onabort = () => {
+                    abortRequest(t(BaseClient.TIMEOUT_ERROR));
+                };
 
                 if (!disableCors) {
                     img.crossOrigin = 'anonymous';
@@ -1151,6 +1169,9 @@ export class RequestManager {
                         config: {
                             signal,
                             priority: 'low',
+                            suwayomi: {
+                                timeout: RequestManager.IMAGE_REQUEST_TIMEOUT,
+                            },
                         },
                     })
                     .then((data) => data.blob())
@@ -3517,6 +3538,14 @@ export class RequestManager {
             input,
             {
                 ...options,
+                context: merge(
+                    {
+                        suwayomi: {
+                            timeout: RequestManager.FILE_REQUEST_TIMEOUT,
+                        },
+                    },
+                    options?.context,
+                ),
             },
         );
     }
@@ -3550,7 +3579,22 @@ export class RequestManager {
         file: File,
         options?: QueryOptions<ValidateBackupQueryVariables, ValidateBackupQuery>,
     ): AbortabaleApolloQueryResponse<ValidateBackupQuery> {
-        return this.doRequest(GQLMethod.QUERY, VALIDATE_BACKUP, { backup: file }, options);
+        return this.doRequest<ValidateBackupQuery, ValidateBackupQueryVariables>(
+            GQLMethod.QUERY,
+            VALIDATE_BACKUP,
+            { backup: file },
+            {
+                ...options,
+                context: merge(
+                    {
+                        suwayomi: {
+                            timeout: RequestManager.FILE_REQUEST_TIMEOUT,
+                        },
+                    },
+                    options?.context,
+                ),
+            },
+        );
     }
 
     public useGetBackupRestoreStatus(
