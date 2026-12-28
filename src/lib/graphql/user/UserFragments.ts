@@ -57,6 +57,7 @@ export const USER_SETTINGS = gql`
         syncDataManga
         syncDataTracking
         syncDataUserSettings
+        syncFullSyncInParts
         syncInterval
         syncYomiApiKey
         syncYomiExtraHeaders

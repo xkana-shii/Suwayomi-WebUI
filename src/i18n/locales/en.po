@@ -4147,6 +4147,10 @@ msgstr "Selected"
 msgid "Selected subcategory"
 msgstr "Selected subcategory"
 
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Send full syncs in parts"
+msgstr "Send full syncs in parts"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Sending to the server"
 msgstr "Sending to the server"
@@ -4922,6 +4926,10 @@ msgstr "Tree Frog Green"
 #: src/features/settings/Settings.constants.ts
 msgid "Tsumiru"
 msgstr "Tsumiru"
+
+#: src/features/settings/screens/ServerSettings.tsx
+msgid "Turn off to send the whole library in one request, which is faster on a slow sync server"
+msgstr "Turn off to send the whole library in one request, which is faster on a slow sync server"
 
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx

@@ -5860,6 +5860,7 @@ export type UserSettingsFragment = {
     syncDataManga: boolean;
     syncDataTracking: boolean;
     syncDataUserSettings: boolean;
+    syncFullSyncInParts: boolean;
     syncInterval: string;
     syncYomiApiKey: string;
     syncYomiExtraHeaders: string;
@@ -5932,6 +5933,7 @@ export type ResetUserSettingsMutation = {
             syncDataManga: boolean;
             syncDataTracking: boolean;
             syncDataUserSettings: boolean;
+            syncFullSyncInParts: boolean;
             syncInterval: string;
             syncYomiApiKey: string;
             syncYomiExtraHeaders: string;
@@ -5991,6 +5993,7 @@ export type UpdateUserSettingsMutation = {
             syncDataManga: boolean;
             syncDataTracking: boolean;
             syncDataUserSettings: boolean;
+            syncFullSyncInParts: boolean;
             syncInterval: string;
             syncYomiApiKey: string;
             syncYomiExtraHeaders: string;
@@ -6046,6 +6049,7 @@ export type GetUserSettingsQuery = {
         syncDataManga: boolean;
         syncDataTracking: boolean;
         syncDataUserSettings: boolean;
+        syncFullSyncInParts: boolean;
         syncInterval: string;
         syncYomiApiKey: string;
         syncYomiExtraHeaders: string;

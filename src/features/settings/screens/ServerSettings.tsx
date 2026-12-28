@@ -969,6 +969,18 @@ export const ServerSettings = () => {
                         handleChange={(headers) => updateUserSetting('syncYomiExtraHeaders', headers)}
                         multiline
                     />
+                    {/* fork: a server that is slow on every request finishes a library faster in one request than in many parts */}
+                    <ListItem>
+                        <ListItemText
+                            primary={t`Send full syncs in parts`}
+                            secondary={t`Turn off to send the whole library in one request, which is faster on a slow sync server`}
+                        />
+                        <Switch
+                            edge="end"
+                            checked={userSettings.syncFullSyncInParts}
+                            onChange={(e) => updateUserSetting('syncFullSyncInParts', e.target.checked)}
+                        />
+                    </ListItem>
                 </List>
             </List>
             <List

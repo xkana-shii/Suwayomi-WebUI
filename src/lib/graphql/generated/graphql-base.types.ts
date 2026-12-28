@@ -2661,6 +2661,7 @@ export type PartialUserSettingsType = UserSettings & {
     syncDataManga?: Maybe<Scalars['Boolean']['output']>;
     syncDataTracking?: Maybe<Scalars['Boolean']['output']>;
     syncDataUserSettings?: Maybe<Scalars['Boolean']['output']>;
+    syncFullSyncInParts?: Maybe<Scalars['Boolean']['output']>;
     syncInterval?: Maybe<Scalars['Duration']['output']>;
     syncYomiApiKey?: Maybe<Scalars['String']['output']>;
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
@@ -2698,6 +2699,7 @@ export type PartialUserSettingsTypeInput = {
     syncDataManga?: InputMaybe<Scalars['Boolean']['input']>;
     syncDataTracking?: InputMaybe<Scalars['Boolean']['input']>;
     syncDataUserSettings?: InputMaybe<Scalars['Boolean']['input']>;
+    syncFullSyncInParts?: InputMaybe<Scalars['Boolean']['input']>;
     syncInterval?: InputMaybe<Scalars['Duration']['input']>;
     syncYomiApiKey?: InputMaybe<Scalars['String']['input']>;
     syncYomiEnabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -4789,6 +4791,7 @@ export type UserSettings = {
     syncDataManga?: Maybe<Scalars['Boolean']['output']>;
     syncDataTracking?: Maybe<Scalars['Boolean']['output']>;
     syncDataUserSettings?: Maybe<Scalars['Boolean']['output']>;
+    syncFullSyncInParts?: Maybe<Scalars['Boolean']['output']>;
     syncInterval?: Maybe<Scalars['Duration']['output']>;
     syncYomiApiKey?: Maybe<Scalars['String']['output']>;
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
@@ -4827,6 +4830,7 @@ export type UserSettingsType = UserSettings & {
     syncDataManga: Scalars['Boolean']['output'];
     syncDataTracking: Scalars['Boolean']['output'];
     syncDataUserSettings: Scalars['Boolean']['output'];
+    syncFullSyncInParts: Scalars['Boolean']['output'];
     syncInterval: Scalars['Duration']['output'];
     syncYomiApiKey: Scalars['String']['output'];
     syncYomiEnabled: Scalars['Boolean']['output'];

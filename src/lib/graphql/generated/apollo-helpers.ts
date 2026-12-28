@@ -1691,6 +1691,7 @@ export type PartialUserSettingsTypeKeySpecifier = (
     | 'syncDataManga'
     | 'syncDataTracking'
     | 'syncDataUserSettings'
+    | 'syncFullSyncInParts'
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
@@ -1728,6 +1729,7 @@ export type PartialUserSettingsTypeFieldPolicy = {
     syncDataManga?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataTracking?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncFullSyncInParts?: FieldPolicy<any> | FieldReadFunction<any>;
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3227,6 +3229,7 @@ export type UserSettingsKeySpecifier = (
     | 'syncDataManga'
     | 'syncDataTracking'
     | 'syncDataUserSettings'
+    | 'syncFullSyncInParts'
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
@@ -3264,6 +3267,7 @@ export type UserSettingsFieldPolicy = {
     syncDataManga?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataTracking?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncFullSyncInParts?: FieldPolicy<any> | FieldReadFunction<any>;
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3300,6 +3304,7 @@ export type UserSettingsTypeKeySpecifier = (
     | 'syncDataManga'
     | 'syncDataTracking'
     | 'syncDataUserSettings'
+    | 'syncFullSyncInParts'
     | 'syncInterval'
     | 'syncYomiApiKey'
     | 'syncYomiEnabled'
@@ -3337,6 +3342,7 @@ export type UserSettingsTypeFieldPolicy = {
     syncDataManga?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataTracking?: FieldPolicy<any> | FieldReadFunction<any>;
     syncDataUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
+    syncFullSyncInParts?: FieldPolicy<any> | FieldReadFunction<any>;
     syncInterval?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiApiKey?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
