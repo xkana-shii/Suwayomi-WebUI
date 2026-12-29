@@ -1653,6 +1653,19 @@ export type MangaStatusFilterInput = {
     notIn?: InputMaybe<Array<MangaStatus>>;
 };
 
+/** fork (Komikku port): what the site a manga is tracked with tells about it */
+export type MangaTrackerDetailsType = {
+    __typename?: 'MangaTrackerDetailsType';
+    /** The other titles of the series */
+    altTitles: Array<Scalars['String']['output']>;
+    /** 0 everyone, 1 teen, 2 mature, 3 adults */
+    contentRating?: Maybe<Scalars['Int']['output']>;
+    originalLanguage?: Maybe<Scalars['String']['output']>;
+    /** The site's average score from 0 to 100 */
+    score?: Maybe<Scalars['Int']['output']>;
+    trackerId: Scalars['Int']['output'];
+};
+
 export type MangaType = {
     __typename?: 'MangaType';
     age?: Maybe<Scalars['LongString']['output']>;
@@ -1700,6 +1713,8 @@ export type MangaType = {
     thumbnailUrlLastFetched?: Maybe<Scalars['LongString']['output']>;
     title: Scalars['String']['output'];
     trackRecords: TrackRecordNodeList;
+    /** fork (Komikku port): the titles, score and content rating the site the manga is tracked with gives, null without one. It asks the site, so only the manga screen should select it. */
+    trackerDetails?: Maybe<MangaTrackerDetailsType>;
     /** @deprecated Use user.unreadCount instead */
     unreadCount: Scalars['Int']['output'];
     updateStrategy: UpdateStrategy;
@@ -4541,8 +4556,6 @@ export type UpdateMangaKomikkuDetailsInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     /** The user's alternative titles; null removes the edit and shows the ones of the source again */
     customAltTitles?: InputMaybe<Array<Scalars['String']['input']>>;
-    /** The user's score from 0 to 100; null removes the edit */
-    customScore?: InputMaybe<Scalars['Int']['input']>;
     id: Scalars['Int']['input'];
 };
 

@@ -198,7 +198,6 @@ export const MANGA_SCREEN_FIELDS = gql`
             originalLanguage
             contentRating
             score
-            customScore
             votes
             views
             likes
@@ -212,6 +211,14 @@ export const MANGA_SCREEN_FIELDS = gql`
                 label
                 value
             }
+        }
+
+        trackerDetails {
+            trackerId
+            altTitles
+            score
+            contentRating
+            originalLanguage
         }
 
         sourceId

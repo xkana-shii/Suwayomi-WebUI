@@ -16,7 +16,7 @@ import TranslateIcon from '@mui/icons-material/Translate';
 import { useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
-import type { MangaKomikkuDetailsType } from '@/lib/graphql/generated/graphql-base.types.ts';
+import type { MangaKomikkuDetailsType, MangaTrackerDetailsType } from '@/lib/graphql/generated/graphql-base.types.ts';
 
 export type MangaKomikkuDetailsInfo = {
     komikkuDetails?: Partial<
@@ -29,7 +29,6 @@ export type MangaKomikkuDetailsInfo = {
             | 'originalLanguage'
             | 'contentRating'
             | 'score'
-            | 'customScore'
             | 'votes'
             | 'views'
             | 'likes'
@@ -38,17 +37,25 @@ export type MangaKomikkuDetailsInfo = {
             | 'extraInfo'
         >
     > | null;
+    // what the site the manga is tracked with tells; used where Komikku's data has nothing
+    trackerDetails?: Partial<
+        Pick<MangaTrackerDetailsType, 'altTitles' | 'score' | 'contentRating' | 'originalLanguage'>
+    > | null;
 };
 
 const CONTENT_RATING_LABELS: MessageDescriptor[] = [msg`Everyone`, msg`Teen`, msg`Mature`, msg`Adults`];
 
-/** The titles to show: the user's own when they edited them, else the ones of the source. */
-export const getKomikkuAltTitles = (manga: MangaKomikkuDetailsInfo): string[] =>
-    manga.komikkuDetails?.customAltTitles ?? manga.komikkuDetails?.altTitles ?? [];
+/** The titles of the source or the site, without the user's edit. */
+export const getSiteAltTitles = (manga: MangaKomikkuDetailsInfo): string[] =>
+    manga.komikkuDetails?.altTitles?.length ? manga.komikkuDetails.altTitles : (manga.trackerDetails?.altTitles ?? []);
 
-/** The score from 0 to 100: the user's own when they entered one, else the one of the source or tracker. */
+/** The titles to show: the user's own when they edited them, else the ones of the source or the site. */
+export const getKomikkuAltTitles = (manga: MangaKomikkuDetailsInfo): string[] =>
+    manga.komikkuDetails?.customAltTitles ?? getSiteAltTitles(manga);
+
+/** The score from 0 to 100. It only comes from a site: the one Komikku has, else the one the manga is tracked with. */
 export const getKomikkuScore = (manga: MangaKomikkuDetailsInfo): number | null =>
-    manga.komikkuDetails?.customScore ?? manga.komikkuDetails?.score ?? null;
+    manga.komikkuDetails?.score ?? manga.trackerDetails?.score ?? null;
 
 export const formatKomikkuScore = (score: number): string => (score / 10).toFixed(1);
 
@@ -81,16 +88,15 @@ export const KomikkuAltTitles = ({ manga }: { manga: MangaKomikkuDetailsInfo }) 
 /** The score, content rating, languages, stats, links and extra info Komikku keeps of a manga. */
 export const MangaKomikkuInfo = ({ manga }: { manga: MangaKomikkuDetailsInfo }) => {
     const { t, i18n } = useLingui();
-    const details = manga.komikkuDetails;
-    if (!details) {
-        return null;
-    }
+    const details = manga.komikkuDetails ?? {};
 
     const score = getKomikkuScore(manga);
-    const contentRating = details.contentRating != null ? CONTENT_RATING_LABELS[details.contentRating] : undefined;
+    const contentRatingCode = details.contentRating ?? manga.trackerDetails?.contentRating;
+    const contentRating = contentRatingCode != null ? CONTENT_RATING_LABELS[contentRatingCode] : undefined;
+    const originalLanguageTag = details.originalLanguage ?? manga.trackerDetails?.originalLanguage;
     const originalLanguage =
-        details.originalLanguage && !(details.language && sameLanguage(details.language, details.originalLanguage))
-            ? details.originalLanguage
+        originalLanguageTag && !(details.language && sameLanguage(details.language, originalLanguageTag))
+            ? originalLanguageTag
             : null;
     const stats: [string, number][] = [];
     // the counts are 64-bit numbers, which GraphQL sends as text
@@ -135,7 +141,7 @@ export const MangaKomikkuInfo = ({ manga }: { manga: MangaKomikkuDetailsInfo }) 
                         <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 0.75 }}>
                             <Rating value={score / 20} precision={0.25} readOnly size="small" />
                             <Typography variant="subtitle2">{formatKomikkuScore(score)}</Typography>
-                            {details.votes != null && details.customScore == null && (
+                            {details.votes != null && details.score != null && (
                                 <Typography variant="caption" color="text.secondary">
                                     ({compactFormat.format(details.votes)})
                                 </Typography>

@@ -1996,10 +1996,6 @@ msgstr "Enabled languages"
 msgid "Enabled languages and sources"
 msgstr "Enabled languages and sources"
 
-#: src/features/manga/components/details/EditMangaMetadataDialog.tsx
-msgid "Enter a number from 0 to 10"
-msgstr "Enter a number from 0 to 10"
-
 #: src/features/library/screens/ClearDatabase.tsx
 msgid "Entries deleted"
 msgstr "Entries deleted"
@@ -4046,10 +4042,6 @@ msgstr "Schema"
 #: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Score"
 msgstr "Score"
-
-#: src/features/manga/components/details/EditMangaMetadataDialog.tsx
-msgid "Score (0-10)"
-msgstr "Score (0-10)"
 
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Screen"

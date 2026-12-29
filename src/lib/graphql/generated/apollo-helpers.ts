@@ -1101,6 +1101,21 @@ export type MangaScanlatorSettingsTypeFieldPolicy = {
     smartMergeEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     smartMergeMode?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type MangaTrackerDetailsTypeKeySpecifier = (
+    | 'altTitles'
+    | 'contentRating'
+    | 'originalLanguage'
+    | 'score'
+    | 'trackerId'
+    | MangaTrackerDetailsTypeKeySpecifier
+)[];
+export type MangaTrackerDetailsTypeFieldPolicy = {
+    altTitles?: FieldPolicy<any> | FieldReadFunction<any>;
+    contentRating?: FieldPolicy<any> | FieldReadFunction<any>;
+    originalLanguage?: FieldPolicy<any> | FieldReadFunction<any>;
+    score?: FieldPolicy<any> | FieldReadFunction<any>;
+    trackerId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type MangaTypeKeySpecifier = (
     | 'age'
     | 'artist'
@@ -1138,6 +1153,7 @@ export type MangaTypeKeySpecifier = (
     | 'thumbnailUrlLastFetched'
     | 'title'
     | 'trackRecords'
+    | 'trackerDetails'
     | 'unreadCount'
     | 'updateStrategy'
     | 'url'
@@ -1181,6 +1197,7 @@ export type MangaTypeFieldPolicy = {
     thumbnailUrlLastFetched?: FieldPolicy<any> | FieldReadFunction<any>;
     title?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecords?: FieldPolicy<any> | FieldReadFunction<any>;
+    trackerDetails?: FieldPolicy<any> | FieldReadFunction<any>;
     unreadCount?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStrategy?: FieldPolicy<any> | FieldReadFunction<any>;
     url?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3965,6 +3982,13 @@ export type StrictTypedTypePolicies = {
             | MangaScanlatorSettingsTypeKeySpecifier
             | (() => undefined | MangaScanlatorSettingsTypeKeySpecifier);
         fields?: MangaScanlatorSettingsTypeFieldPolicy;
+    };
+    MangaTrackerDetailsType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | MangaTrackerDetailsTypeKeySpecifier
+            | (() => undefined | MangaTrackerDetailsTypeKeySpecifier);
+        fields?: MangaTrackerDetailsTypeFieldPolicy;
     };
     MangaType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MangaTypeKeySpecifier | (() => undefined | MangaTypeKeySpecifier);

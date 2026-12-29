@@ -2375,7 +2375,6 @@ export type MangaScreenFieldsFragment = {
         originalLanguage: string | null;
         contentRating: number | null;
         score: number | null;
-        customScore: number | null;
         votes: number | null;
         views: string | null;
         likes: string | null;
@@ -2388,6 +2387,14 @@ export type MangaScreenFieldsFragment = {
         }>;
         extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
     };
+    trackerDetails: {
+        __typename: 'MangaTrackerDetailsType';
+        trackerId: number;
+        altTitles: Array<string>;
+        score: number | null;
+        contentRating: number | null;
+        originalLanguage: string | null;
+    } | null;
     source: {
         __typename: 'SourceType';
         id: string;
@@ -2486,7 +2493,6 @@ export type RefreshMangaMutation = {
                 originalLanguage: string | null;
                 contentRating: number | null;
                 score: number | null;
-                customScore: number | null;
                 votes: number | null;
                 views: string | null;
                 likes: string | null;
@@ -2499,6 +2505,14 @@ export type RefreshMangaMutation = {
                 }>;
                 extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
             };
+            trackerDetails: {
+                __typename: 'MangaTrackerDetailsType';
+                trackerId: number;
+                altTitles: Array<string>;
+                score: number | null;
+                contentRating: number | null;
+                originalLanguage: string | null;
+            } | null;
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2756,7 +2770,6 @@ export type UpdateMangaDetailsMutation = {
                 originalLanguage: string | null;
                 contentRating: number | null;
                 score: number | null;
-                customScore: number | null;
                 votes: number | null;
                 views: string | null;
                 likes: string | null;
@@ -2769,6 +2782,14 @@ export type UpdateMangaDetailsMutation = {
                 }>;
                 extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
             };
+            trackerDetails: {
+                __typename: 'MangaTrackerDetailsType';
+                trackerId: number;
+                altTitles: Array<string>;
+                score: number | null;
+                contentRating: number | null;
+                originalLanguage: string | null;
+            } | null;
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2849,7 +2870,6 @@ export type UpdateMangaKomikkuDetailsMutation = {
                 originalLanguage: string | null;
                 contentRating: number | null;
                 score: number | null;
-                customScore: number | null;
                 votes: number | null;
                 views: string | null;
                 likes: string | null;
@@ -2862,6 +2882,14 @@ export type UpdateMangaKomikkuDetailsMutation = {
                 }>;
                 extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
             };
+            trackerDetails: {
+                __typename: 'MangaTrackerDetailsType';
+                trackerId: number;
+                altTitles: Array<string>;
+                score: number | null;
+                contentRating: number | null;
+                originalLanguage: string | null;
+            } | null;
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -2942,7 +2970,6 @@ export type ResetMangaMetadataToSourceMutation = {
                 originalLanguage: string | null;
                 contentRating: number | null;
                 score: number | null;
-                customScore: number | null;
                 votes: number | null;
                 views: string | null;
                 likes: string | null;
@@ -2955,6 +2982,14 @@ export type ResetMangaMetadataToSourceMutation = {
                 }>;
                 extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
             };
+            trackerDetails: {
+                __typename: 'MangaTrackerDetailsType';
+                trackerId: number;
+                altTitles: Array<string>;
+                score: number | null;
+                contentRating: number | null;
+                originalLanguage: string | null;
+            } | null;
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -3036,7 +3071,6 @@ export type UploadMangaCoverMutation = {
                 originalLanguage: string | null;
                 contentRating: number | null;
                 score: number | null;
-                customScore: number | null;
                 votes: number | null;
                 views: string | null;
                 likes: string | null;
@@ -3049,6 +3083,14 @@ export type UploadMangaCoverMutation = {
                 }>;
                 extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
             };
+            trackerDetails: {
+                __typename: 'MangaTrackerDetailsType';
+                trackerId: number;
+                altTitles: Array<string>;
+                score: number | null;
+                contentRating: number | null;
+                originalLanguage: string | null;
+            } | null;
             source: {
                 __typename: 'SourceType';
                 id: string;
@@ -3171,7 +3213,6 @@ export type GetMangaScreenQuery = {
             originalLanguage: string | null;
             contentRating: number | null;
             score: number | null;
-            customScore: number | null;
             votes: number | null;
             views: string | null;
             likes: string | null;
@@ -3184,6 +3225,14 @@ export type GetMangaScreenQuery = {
             }>;
             extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
         };
+        trackerDetails: {
+            __typename: 'MangaTrackerDetailsType';
+            trackerId: number;
+            altTitles: Array<string>;
+            score: number | null;
+            contentRating: number | null;
+            originalLanguage: string | null;
+        } | null;
         source: {
             __typename: 'SourceType';
             id: string;
@@ -3638,7 +3687,6 @@ export type ApplyMetadataMatchMutation = {
                 originalLanguage: string | null;
                 contentRating: number | null;
                 score: number | null;
-                customScore: number | null;
                 votes: number | null;
                 views: string | null;
                 likes: string | null;
@@ -3651,6 +3699,14 @@ export type ApplyMetadataMatchMutation = {
                 }>;
                 extraInfo: Array<{ __typename: 'MangaExtraInfoType'; label: string; value: string }>;
             };
+            trackerDetails: {
+                __typename: 'MangaTrackerDetailsType';
+                trackerId: number;
+                altTitles: Array<string>;
+                score: number | null;
+                contentRating: number | null;
+                originalLanguage: string | null;
+            } | null;
             source: {
                 __typename: 'SourceType';
                 id: string;

@@ -2692,7 +2692,7 @@ export class RequestManager {
 
     public updateMangaKomikkuDetails(
         id: number,
-        details: { customAltTitles: string[] | null; customScore: number | null },
+        details: { customAltTitles: string[] | null },
     ): AbortableApolloMutationResponse<any> {
         return this.doRequest(GQLMethod.MUTATION, UPDATE_MANGA_KOMIKKU_DETAILS, {
             input: { id, ...details },
