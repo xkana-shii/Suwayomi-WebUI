@@ -9,6 +9,7 @@
 import { Notifications } from '@/base/notification/Notifications.ts';
 import { useMemo, useState } from 'react';
 import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import ListItemText from '@mui/material/ListItemText';
@@ -137,7 +138,9 @@ export const TrackerAutofillButton = ({
                 </span>
             </CustomTooltip>
             <Menu anchorEl={anchorEl} open={!!anchorEl} onClose={() => setAnchorEl(null)}>
-                <ListSubheader>{t`Autofill from`}</ListSubheader>
+                <ListSubheader customSticky={false} disableSticky>
+                    {t`Autofill from`}
+                </ListSubheader>
                 {eligibleTrackers.map((tracker) => (
                     <MenuItem key={tracker.id} onClick={() => autofill(tracker)}>
                         <ListItemText
@@ -147,7 +150,7 @@ export const TrackerAutofillButton = ({
                     </MenuItem>
                 ))}
                 <Divider />
-                <MenuItem disableRipple onClick={(e) => e.preventDefault()}>
+                <Box sx={{ px: 2 }} onKeyDown={(e) => e.stopPropagation()}>
                     <FormControlLabel
                         control={
                             <Checkbox
@@ -158,7 +161,7 @@ export const TrackerAutofillButton = ({
                         }
                         label={t`Always use this tracker`}
                     />
-                </MenuItem>
+                </Box>
             </Menu>
         </>
     );
