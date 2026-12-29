@@ -104,6 +104,12 @@ import type {
     GetSourceMangasFetchMutationVariables,
     GetSourcesListQuery,
     GetSourcesListQueryVariables,
+    GetFeedsQuery,
+    GetFeedsQueryVariables,
+    AddFeedMutation,
+    AddFeedMutationVariables,
+    DeleteFeedMutation,
+    DeleteFeedMutationVariables,
     GetSourceCategoriesQuery,
     GetSourceCategoriesQueryVariables,
     GetSavedSearchesQuery,
@@ -444,8 +450,11 @@ import { GET_EXTENSION_STORE, GET_EXTENSION_STORES } from '@/lib/graphql/extensi
 import { SYNC_SUBSCRIPTION } from '@/lib/graphql/sync/SyncSubscription.ts';
 import { START_SYNC } from '@/lib/graphql/sync/SyncMutation.ts';
 import {
+    ADD_FEED,
     CREATE_SOURCE_CATEGORY,
+    DELETE_FEED,
     DELETE_SAVED_SEARCH,
+    GET_FEEDS,
     DELETE_SOURCE_CATEGORY,
     GET_SAVED_SEARCH_FILTERS,
     GET_SAVED_SEARCHES,
@@ -4463,7 +4472,7 @@ export class RequestManager {
     }
 
     public useGetSavedSearches(
-        source: string,
+        source?: string,
         options?: QueryHookOptions<GetSavedSearchesQuery, GetSavedSearchesQueryVariables>,
     ): AbortableApolloUseQueryResponse<GetSavedSearchesQuery, GetSavedSearchesQueryVariables> {
         return this.doRequest(GQLMethod.USE_QUERY, GET_SAVED_SEARCHES, { source }, options);
@@ -4474,6 +4483,36 @@ export class RequestManager {
         options?: QueryOptions<GetSavedSearchFiltersQueryVariables, GetSavedSearchFiltersQuery>,
     ): AbortabaleApolloQueryResponse<GetSavedSearchFiltersQuery> {
         return this.doRequest(GQLMethod.QUERY, GET_SAVED_SEARCH_FILTERS, { id }, options);
+    }
+
+    public useGetFeeds(
+        options?: QueryHookOptions<GetFeedsQuery, GetFeedsQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetFeedsQuery, GetFeedsQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_FEEDS, {}, options);
+    }
+
+    public addFeed(
+        input: AddFeedMutationVariables['input'],
+        options?: MutationOptions<AddFeedMutation, AddFeedMutationVariables>,
+    ): AbortableApolloMutationResponse<AddFeedMutation> {
+        return this.doRequest<AddFeedMutation, AddFeedMutationVariables>(
+            GQLMethod.MUTATION,
+            ADD_FEED,
+            { input },
+            options,
+        );
+    }
+
+    public deleteFeed(
+        id: number,
+        options?: MutationOptions<DeleteFeedMutation, DeleteFeedMutationVariables>,
+    ): AbortableApolloMutationResponse<DeleteFeedMutation> {
+        return this.doRequest<DeleteFeedMutation, DeleteFeedMutationVariables>(
+            GQLMethod.MUTATION,
+            DELETE_FEED,
+            { input: { id } },
+            options,
+        );
     }
 
     public saveSearch(

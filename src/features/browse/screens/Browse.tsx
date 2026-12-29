@@ -10,6 +10,7 @@ import Tab from '@mui/material/Tab';
 import { StringParam, useQueryParam } from 'use-query-params';
 import { useLingui } from '@lingui/react/macro';
 import { Sources } from '@/features/browse/sources/Sources.tsx';
+import { Feed } from '@/features/browse/feed/Feed.tsx';
 import { Extensions } from '@/features/browse/extensions/Extensions.tsx';
 import { TabPanel } from '@/base/components/tabs/TabPanel.tsx';
 import { TabsWrapper } from '@/base/components/tabs/TabsWrapper.tsx';
@@ -48,6 +49,7 @@ export function Browse() {
                         onChange={(_, newTab) => setTabSearchParam(newTab, 'replaceIn')}
                     >
                         <Tab value={BrowseTab.SOURCES} sx={{ textTransform: 'none' }} label={t`Source`} />
+                        <Tab value={BrowseTab.FEED} sx={{ textTransform: 'none' }} label={t`Feed`} />
                         <Tab value={BrowseTab.EXTENSIONS} sx={{ textTransform: 'none' }} label={t`Extension`} />
                         <Tab value={BrowseTab.MIGRATE} sx={{ textTransform: 'none' }} label={t`Migrate`} />
                     </TabsMenu>
@@ -58,6 +60,9 @@ export function Browse() {
                 </TabPanel>
                 <TabPanel index={BrowseTab.SOURCES} currentIndex={tabName}>
                     <Sources tabsMenuHeight={tabsMenuHeight} />
+                </TabPanel>
+                <TabPanel index={BrowseTab.FEED} currentIndex={tabName}>
+                    <Feed />
                 </TabPanel>
                 <TabPanel index={BrowseTab.EXTENSIONS} currentIndex={tabName}>
                     <Extensions tabsMenuHeight={tabsMenuHeight} />

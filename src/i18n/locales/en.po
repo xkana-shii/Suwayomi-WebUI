@@ -464,6 +464,7 @@ msgid "Active setting ({title})"
 msgstr "Active setting ({title})"
 
 #: src/base/components/settings/MutableListSetting.tsx
+#: src/features/browse/feed/Feed.tsx
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 #: src/features/extension/store/screens/ExtensionStores.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
@@ -474,6 +475,10 @@ msgstr "Active setting ({title})"
 #: src/features/source/components/SourceCategoriesButton.tsx
 msgid "Add"
 msgstr "Add"
+
+#: src/features/browse/feed/Feed.tsx
+msgid "Add a feed"
+msgstr "Add a feed"
 
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Add a private note about this manga"
@@ -941,6 +946,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/base/components/settings/TimeSetting.tsx
 #: src/features/backup/component/BackupFlagInclusionDialog.tsx
 #: src/features/backup/component/BackupValidationDialog.tsx
+#: src/features/browse/feed/Feed.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
@@ -2212,6 +2218,7 @@ msgstr "Failed to reset metadata"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/browse/extensions/Extensions.tsx
+#: src/features/browse/feed/Feed.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/browse/sources/components/SourceCard.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -2263,6 +2270,10 @@ msgstr "Features and changes in this version might not be completely ready yet a
 "Make sure that you have automatic backups enabled to prevent loss of your library!\n"
 "\n"
 "After changing this setting go to the \"About\" page and check for a webUI update and install it"
+
+#: src/features/browse/screens/Browse.tsx
+msgid "Feed"
+msgstr "Feed"
 
 #: src/features/backup/component/KeptBackupDataList.tsx
 msgid "Feeds"
@@ -2874,6 +2885,7 @@ msgstr "Last update: {date}"
 msgid "Last used"
 msgstr "Last used"
 
+#: src/features/browse/feed/Feed.tsx
 #: src/features/browse/sources/components/SourceCard.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
 msgid "Latest"
@@ -3391,6 +3403,11 @@ msgstr "No downloads"
 msgid "No duplicate tracker groups found"
 msgstr "No duplicate tracker groups found"
 
+#: src/features/browse/feed/Feed.tsx
+msgid "No feeds yet"
+msgstr "No feeds yet"
+
+#: src/features/browse/feed/Feed.tsx
 #: src/features/global-search/screens/SearchAll.tsx
 #: src/features/manga/components/MangaGrid.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
@@ -3934,6 +3951,7 @@ msgid "Remind later"
 msgstr "Remind later"
 
 #: src/base/components/settings/DateSetting.tsx
+#: src/features/browse/feed/Feed.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
@@ -4480,6 +4498,10 @@ msgstr "Show the category selection dialog when adding a manga to the library"
 msgid "Show transition page"
 msgstr "Show transition page"
 
+#: src/features/browse/feed/Feed.tsx
+msgid "Shows"
+msgstr "Shows"
+
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Shows a dialog in case a new version is available"
@@ -4617,6 +4639,7 @@ msgstr "Something went wrong\n"
 msgid "Sort"
 msgstr "Sort"
 
+#: src/features/browse/feed/Feed.tsx
 #: src/features/browse/screens/Browse.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx

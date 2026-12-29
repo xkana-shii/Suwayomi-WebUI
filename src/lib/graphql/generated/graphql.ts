@@ -5010,6 +5010,48 @@ export type DeleteSavedSearchMutation = {
     deleteSavedSearch: { __typename: 'DeleteSavedSearchPayload'; deleted: boolean };
 };
 
+export type GetFeedsQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetFeedsQuery = {
+    __typename: 'Query';
+    feeds: Array<{
+        __typename: 'FeedType';
+        id: number;
+        source: string;
+        global: boolean;
+        savedSearchId: number | null;
+        order: number;
+    }>;
+};
+
+export type AddFeedMutationVariables = Exact<{
+    input: Types.AddFeedInput;
+}>;
+
+export type AddFeedMutation = {
+    __typename: 'Mutation';
+    addFeed: {
+        __typename: 'FeedPayload';
+        feed: {
+            __typename: 'FeedType';
+            id: number;
+            source: string;
+            global: boolean;
+            savedSearchId: number | null;
+            order: number;
+        };
+    };
+};
+
+export type DeleteFeedMutationVariables = Exact<{
+    input: Types.DeleteFeedInput;
+}>;
+
+export type DeleteFeedMutation = {
+    __typename: 'Mutation';
+    deleteFeed: { __typename: 'DeleteFeedPayload'; feeds: Array<{ __typename: 'FeedType'; id: number }> };
+};
+
 export type GetSourceBrowseQueryVariables = Exact<{
     id: string;
 }>;

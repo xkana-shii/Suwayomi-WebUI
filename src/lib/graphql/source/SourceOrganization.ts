@@ -120,3 +120,39 @@ export const DELETE_SAVED_SEARCH = gql`
         }
     }
 `;
+
+export const GET_FEEDS = gql`
+    query GET_FEEDS {
+        feeds {
+            id
+            source
+            global
+            savedSearchId
+            order
+        }
+    }
+`;
+
+export const ADD_FEED = gql`
+    mutation ADD_FEED($input: AddFeedInput!) {
+        addFeed(input: $input) {
+            feed {
+                id
+                source
+                global
+                savedSearchId
+                order
+            }
+        }
+    }
+`;
+
+export const DELETE_FEED = gql`
+    mutation DELETE_FEED($input: DeleteFeedInput!) {
+        deleteFeed(input: $input) {
+            feeds {
+                id
+            }
+        }
+    }
+`;

@@ -19,6 +19,7 @@ export type MetadataBrowseSettings = {
 export enum BrowseTab {
     SOURCE_DEPRECATED = 'source',
     SOURCES = 'sources',
+    FEED = 'feed',
     EXTENSIONS = 'extensions',
     MIGRATE = 'migrate',
 }
