@@ -13,7 +13,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { CacheProvider } from '@emotion/react';
 import { useLingui } from '@lingui/react/macro';
 import type { AppTheme } from '@/features/theme/services/AppThemes.ts';
-import { getTheme } from '@/features/theme/services/AppThemes.ts';
+import { getTheme, resolveThemeId } from '@/features/theme/services/AppThemes.ts';
 import {
     createUpdateMetadataServerSettings,
     useMetadataServerSettings,
@@ -65,7 +65,7 @@ export const AppThemeContextProvider = ({ children }: { children: ReactNode }) =
     const areMetadataServerSettingsReady =
         !metadataServerSettingsRequest.loading && !metadataServerSettingsRequest.error;
 
-    const appTheme = areMetadataServerSettingsReady ? serverAppTheme : localAppTheme.id;
+    const appTheme = resolveThemeId(areMetadataServerSettingsReady ? serverAppTheme : localAppTheme.id);
     const actualThemeMode = areMetadataServerSettingsReady ? themeMode : localThemeMode;
     const currentDirection = getLanguageReadingDirection(locale);
 

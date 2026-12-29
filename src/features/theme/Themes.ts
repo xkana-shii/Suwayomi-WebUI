@@ -44,6 +44,150 @@ export const themes = {
             },
         },
     },
+    cottoncandy: {
+        isCustom: false,
+        getName: () => t`Cotton Candy`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#8f4a4c',
+                        },
+                        secondary: {
+                            main: '#00696d',
+                        },
+                        background: {
+                            paper: '#fbeaeb',
+                            default: '#fff8f7',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ffb3b4',
+                        },
+                        secondary: {
+                            main: '#80d4d8',
+                        },
+                        background: {
+                            paper: '#261d1e',
+                            default: '#1a1111',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    mocha: {
+        isCustom: false,
+        getName: () => t`Mocha`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#89511f',
+                        },
+                        secondary: {
+                            main: '#815511',
+                        },
+                        background: {
+                            paper: '#fbebe1',
+                            default: '#fff8f5',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ffb77f',
+                        },
+                        secondary: {
+                            main: '#f6bc70',
+                        },
+                        background: {
+                            paper: '#261e18',
+                            default: '#19120c',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    catppuccin: {
+        isCustom: false,
+        getName: () => t`Catppuccin`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#8839ef',
+                        },
+                        secondary: {
+                            main: '#7287fd',
+                        },
+                        background: {
+                            paper: '#eff1f5',
+                            default: '#e6e9ef',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#cba6f7',
+                        },
+                        secondary: {
+                            main: '#b4befe',
+                        },
+                        background: {
+                            paper: '#1e1e2e',
+                            default: '#181825',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    greenapple: {
+        isCustom: false,
+        getName: () => t`Green Apple`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#005927',
+                        },
+                        secondary: {
+                            main: '#9d0012',
+                        },
+                        background: {
+                            paper: '#eaefe6',
+                            default: '#f6fbf2',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#7adb8f',
+                        },
+                        secondary: {
+                            main: '#ffb3ac',
+                        },
+                        background: {
+                            paper: '#1c211c',
+                            default: '#0f1510',
+                        },
+                    },
+                },
+            },
+        },
+    },
     lavender: {
         isCustom: false,
         getName: () => t`Lavender`,
@@ -52,28 +196,532 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#6D41C8',
+                            main: '#6d41c8',
                         },
                         secondary: {
-                            main: '#9bc841',
+                            main: '#7b46af',
                         },
                         background: {
-                            paper: '#E4D5F8',
-                            default: '#EDE2FF',
+                            paper: '#e4d5f8',
+                            default: '#ede2ff',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#a076fd',
+                            main: '#a177ff',
                         },
                         secondary: {
-                            main: '#d2fd76',
+                            main: '#cdbdff',
                         },
                         background: {
                             paper: '#1d193b',
                             default: '#111129',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    midnightdusk: {
+        isCustom: false,
+        getName: () => t`Midnight Dusk`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#bb0054',
+                        },
+                        secondary: {
+                            main: '#006638',
+                        },
+                        background: {
+                            paper: '#f9e6f1',
+                            default: '#fffbff',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#f02475',
+                        },
+                        secondary: {
+                            main: '#55971c',
+                        },
+                        background: {
+                            paper: '#281624',
+                            default: '#16151d',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    nord: {
+        isCustom: false,
+        getName: () => t`Nord`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#5e81ac',
+                        },
+                        secondary: {
+                            main: '#81a1c1',
+                        },
+                        background: {
+                            paper: '#dae0ea',
+                            default: '#eceff4',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#88c0d0',
+                        },
+                        secondary: {
+                            main: '#81a1c1',
+                        },
+                        background: {
+                            paper: '#414c5c',
+                            default: '#2e3440',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    strawberrydaiquiri: {
+        isCustom: false,
+        getName: () => t`Strawberry Daiquiri`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#a10833',
+                        },
+                        secondary: {
+                            main: '#5f441d',
+                        },
+                        background: {
+                            paper: '#f6eaed',
+                            default: '#fafafa',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ffb2b8',
+                        },
+                        secondary: {
+                            main: '#ed4a65',
+                        },
+                        background: {
+                            paper: '#322727',
+                            default: '#201a1a',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    tako: {
+        isCustom: false,
+        getName: () => t`Tako`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#66577e',
+                        },
+                        secondary: {
+                            main: '#f3b375',
+                        },
+                        background: {
+                            paper: '#e8e0eb',
+                            default: '#f7f5ff',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#f3b375',
+                        },
+                        secondary: {
+                            main: '#66577e',
+                        },
+                        background: {
+                            paper: '#2a2a3c',
+                            default: '#21212e',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    tealturquoise: {
+        isCustom: false,
+        getName: () => t`Teal & Turquoise`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#008080',
+                        },
+                        secondary: {
+                            main: '#ff7f7f',
+                        },
+                        background: {
+                            paper: '#ebf3f1',
+                            default: '#fafafa',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#40e0d0',
+                        },
+                        secondary: {
+                            main: '#bf1f2f',
+                        },
+                        background: {
+                            paper: '#233133',
+                            default: '#202125',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    tidalwave: {
+        isCustom: false,
+        getName: () => t`Tidal Wave`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#006780',
+                        },
+                        secondary: {
+                            main: '#92f7bc',
+                        },
+                        background: {
+                            paper: '#e8eff5',
+                            default: '#fdfbff',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#5ed4fc',
+                        },
+                        secondary: {
+                            main: '#92f7bc',
+                        },
+                        background: {
+                            paper: '#082b4b',
+                            default: '#001c3b',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    yinyang: {
+        isCustom: false,
+        getName: () => t`Yin & Yang`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#000000',
+                        },
+                        secondary: {
+                            main: '#ffffff',
+                        },
+                        background: {
+                            paper: '#e8e8e8',
+                            default: '#fdfdfd',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ffffff',
+                        },
+                        secondary: {
+                            main: '#000000',
+                        },
+                        background: {
+                            paper: '#313131',
+                            default: '#1e1e1e',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    yotsuba: {
+        isCustom: false,
+        getName: () => t`Yotsuba`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#ae3200',
+                        },
+                        secondary: {
+                            main: '#6b5e2f',
+                        },
+                        background: {
+                            paper: '#f6ebe7',
+                            default: '#fcfcfc',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ffb59d',
+                        },
+                        secondary: {
+                            main: '#d7c68d',
+                        },
+                        background: {
+                            paper: '#332723',
+                            default: '#211a18',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    tokyonight: {
+        isCustom: false,
+        getName: () => t`Tokyo Night`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#2e7de9',
+                        },
+                        secondary: {
+                            main: '#007197',
+                        },
+                        background: {
+                            paper: '#c1c9df',
+                            default: '#e1e2e7',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#82aaff',
+                        },
+                        secondary: {
+                            main: '#86e1fc',
+                        },
+                        background: {
+                            paper: '#2d304b',
+                            default: '#222436',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    monochrome: {
+        isCustom: false,
+        getName: () => t`Monochrome`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#000000',
+                        },
+                        secondary: {
+                            main: '#888888',
+                        },
+                        background: {
+                            paper: '#ffffff',
+                            default: '#ffffff',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ffffff',
+                        },
+                        secondary: {
+                            main: '#777777',
+                        },
+                        background: {
+                            paper: '#000000',
+                            default: '#000000',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    cloudflare: {
+        isCustom: false,
+        getName: () => t`Cloudflare`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#f38020',
+                        },
+                        secondary: {
+                            main: '#eff2f5',
+                        },
+                        background: {
+                            paper: '#b9b0cc',
+                            default: '#eff2f5',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#f38020',
+                        },
+                        secondary: {
+                            main: '#1b1b22',
+                        },
+                        background: {
+                            paper: '#3f3f46',
+                            default: '#1b1b22',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    doom: {
+        isCustom: false,
+        getName: () => t`Doom`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#ff0000',
+                        },
+                        secondary: {
+                            main: '#bfbfbf',
+                        },
+                        background: {
+                            paper: '#4d4d4d',
+                            default: '#212121',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#ff0000',
+                        },
+                        secondary: {
+                            main: '#bfbfbf',
+                        },
+                        background: {
+                            paper: '#303030',
+                            default: '#1b1b1b',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    matrix: {
+        isCustom: false,
+        getName: () => t`Matrix`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#00ff00',
+                        },
+                        secondary: {
+                            main: '#000000',
+                        },
+                        background: {
+                            paper: '#111111',
+                            default: '#000000',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#00ff00',
+                        },
+                        secondary: {
+                            main: '#ffffff',
+                        },
+                        background: {
+                            paper: '#212121',
+                            default: '#111111',
+                        },
+                    },
+                },
+            },
+        },
+    },
+    sapphire: {
+        isCustom: false,
+        getName: () => t`Sapphire`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#1e88e5',
+                        },
+                        secondary: {
+                            main: '#e1f5fe',
+                        },
+                        background: {
+                            paper: '#b3e5fc',
+                            default: '#ffffff',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#1e88e5',
+                        },
+                        secondary: {
+                            main: '#212121',
+                        },
+                        background: {
+                            paper: '#424242',
+                            default: '#212121',
                         },
                     },
                 },
@@ -108,246 +756,6 @@ export const themes = {
             },
         },
     },
-    rosegold: {
-        isCustom: false,
-        getName: () => t`Rosegold`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#C07F7A',
-                        },
-                        secondary: {
-                            main: '#7ABBC0',
-                        },
-                        background: {
-                            paper: '#EAE1E0',
-                            default: '#F3EFEE',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#E9A7A1',
-                        },
-                        secondary: {
-                            main: '#A1E3E9',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    'forest dew': {
-        isCustom: false,
-        getName: () => t`Forest Dew`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#53a584',
-                        },
-                        secondary: {
-                            main: '#a55374',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#53a584',
-                        },
-                        secondary: {
-                            main: '#a55374',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    'montain sunset': {
-        isCustom: false,
-        getName: () => t`Mountain Sunset`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#974258',
-                        },
-                        secondary: {
-                            main: '#429780',
-                        },
-                        background: {
-                            paper: '#e5d6da',
-                            default: '#f7f3f4',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#c55a77',
-                        },
-                        secondary: {
-                            main: '#5ac5a8',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    crimson: {
-        isCustom: false,
-        getName: () => t`Crimson`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#DC143C',
-                        },
-                        secondary: {
-                            main: '#14DCB4',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#DC143C',
-                        },
-                        secondary: {
-                            main: '#14DCB4',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    'minty miracles': {
-        isCustom: false,
-        getName: () => t`Minty Miracles`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#00c56a',
-                        },
-                        secondary: {
-                            main: '#c5005c',
-                        },
-                        background: {
-                            paper: '#d6eae0',
-                            default: '#e9f3ee',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#5CE6A1',
-                        },
-                        secondary: {
-                            main: '#E65CA1',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    'orange juice': {
-        isCustom: false,
-        getName: () => t`Orange Juice`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#e74c00',
-                        },
-                        secondary: {
-                            main: '#009ae7',
-                        },
-                        background: {
-                            paper: '#ede3d3',
-                            default: '#f5f0e8',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#ffb546',
-                        },
-                        secondary: {
-                            main: '#4690ff',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    'bright pink': {
-        isCustom: false,
-        getName: () => t`Bright Pink`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#FF007F',
-                        },
-                        secondary: {
-                            main: '#00FF80',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#FF007F',
-                        },
-                        secondary: {
-                            main: '#00FF80',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    veronica: {
-        isCustom: false,
-        getName: () => t`Veronica`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#A020F0',
-                        },
-                        secondary: {
-                            main: '#70F020',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#A020F0',
-                        },
-                        secondary: {
-                            main: '#70F020',
-                        },
-                    },
-                },
-            },
-        },
-    },
     'tree frog green': {
         isCustom: false,
         getName: () => t`Tree Frog Green`,
@@ -374,38 +782,6 @@ export const themes = {
                         },
                         secondary: {
                             main: '#7531CE',
-                        },
-                    },
-                },
-            },
-        },
-    },
-    'ying and yang': {
-        isCustom: false,
-        getName: () => t`Ying & Yang`,
-        muiTheme: {
-            colorSchemes: {
-                light: {
-                    palette: {
-                        primary: {
-                            main: '#000',
-                        },
-                        secondary: {
-                            main: '#fff',
-                        },
-                        background: {
-                            paper: '#efefef',
-                            default: '#fff',
-                        },
-                    },
-                },
-                dark: {
-                    palette: {
-                        primary: {
-                            main: '#fff',
-                        },
-                        secondary: {
-                            main: '#000',
                         },
                     },
                 },

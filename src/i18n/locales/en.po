@@ -861,10 +861,6 @@ msgstr "Briefly show current mode when reader is opened or mode got changed"
 msgid "Briefly show tap zone layout preview when reader is opened or layout got changed"
 msgstr "Briefly show tap zone layout preview when reader is opened or layout got changed"
 
-#: src/features/theme/Themes.ts
-msgid "Bright Pink"
-msgstr "Bright Pink"
-
 #: src/features/browse/screens/Browse.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
@@ -997,6 +993,10 @@ msgstr "Category Name"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Category selection dialog"
 msgstr "Category selection dialog"
+
+#: src/features/theme/Themes.ts
+msgid "Catppuccin"
+msgstr "Catppuccin"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "CBZ MIME-Type"
@@ -1163,6 +1163,10 @@ msgstr "Client data"
 msgid "Close"
 msgstr "Close"
 
+#: src/features/theme/Themes.ts
+msgid "Cloudflare"
+msgstr "Cloudflare"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Cloudflare bypass"
 msgstr "Cloudflare bypass"
@@ -1276,6 +1280,10 @@ msgstr "Copy"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Copy index url"
 msgstr "Copy index url"
+
+#: src/features/theme/Themes.ts
+msgid "Cotton Candy"
+msgstr "Cotton Candy"
 
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Could not add extension store"
@@ -1543,10 +1551,6 @@ msgstr "Creating backup…"
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Creating theme…"
 msgstr "Creating theme…"
-
-#: src/features/theme/Themes.ts
-msgid "Crimson"
-msgstr "Crimson"
 
 #: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 msgid "Crop borders"
@@ -1821,6 +1825,10 @@ msgstr "Don't show this dialog again"
 #: src/features/settings/Settings.constants.ts
 msgid "Done"
 msgstr "Done"
+
+#: src/features/theme/Themes.ts
+msgid "Doom"
+msgstr "Doom"
 
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Double page"
@@ -2307,10 +2315,6 @@ msgstr "Flavor"
 msgid "Followers"
 msgstr "Followers"
 
-#: src/features/theme/Themes.ts
-msgid "Forest Dew"
-msgstr "Forest Dew"
-
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Forget manga categories"
 msgstr "Forget manga categories"
@@ -2391,6 +2395,10 @@ msgstr "Grayscale"
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Green"
 msgstr "Green"
+
+#: src/features/theme/Themes.ts
+msgid "Green Apple"
+msgstr "Green Apple"
 
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsInterval.tsx
 #: src/features/settings/components/webUI/WebUIUpdateIntervalSetting.tsx
@@ -3055,6 +3063,10 @@ msgstr "Match the library search even with typos or words in a different order, 
 msgid "Matches"
 msgstr "Matches"
 
+#: src/features/theme/Themes.ts
+msgid "Matrix"
+msgstr "Matrix"
+
 #: src/features/manga/components/details/MangaKomikkuInfo.tsx
 msgid "Mature"
 msgstr "Mature"
@@ -3090,6 +3102,10 @@ msgstr "Metadata reset to source"
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 msgid "Metadata updated successfully"
 msgstr "Metadata updated successfully"
+
+#: src/features/theme/Themes.ts
+msgid "Midnight Dusk"
+msgstr "Midnight Dusk"
 
 #: src/features/browse/screens/Browse.tsx
 #: src/features/manga/components/MangaToolbarMenu.tsx
@@ -3144,10 +3160,6 @@ msgstr "MIME-Type"
 msgid "MIME-Type target"
 msgstr "MIME-Type target"
 
-#: src/features/theme/Themes.ts
-msgid "Minty Miracles"
-msgstr "Minty Miracles"
-
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Minute"
 msgstr "Minute"
@@ -3170,9 +3182,17 @@ msgstr "Missing: {0}"
 msgid "Mobile"
 msgstr "Mobile"
 
+#: src/features/theme/Themes.ts
+msgid "Mocha"
+msgstr "Mocha"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Modern"
 msgstr "Modern"
+
+#: src/features/theme/Themes.ts
+msgid "Monochrome"
+msgstr "Monochrome"
 
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/More.tsx
@@ -3182,10 +3202,6 @@ msgstr "More"
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Most preferred first. Uncheck a scanlator to hide all its chapters."
 msgstr "Most preferred first. Uncheck a scanlator to hide all its chapters."
-
-#: src/features/theme/Themes.ts
-msgid "Mountain Sunset"
-msgstr "Mountain Sunset"
 
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Move {scanlator} down"
@@ -3329,6 +3345,10 @@ msgstr "None"
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 msgid "None (top level)"
 msgstr "None (top level)"
+
+#: src/features/theme/Themes.ts
+msgid "Nord"
+msgstr "Nord"
 
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Not in the current chapter list"
@@ -3526,10 +3546,6 @@ msgstr "or"
 #: src/features/chapter/bookmark/BookmarkColor.ts
 msgid "Orange"
 msgstr "Orange"
-
-#: src/features/theme/Themes.ts
-msgid "Orange Juice"
-msgstr "Orange Juice"
 
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Original size"
@@ -3968,8 +3984,8 @@ msgid "Right to left"
 msgstr "Right to left"
 
 #: src/features/theme/Themes.ts
-msgid "Rosegold"
-msgstr "Rosegold"
+msgid "Sapphire"
+msgstr "Sapphire"
 
 #: src/features/manga/components/details/EditMangaMetadataDialog.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
@@ -4581,6 +4597,10 @@ msgstr "Stop global update"
 msgid "Stop the running Suwayomi-Server process from the WebUI"
 msgstr "Stop the running Suwayomi-Server process from the WebUI"
 
+#: src/features/theme/Themes.ts
+msgid "Strawberry Daiquiri"
+msgstr "Strawberry Daiquiri"
+
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageScale.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingStretchPage.tsx
 msgid "Stretch small pages"
@@ -4690,6 +4710,10 @@ msgstr "System"
 msgid "Tabs"
 msgstr "Tabs"
 
+#: src/features/theme/Themes.ts
+msgid "Tako"
+msgstr "Tako"
+
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneLayout.tsx
 msgid "Tap zones"
 msgstr "Tap zones"
@@ -4697,6 +4721,10 @@ msgstr "Tap zones"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Target mode"
 msgstr "Target mode"
+
+#: src/features/theme/Themes.ts
+msgid "Teal & Turquoise"
+msgstr "Teal & Turquoise"
 
 #: src/features/manga/components/details/MangaKomikkuInfo.tsx
 msgid "Teen"
@@ -4848,6 +4876,10 @@ msgstr "This will delete the saved search \"{savedSearch}\""
 msgid "This will remove the tracking locally."
 msgstr "This will remove the tracking locally."
 
+#: src/features/theme/Themes.ts
+msgid "Tidal Wave"
+msgstr "Tidal Wave"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Tiny"
 msgstr "Tiny"
@@ -4887,6 +4919,10 @@ msgstr "Toggle offset double spreads"
 #: src/features/reader/hotkeys/settings/components/ReaderSettingHotkey.tsx
 msgid "Toggle stretch image"
 msgstr "Toggle stretch image"
+
+#: src/features/theme/Themes.ts
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
 
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Top"
@@ -5212,10 +5248,6 @@ msgstr "Username"
 msgid "Value"
 msgstr "Value"
 
-#: src/features/theme/Themes.ts
-msgid "Veronica"
-msgstr "Veronica"
-
 #: src/features/extension/info/components/Meta.tsx
 msgid "Version"
 msgstr "Version"
@@ -5337,8 +5369,12 @@ msgid "Yesterday at {timeString}"
 msgstr "Yesterday at {timeString}"
 
 #: src/features/theme/Themes.ts
-msgid "Ying & Yang"
-msgstr "Ying & Yang"
+msgid "Yin & Yang"
+msgstr "Yin & Yang"
+
+#: src/features/theme/Themes.ts
+msgid "Yotsuba"
+msgstr "Yotsuba"
 
 #. placeholder {0}: category.name
 #: src/features/category/components/CategorySettingsCard.tsx
