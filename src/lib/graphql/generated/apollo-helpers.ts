@@ -456,6 +456,11 @@ export type DeleteDownloadedChaptersPayloadFieldPolicy = {
     chapters?: FieldPolicy<any> | FieldReadFunction<any>;
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type DeleteFeedPayloadKeySpecifier = ('clientMutationId' | 'feeds' | DeleteFeedPayloadKeySpecifier)[];
+export type DeleteFeedPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    feeds?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type DeleteGlobalMetaPayloadKeySpecifier = ('clientMutationId' | 'meta' | DeleteGlobalMetaPayloadKeySpecifier)[];
 export type DeleteGlobalMetaPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -469,6 +474,15 @@ export type DeleteGlobalMetasPayloadKeySpecifier = (
 export type DeleteGlobalMetasPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type DeleteGoogleDriveDataPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'deleted'
+    | DeleteGoogleDriveDataPayloadKeySpecifier
+)[];
+export type DeleteGoogleDriveDataPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleted?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type DeleteMangaMetaPayloadKeySpecifier = (
     | 'clientMutationId'
@@ -761,6 +775,19 @@ export type ExtensionTypeFieldPolicy = {
     versionCode?: FieldPolicy<any> | FieldReadFunction<any>;
     versionCodeLong?: FieldPolicy<any> | FieldReadFunction<any>;
     versionName?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type FeedPayloadKeySpecifier = ('clientMutationId' | 'feed' | FeedPayloadKeySpecifier)[];
+export type FeedPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    feed?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type FeedTypeKeySpecifier = ('global' | 'id' | 'order' | 'savedSearchId' | 'source' | FeedTypeKeySpecifier)[];
+export type FeedTypeFieldPolicy = {
+    global?: FieldPolicy<any> | FieldReadFunction<any>;
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    order?: FieldPolicy<any> | FieldReadFunction<any>;
+    savedSearchId?: FieldPolicy<any> | FieldReadFunction<any>;
+    source?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type FetchChapterPagesPayloadKeySpecifier = (
     | 'chapter'
@@ -1387,6 +1414,7 @@ export type MultiSelectListPreferenceFieldPolicy = {
 };
 export type MutationKeySpecifier = (
     | 'addExtensionStore'
+    | 'addFeed'
     | 'applyMetadataMatch'
     | 'approveGoogleDriveRestore'
     | 'bindTrack'
@@ -1409,8 +1437,10 @@ export type MutationKeySpecifier = (
     | 'deleteChapterMetas'
     | 'deleteDownloadedChapter'
     | 'deleteDownloadedChapters'
+    | 'deleteFeed'
     | 'deleteGlobalMeta'
     | 'deleteGlobalMetas'
+    | 'deleteGoogleDriveData'
     | 'deleteMangaMeta'
     | 'deleteMangaMetas'
     | 'deleteSavedSearch'
@@ -1508,6 +1538,7 @@ export type MutationKeySpecifier = (
 )[];
 export type MutationFieldPolicy = {
     addExtensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
+    addFeed?: FieldPolicy<any> | FieldReadFunction<any>;
     applyMetadataMatch?: FieldPolicy<any> | FieldReadFunction<any>;
     approveGoogleDriveRestore?: FieldPolicy<any> | FieldReadFunction<any>;
     bindTrack?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1530,8 +1561,10 @@ export type MutationFieldPolicy = {
     deleteChapterMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteDownloadedChapter?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteDownloadedChapters?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleteFeed?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteGlobalMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteGlobalMetas?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleteGoogleDriveData?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteMangaMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteMangaMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteSavedSearch?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1978,6 +2011,7 @@ export type QueryKeySpecifier = (
     | 'extensionStore'
     | 'extensionStores'
     | 'extensions'
+    | 'feeds'
     | 'getWebUIUpdateStatus'
     | 'googleDriveHistory'
     | 'googleDriveStatus'
@@ -2026,6 +2060,7 @@ export type QueryFieldPolicy = {
     extensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
     extensionStores?: FieldPolicy<any> | FieldReadFunction<any>;
     extensions?: FieldPolicy<any> | FieldReadFunction<any>;
+    feeds?: FieldPolicy<any> | FieldReadFunction<any>;
     getWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     googleDriveHistory?: FieldPolicy<any> | FieldReadFunction<any>;
     googleDriveStatus?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3896,6 +3931,10 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | DeleteDownloadedChaptersPayloadKeySpecifier);
         fields?: DeleteDownloadedChaptersPayloadFieldPolicy;
     };
+    DeleteFeedPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | DeleteFeedPayloadKeySpecifier | (() => undefined | DeleteFeedPayloadKeySpecifier);
+        fields?: DeleteFeedPayloadFieldPolicy;
+    };
     DeleteGlobalMetaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
             | false
@@ -3909,6 +3948,13 @@ export type StrictTypedTypePolicies = {
             | DeleteGlobalMetasPayloadKeySpecifier
             | (() => undefined | DeleteGlobalMetasPayloadKeySpecifier);
         fields?: DeleteGlobalMetasPayloadFieldPolicy;
+    };
+    DeleteGoogleDriveDataPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | DeleteGoogleDriveDataPayloadKeySpecifier
+            | (() => undefined | DeleteGoogleDriveDataPayloadKeySpecifier);
+        fields?: DeleteGoogleDriveDataPayloadFieldPolicy;
     };
     DeleteMangaMetaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | DeleteMangaMetaPayloadKeySpecifier | (() => undefined | DeleteMangaMetaPayloadKeySpecifier);
@@ -4032,6 +4078,14 @@ export type StrictTypedTypePolicies = {
     ExtensionType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ExtensionTypeKeySpecifier | (() => undefined | ExtensionTypeKeySpecifier);
         fields?: ExtensionTypeFieldPolicy;
+    };
+    FeedPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | FeedPayloadKeySpecifier | (() => undefined | FeedPayloadKeySpecifier);
+        fields?: FeedPayloadFieldPolicy;
+    };
+    FeedType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | FeedTypeKeySpecifier | (() => undefined | FeedTypeKeySpecifier);
+        fields?: FeedTypeFieldPolicy;
     };
     FetchChapterPagesPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:

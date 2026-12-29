@@ -79,6 +79,41 @@ export const GoogleDriveSyncSettings = () => {
         );
     };
 
+    const download = async (copyId?: string) =>
+        run(
+            async () => {
+                const response = await requestManager
+                    .getClient()
+                    .get(`/api/v1/google-drive/download${copyId ? `?copy=${encodeURIComponent(copyId)}` : ''}`);
+                const url = URL.createObjectURL(await response.blob());
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Suwayomi_drive_copy.proto.gz';
+                link.click();
+                URL.revokeObjectURL(url);
+            },
+            t`Could not download the file`,
+        );
+
+    const deleteData = async () => {
+        try {
+            await Confirmation.show({
+                title: t`Delete the sync data on Google Drive?`,
+                message: t`The library, its copies and the log are deleted from your Google Drive for every device. The backups in the visible folder stay. The next sync uploads this server's library again.`,
+            });
+        } catch {
+            return;
+        }
+        await run(
+            async () => {
+                await requestManager.deleteGoogleDriveData().response;
+                await historyRequest.refetch();
+                Notifications.show(t`The sync data was deleted from Google Drive.`, { variant: 'success' });
+            },
+            t`Could not delete the sync data`,
+        );
+    };
+
     return (
         <List
             subheader={
@@ -197,9 +232,17 @@ export const GoogleDriveSyncSettings = () => {
                         />
                     </ListItem>
                 ))}
+                <ListItem>
+                    <ListItemText primary={t`Library on Google Drive`} />
+                    <Button onClick={() => download()}>{t`Download`}</Button>
+                    <Button color="error" onClick={deleteData}>
+                        {t`Delete sync data`}
+                    </Button>
+                </ListItem>
                 {history?.copies.map((copy) => (
                     <ListItem key={copy.id}>
                         <ListItemText primary={t`Copy from ${seconds(copy.savedAt)}`} />
+                        <Button onClick={() => download(copy.id)}>{t`Download`}</Button>
                         <Button onClick={() => restoreCopy(copy.id, seconds(copy.savedAt))}>{t`Restore`}</Button>
                     </ListItem>
                 ))}

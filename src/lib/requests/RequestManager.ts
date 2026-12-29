@@ -120,6 +120,8 @@ import type {
     SaveSearchMutationVariables,
     DeleteSavedSearchMutation,
     DeleteSavedSearchMutationVariables,
+    DeleteGoogleDriveDataMutation,
+    DeleteGoogleDriveDataMutationVariables,
     GetGoogleDriveStatusQuery,
     GetGoogleDriveStatusQueryVariables,
     GetGoogleDriveHistoryQuery,
@@ -453,6 +455,7 @@ import {
 } from '@/lib/graphql/source/SourceOrganization.ts';
 import {
     APPROVE_GOOGLE_DRIVE_RESTORE,
+    DELETE_GOOGLE_DRIVE_DATA,
     GET_GOOGLE_DRIVE_HISTORY,
     GET_GOOGLE_DRIVE_STATUS,
     RESTORE_GOOGLE_DRIVE_COPY,
@@ -4563,6 +4566,17 @@ export class RequestManager {
             GQLMethod.MUTATION,
             APPROVE_GOOGLE_DRIVE_RESTORE,
             {},
+            options,
+        );
+    }
+
+    public deleteGoogleDriveData(
+        options?: MutationOptions<DeleteGoogleDriveDataMutation, DeleteGoogleDriveDataMutationVariables>,
+    ): AbortableApolloMutationResponse<DeleteGoogleDriveDataMutation> {
+        return this.doRequest<DeleteGoogleDriveDataMutation, DeleteGoogleDriveDataMutationVariables>(
+            GQLMethod.MUTATION,
+            DELETE_GOOGLE_DRIVE_DATA,
+            { input: {} },
             options,
         );
     }

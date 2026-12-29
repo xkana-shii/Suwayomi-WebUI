@@ -5424,6 +5424,15 @@ export type RestoreGoogleDriveCopyMutation = {
     restoreGoogleDriveCopy: { __typename: 'RestoreGoogleDriveCopyPayload'; clientMutationId: string | null };
 };
 
+export type DeleteGoogleDriveDataMutationVariables = Exact<{
+    input: Types.DeleteGoogleDriveDataInput;
+}>;
+
+export type DeleteGoogleDriveDataMutation = {
+    __typename: 'Mutation';
+    deleteGoogleDriveData: { __typename: 'DeleteGoogleDriveDataPayload'; deleted: boolean };
+};
+
 export type SyncStatusFieldsFragment = {
     __typename: 'SyncStatus';
     backupRestoreId: string | null;

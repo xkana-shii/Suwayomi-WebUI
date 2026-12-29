@@ -1374,10 +1374,18 @@ msgstr "Could not create theme"
 msgid "Could not delete category"
 msgstr "Could not delete category"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not delete the sync data"
+msgstr "Could not delete the sync data"
+
 #. placeholder {0}: theme.getName()
 #: src/features/theme/components/ThemeList.tsx
 msgid "Could not delete theme \"{0}\""
 msgstr "Could not delete theme \"{0}\""
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not download the file"
+msgstr "Could not download the file"
 
 #: src/features/manga/components/details/MangaDetails.tsx
 msgid "Could not find source. Check your installed extensions."
@@ -1768,6 +1776,14 @@ msgstr "Delete search"
 msgid "Delete selected"
 msgstr "Delete selected"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Delete sync data"
+msgstr "Delete sync data"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Delete the sync data on Google Drive?"
+msgstr "Delete the sync data on Google Drive?"
+
 #. placeholder {0}: theme.getName()
 #: src/features/theme/components/ThemeList.tsx
 msgid "Deleted theme \"{0}\""
@@ -1888,6 +1904,7 @@ msgstr "Doujinshi"
 #: src/features/chapter/Chapter.constants.ts
 #: src/features/chapter/components/buttons/ChapterDownloadButton.tsx
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
 msgid "Download"
 msgstr "Download"
 
@@ -2915,6 +2932,10 @@ msgstr "Library entries"
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 msgid "Library manga are added and removed automatically by their tracker status. A subcategory only applies to manga in its branch."
 msgstr "Library manga are added and removed automatically by their tracker status. A subcategory only applies to manga in its branch."
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Library on Google Drive"
+msgstr "Library on Google Drive"
 
 #: src/features/chapter/components/ChapterSettingsSection.tsx
 msgid "Library refresh with subcategories"
@@ -4875,6 +4896,10 @@ msgstr "The last 10 copies of the file are kept, and a backup is saved before ev
 msgid "The library on Google Drive goes back to the copy from {savedAt} on every device. The other devices ask before they use it, and this server takes it at its next sync. What is on Drive now is kept as a copy too."
 msgstr "The library on Google Drive goes back to the copy from {savedAt} on every device. The other devices ask before they use it, and this server takes it at its next sync. What is on Drive now is kept as a copy too."
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "The library, its copies and the log are deleted from your Google Drive for every device. The backups in the visible folder stay. The next sync uploads this server's library again."
+msgstr "The library, its copies and the log are deleted from your Google Drive for every device. The backups in the visible folder stay. The next sync uploads this server's library again."
+
 #: src/features/settings/Settings.constants.ts
 msgid "The login will be handled by the client."
 msgstr "The login will be handled by the client."
@@ -4934,6 +4959,10 @@ msgstr "The server is taking too long to respond. Please try again."
 #: src/features/authentication/components/SplashScreen.tsx
 msgid "The server stops and has to be started again manually."
 msgstr "The server stops and has to be started again manually."
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "The sync data was deleted from Google Drive."
+msgstr "The sync data was deleted from Google Drive."
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "The theme name must be unique and has a limit of 16 characters"

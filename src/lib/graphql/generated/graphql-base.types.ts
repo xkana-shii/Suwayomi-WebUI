@@ -46,6 +46,13 @@ export type AddExtensionStorePayload = {
     extensionStore: ExtensionStoreType;
 };
 
+export type AddFeedInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    global: Scalars['Boolean']['input'];
+    savedSearchId?: InputMaybe<Scalars['Int']['input']>;
+    source: Scalars['LongString']['input'];
+};
+
 export type ApplyMetadataMatchInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     externalId: Scalars['String']['input'];
@@ -696,6 +703,17 @@ export type DeleteDownloadedChaptersPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
 };
 
+export type DeleteFeedInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    id: Scalars['Int']['input'];
+};
+
+export type DeleteFeedPayload = {
+    __typename?: 'DeleteFeedPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    feeds: Array<FeedType>;
+};
+
 export type DeleteGlobalMetaInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     key: Scalars['String']['input'];
@@ -717,6 +735,16 @@ export type DeleteGlobalMetasPayload = {
     __typename?: 'DeleteGlobalMetasPayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
     metas: Array<GlobalMetaType>;
+};
+
+export type DeleteGoogleDriveDataInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type DeleteGoogleDriveDataPayload = {
+    __typename?: 'DeleteGoogleDriveDataPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    deleted: Scalars['Boolean']['output'];
 };
 
 export type DeleteMangaMetaInput = {
@@ -1121,6 +1149,21 @@ export type ExtensionType = {
     versionCode: Scalars['Int']['output'];
     versionCodeLong: Scalars['LongString']['output'];
     versionName: Scalars['String']['output'];
+};
+
+export type FeedPayload = {
+    __typename?: 'FeedPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    feed: FeedType;
+};
+
+export type FeedType = {
+    __typename?: 'FeedType';
+    global: Scalars['Boolean']['output'];
+    id: Scalars['Int']['output'];
+    order: Scalars['Int']['output'];
+    savedSearchId?: Maybe<Scalars['Int']['output']>;
+    source: Scalars['LongString']['output'];
 };
 
 export type FetchChapterPagesInput = {
@@ -1900,6 +1943,7 @@ export type MultiSelectListPreference = {
 export type Mutation = {
     __typename?: 'Mutation';
     addExtensionStore?: Maybe<AddExtensionStorePayload>;
+    addFeed: FeedPayload;
     applyMetadataMatch?: Maybe<ApplyMetadataMatchPayload>;
     approveGoogleDriveRestore: ApproveGoogleDriveRestorePayload;
     bindTrack: BindTrackPayload;
@@ -1924,8 +1968,10 @@ export type Mutation = {
     deleteChapterMetas?: Maybe<DeleteChapterMetasPayload>;
     deleteDownloadedChapter?: Maybe<DeleteDownloadedChapterPayload>;
     deleteDownloadedChapters?: Maybe<DeleteDownloadedChaptersPayload>;
+    deleteFeed: DeleteFeedPayload;
     deleteGlobalMeta?: Maybe<DeleteGlobalMetaPayload>;
     deleteGlobalMetas?: Maybe<DeleteGlobalMetasPayload>;
+    deleteGoogleDriveData: DeleteGoogleDriveDataPayload;
     deleteMangaMeta?: Maybe<DeleteMangaMetaPayload>;
     deleteMangaMetas?: Maybe<DeleteMangaMetasPayload>;
     deleteSavedSearch: DeleteSavedSearchPayload;
@@ -2030,6 +2076,10 @@ export type MutationAddExtensionStoreArgs = {
     input: AddExtensionStoreInput;
 };
 
+export type MutationAddFeedArgs = {
+    input: AddFeedInput;
+};
+
 export type MutationApplyMetadataMatchArgs = {
     input: ApplyMetadataMatchInput;
 };
@@ -2118,12 +2168,20 @@ export type MutationDeleteDownloadedChaptersArgs = {
     input: DeleteDownloadedChaptersInput;
 };
 
+export type MutationDeleteFeedArgs = {
+    input: DeleteFeedInput;
+};
+
 export type MutationDeleteGlobalMetaArgs = {
     input: DeleteGlobalMetaInput;
 };
 
 export type MutationDeleteGlobalMetasArgs = {
     input: DeleteGlobalMetasInput;
+};
+
+export type MutationDeleteGoogleDriveDataArgs = {
+    input: DeleteGoogleDriveDataInput;
 };
 
 export type MutationDeleteMangaMetaArgs = {
@@ -2998,6 +3056,7 @@ export type Query = {
     extensionStore: ExtensionStoreType;
     extensionStores: ExtensionStoreNodeList;
     extensions: ExtensionNodeList;
+    feeds: Array<FeedType>;
     getWebUIUpdateStatus: WebUiUpdateStatus;
     googleDriveHistory: GoogleDriveHistory;
     googleDriveStatus: GoogleDriveStatus;

@@ -96,3 +96,11 @@ export const RESTORE_GOOGLE_DRIVE_COPY = gql`
         }
     }
 `;
+
+export const DELETE_GOOGLE_DRIVE_DATA = gql`
+    mutation DELETE_GOOGLE_DRIVE_DATA($input: DeleteGoogleDriveDataInput!) {
+        deleteGoogleDriveData(input: $input) {
+            deleted
+        }
+    }
+`;
