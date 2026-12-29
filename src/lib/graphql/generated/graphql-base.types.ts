@@ -60,6 +60,15 @@ export type ApplyMetadataMatchPayload = {
     manga: MangaType;
 };
 
+export type ApproveGoogleDriveRestoreInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ApproveGoogleDriveRestorePayload = {
+    __typename?: 'ApproveGoogleDriveRestorePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+};
+
 export enum AuthMode {
     /** @deprecated Please switch to another AuthMode */
     BasicAuth = 'BASIC_AUTH',
@@ -1219,6 +1228,48 @@ export type GlobalMetaTypeInput = {
     value: Scalars['String']['input'];
 };
 
+export type GoogleDriveCopy = {
+    __typename?: 'GoogleDriveCopy';
+    id: Scalars['String']['output'];
+    savedAt: Scalars['LongString']['output'];
+    size: Scalars['LongString']['output'];
+};
+
+export type GoogleDriveDevice = {
+    __typename?: 'GoogleDriveDevice';
+    id: Scalars['String']['output'];
+    lastSync: Scalars['LongString']['output'];
+    name: Scalars['String']['output'];
+};
+
+export type GoogleDriveHistory = {
+    __typename?: 'GoogleDriveHistory';
+    copies: Array<GoogleDriveCopy>;
+    devices: Array<GoogleDriveDevice>;
+    log: Array<GoogleDriveLogEntry>;
+};
+
+export type GoogleDriveLogEntry = {
+    __typename?: 'GoogleDriveLogEntry';
+    added: Scalars['Int']['output'];
+    at: Scalars['LongString']['output'];
+    deviceName: Scalars['String']['output'];
+    kind: Scalars['String']['output'];
+    received: Scalars['Int']['output'];
+    removed: Scalars['Int']['output'];
+    updated: Scalars['Int']['output'];
+};
+
+export type GoogleDriveStatus = {
+    __typename?: 'GoogleDriveStatus';
+    configured: Scalars['Boolean']['output'];
+    fileName: Scalars['String']['output'];
+    restorePending: Scalars['Boolean']['output'];
+    restoredBy?: Maybe<Scalars['String']['output']>;
+    selected: Scalars['Boolean']['output'];
+    signedIn: Scalars['Boolean']['output'];
+};
+
 export type GroupFilter = {
     __typename?: 'GroupFilter';
     filters: Array<Filter>;
@@ -1811,6 +1862,7 @@ export type Mutation = {
     __typename?: 'Mutation';
     addExtensionStore?: Maybe<AddExtensionStorePayload>;
     applyMetadataMatch?: Maybe<ApplyMetadataMatchPayload>;
+    approveGoogleDriveRestore: ApproveGoogleDriveRestorePayload;
     bindTrack: BindTrackPayload;
     bindTrackRecord?: Maybe<BindTrackRecordPayload>;
     clearCachedImages: ClearCachedImagesPayload;
@@ -1875,6 +1927,7 @@ export type Mutation = {
     resetUserSettings: ResetUserSettingsPayload;
     resetWebUIUpdateStatus?: Maybe<WebUiUpdateStatus>;
     restoreBackup: RestoreBackupPayload;
+    restoreGoogleDriveCopy: RestoreGoogleDriveCopyPayload;
     /** Revokes an outstanding user code. */
     revokeUserCode: RevokeUserCodePayload;
     searchMetadataProvider?: Maybe<SearchMetadataProviderPayload>;
@@ -1884,15 +1937,19 @@ export type Mutation = {
     setChapterMetas?: Maybe<SetChapterMetasPayload>;
     setGlobalMeta?: Maybe<SetGlobalMetaPayload>;
     setGlobalMetas?: Maybe<SetGlobalMetasPayload>;
+    setGoogleDriveFileName: SetGoogleDriveFileNamePayload;
     setMangaMeta?: Maybe<SetMangaMetaPayload>;
     setMangaMetas?: Maybe<SetMangaMetasPayload>;
     setPassword: SetPasswordPayload;
     setSettings: SetSettingsPayload;
     setSourceMeta?: Maybe<SetSourceMetaPayload>;
     setSourceMetas?: Maybe<SetSourceMetasPayload>;
+    setSyncService: SetSyncServicePayload;
     setUserSettings: SetUserSettingsPayload;
     shutdownServer?: Maybe<ShutdownServerPayload>;
+    signOutGoogleDrive: SignOutGoogleDrivePayload;
     startDownloader?: Maybe<StartDownloaderPayload>;
+    startGoogleDriveSignIn: StartGoogleDriveSignInPayload;
     startSync: StartSyncPayload;
     stopDownloader?: Maybe<StopDownloaderPayload>;
     trackProgress?: Maybe<TrackProgressPayload>;
@@ -1929,6 +1986,10 @@ export type MutationAddExtensionStoreArgs = {
 
 export type MutationApplyMetadataMatchArgs = {
     input: ApplyMetadataMatchInput;
+};
+
+export type MutationApproveGoogleDriveRestoreArgs = {
+    input: ApproveGoogleDriveRestoreInput;
 };
 
 export type MutationBindTrackArgs = {
@@ -2159,6 +2220,10 @@ export type MutationRestoreBackupArgs = {
     input: RestoreBackupInput;
 };
 
+export type MutationRestoreGoogleDriveCopyArgs = {
+    input: RestoreGoogleDriveCopyInput;
+};
+
 export type MutationRevokeUserCodeArgs = {
     input: RevokeUserCodeInput;
 };
@@ -2191,6 +2256,10 @@ export type MutationSetGlobalMetasArgs = {
     input: SetGlobalMetasInput;
 };
 
+export type MutationSetGoogleDriveFileNameArgs = {
+    input: SetGoogleDriveFileNameInput;
+};
+
 export type MutationSetMangaMetaArgs = {
     input: SetMangaMetaInput;
 };
@@ -2215,6 +2284,10 @@ export type MutationSetSourceMetasArgs = {
     input: SetSourceMetasInput;
 };
 
+export type MutationSetSyncServiceArgs = {
+    input: SetSyncServiceInput;
+};
+
 export type MutationSetUserSettingsArgs = {
     input: SetUserSettingsInput;
 };
@@ -2223,8 +2296,16 @@ export type MutationShutdownServerArgs = {
     input: ShutdownServerInput;
 };
 
+export type MutationSignOutGoogleDriveArgs = {
+    input: SignOutGoogleDriveInput;
+};
+
 export type MutationStartDownloaderArgs = {
     input: StartDownloaderInput;
+};
+
+export type MutationStartGoogleDriveSignInArgs = {
+    input: StartGoogleDriveSignInInput;
 };
 
 export type MutationStartSyncArgs = {
@@ -2844,6 +2925,8 @@ export type Query = {
     extensionStores: ExtensionStoreNodeList;
     extensions: ExtensionNodeList;
     getWebUIUpdateStatus: WebUiUpdateStatus;
+    googleDriveHistory: GoogleDriveHistory;
+    googleDriveStatus: GoogleDriveStatus;
     keptBackupData: KeptBackupData;
     koSyncStatus: KoSyncStatusPayload;
     lastSyncStatus?: Maybe<SyncStatus>;
@@ -3189,6 +3272,16 @@ export type RestoreBackupPayload = {
     status?: Maybe<BackupRestoreStatus>;
 };
 
+export type RestoreGoogleDriveCopyInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    copyId: Scalars['String']['input'];
+};
+
+export type RestoreGoogleDriveCopyPayload = {
+    __typename?: 'RestoreGoogleDriveCopyPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+};
+
 export type RevokeUserCodeInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     id: Scalars['Int']['input'];
@@ -3325,6 +3418,17 @@ export type SetGlobalMetasPayload = {
     metas: Array<GlobalMetaType>;
 };
 
+export type SetGoogleDriveFileNameInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    fileName: Scalars['String']['input'];
+};
+
+export type SetGoogleDriveFileNamePayload = {
+    __typename?: 'SetGoogleDriveFileNamePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    fileName: Scalars['String']['output'];
+};
+
 export type SetMangaMetaInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     meta: MangaMetaTypeInput;
@@ -3401,6 +3505,17 @@ export type SetSourceMetasPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
     metas: Array<SourceMetaType>;
     sources: Array<SourceType>;
+};
+
+export type SetSyncServiceInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    googleDrive: Scalars['Boolean']['input'];
+};
+
+export type SetSyncServicePayload = {
+    __typename?: 'SetSyncServicePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    googleDrive: Scalars['Boolean']['output'];
 };
 
 export type SetUserSettingsInput = {
@@ -3761,6 +3876,15 @@ export type ShutdownServerPayload = {
     success: Scalars['Boolean']['output'];
 };
 
+export type SignOutGoogleDriveInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SignOutGoogleDrivePayload = {
+    __typename?: 'SignOutGoogleDrivePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+};
+
 export enum SmartMergeMode {
     Disabled = 'DISABLED',
     Enabled = 'ENABLED',
@@ -3894,6 +4018,16 @@ export type StartDownloaderPayload = {
     __typename?: 'StartDownloaderPayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
     downloadStatus: DownloadStatus;
+};
+
+export type StartGoogleDriveSignInInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type StartGoogleDriveSignInPayload = {
+    __typename?: 'StartGoogleDriveSignInPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    url: Scalars['String']['output'];
 };
 
 export type StartSyncInput = {

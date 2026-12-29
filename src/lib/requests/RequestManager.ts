@@ -104,6 +104,22 @@ import type {
     GetSourceMangasFetchMutationVariables,
     GetSourcesListQuery,
     GetSourcesListQueryVariables,
+    GetGoogleDriveStatusQuery,
+    GetGoogleDriveStatusQueryVariables,
+    GetGoogleDriveHistoryQuery,
+    GetGoogleDriveHistoryQueryVariables,
+    SetSyncServiceMutation,
+    SetSyncServiceMutationVariables,
+    StartGoogleDriveSignInMutation,
+    StartGoogleDriveSignInMutationVariables,
+    SignOutGoogleDriveMutation,
+    SignOutGoogleDriveMutationVariables,
+    SetGoogleDriveFileNameMutation,
+    SetGoogleDriveFileNameMutationVariables,
+    ApproveGoogleDriveRestoreMutation,
+    ApproveGoogleDriveRestoreMutationVariables,
+    RestoreGoogleDriveCopyMutation,
+    RestoreGoogleDriveCopyMutationVariables,
     GetSyncStatusQuery,
     GetSyncStatusQueryVariables,
     GetUpdateStatusQuery,
@@ -409,6 +425,16 @@ import { assertIsDefined } from '@/base/Asserts.ts';
 import { GET_EXTENSION_STORE, GET_EXTENSION_STORES } from '@/lib/graphql/extension/store/ExtensionStoreQuery.ts';
 import { SYNC_SUBSCRIPTION } from '@/lib/graphql/sync/SyncSubscription.ts';
 import { START_SYNC } from '@/lib/graphql/sync/SyncMutation.ts';
+import {
+    APPROVE_GOOGLE_DRIVE_RESTORE,
+    GET_GOOGLE_DRIVE_HISTORY,
+    GET_GOOGLE_DRIVE_STATUS,
+    RESTORE_GOOGLE_DRIVE_COPY,
+    SET_GOOGLE_DRIVE_FILE_NAME,
+    SET_SYNC_SERVICE,
+    SIGN_OUT_GOOGLE_DRIVE,
+    START_GOOGLE_DRIVE_SIGN_IN,
+} from '@/lib/graphql/sync/GoogleDrive.ts';
 import { GET_SYNC_STATUS } from '@/lib/graphql/sync/SyncQuery.ts';
 import { WEBVIEW_CLEAR_CACHE_COOKIES } from '@/lib/graphql/web-view/WebViewMutation.ts';
 import type { Subscriber } from 'rxjs';
@@ -4360,6 +4386,88 @@ export class RequestManager {
             GQLMethod.MUTATION,
             START_SYNC,
             {},
+            options,
+        );
+    }
+
+    // fork: syncing through the file Komikku keeps in the user's Google Drive
+    public useGetGoogleDriveStatus(
+        options?: QueryHookOptions<GetGoogleDriveStatusQuery, GetGoogleDriveStatusQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetGoogleDriveStatusQuery, GetGoogleDriveStatusQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_GOOGLE_DRIVE_STATUS, {}, options);
+    }
+
+    public useGetGoogleDriveHistory(
+        options?: QueryHookOptions<GetGoogleDriveHistoryQuery, GetGoogleDriveHistoryQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetGoogleDriveHistoryQuery, GetGoogleDriveHistoryQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_GOOGLE_DRIVE_HISTORY, {}, options);
+    }
+
+    public setSyncService(
+        googleDrive: boolean,
+        options?: MutationOptions<SetSyncServiceMutation, SetSyncServiceMutationVariables>,
+    ): AbortableApolloMutationResponse<SetSyncServiceMutation> {
+        return this.doRequest<SetSyncServiceMutation, SetSyncServiceMutationVariables>(
+            GQLMethod.MUTATION,
+            SET_SYNC_SERVICE,
+            { input: { googleDrive } },
+            options,
+        );
+    }
+
+    public startGoogleDriveSignIn(
+        options?: MutationOptions<StartGoogleDriveSignInMutation, StartGoogleDriveSignInMutationVariables>,
+    ): AbortableApolloMutationResponse<StartGoogleDriveSignInMutation> {
+        return this.doRequest<StartGoogleDriveSignInMutation, StartGoogleDriveSignInMutationVariables>(
+            GQLMethod.MUTATION,
+            START_GOOGLE_DRIVE_SIGN_IN,
+            {},
+            options,
+        );
+    }
+
+    public signOutGoogleDrive(
+        options?: MutationOptions<SignOutGoogleDriveMutation, SignOutGoogleDriveMutationVariables>,
+    ): AbortableApolloMutationResponse<SignOutGoogleDriveMutation> {
+        return this.doRequest<SignOutGoogleDriveMutation, SignOutGoogleDriveMutationVariables>(
+            GQLMethod.MUTATION,
+            SIGN_OUT_GOOGLE_DRIVE,
+            {},
+            options,
+        );
+    }
+
+    public setGoogleDriveFileName(
+        fileName: string,
+        options?: MutationOptions<SetGoogleDriveFileNameMutation, SetGoogleDriveFileNameMutationVariables>,
+    ): AbortableApolloMutationResponse<SetGoogleDriveFileNameMutation> {
+        return this.doRequest<SetGoogleDriveFileNameMutation, SetGoogleDriveFileNameMutationVariables>(
+            GQLMethod.MUTATION,
+            SET_GOOGLE_DRIVE_FILE_NAME,
+            { input: { fileName } },
+            options,
+        );
+    }
+
+    public approveGoogleDriveRestore(
+        options?: MutationOptions<ApproveGoogleDriveRestoreMutation, ApproveGoogleDriveRestoreMutationVariables>,
+    ): AbortableApolloMutationResponse<ApproveGoogleDriveRestoreMutation> {
+        return this.doRequest<ApproveGoogleDriveRestoreMutation, ApproveGoogleDriveRestoreMutationVariables>(
+            GQLMethod.MUTATION,
+            APPROVE_GOOGLE_DRIVE_RESTORE,
+            {},
+            options,
+        );
+    }
+
+    public restoreGoogleDriveCopy(
+        copyId: string,
+        options?: MutationOptions<RestoreGoogleDriveCopyMutation, RestoreGoogleDriveCopyMutationVariables>,
+    ): AbortableApolloMutationResponse<RestoreGoogleDriveCopyMutation> {
+        return this.doRequest<RestoreGoogleDriveCopyMutation, RestoreGoogleDriveCopyMutationVariables>(
+            GQLMethod.MUTATION,
+            RESTORE_GOOGLE_DRIVE_COPY,
+            { input: { copyId } },
             options,
         );
     }

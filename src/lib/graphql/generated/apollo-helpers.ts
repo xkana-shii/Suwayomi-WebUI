@@ -46,6 +46,13 @@ export type ApplyMetadataMatchPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ApproveGoogleDriveRestorePayloadKeySpecifier = (
+    | 'clientMutationId'
+    | ApproveGoogleDriveRestorePayloadKeySpecifier
+)[];
+export type ApproveGoogleDriveRestorePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type BackupCreateStatusKeySpecifier = (
     | 'mangaProgress'
     | 'state'
@@ -816,6 +823,60 @@ export type GlobalMetaTypeFieldPolicy = {
     key?: FieldPolicy<any> | FieldReadFunction<any>;
     value?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type GoogleDriveCopyKeySpecifier = ('id' | 'savedAt' | 'size' | GoogleDriveCopyKeySpecifier)[];
+export type GoogleDriveCopyFieldPolicy = {
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    savedAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    size?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type GoogleDriveDeviceKeySpecifier = ('id' | 'lastSync' | 'name' | GoogleDriveDeviceKeySpecifier)[];
+export type GoogleDriveDeviceFieldPolicy = {
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastSync?: FieldPolicy<any> | FieldReadFunction<any>;
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type GoogleDriveHistoryKeySpecifier = ('copies' | 'devices' | 'log' | GoogleDriveHistoryKeySpecifier)[];
+export type GoogleDriveHistoryFieldPolicy = {
+    copies?: FieldPolicy<any> | FieldReadFunction<any>;
+    devices?: FieldPolicy<any> | FieldReadFunction<any>;
+    log?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type GoogleDriveLogEntryKeySpecifier = (
+    | 'added'
+    | 'at'
+    | 'deviceName'
+    | 'kind'
+    | 'received'
+    | 'removed'
+    | 'updated'
+    | GoogleDriveLogEntryKeySpecifier
+)[];
+export type GoogleDriveLogEntryFieldPolicy = {
+    added?: FieldPolicy<any> | FieldReadFunction<any>;
+    at?: FieldPolicy<any> | FieldReadFunction<any>;
+    deviceName?: FieldPolicy<any> | FieldReadFunction<any>;
+    kind?: FieldPolicy<any> | FieldReadFunction<any>;
+    received?: FieldPolicy<any> | FieldReadFunction<any>;
+    removed?: FieldPolicy<any> | FieldReadFunction<any>;
+    updated?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type GoogleDriveStatusKeySpecifier = (
+    | 'configured'
+    | 'fileName'
+    | 'restorePending'
+    | 'restoredBy'
+    | 'selected'
+    | 'signedIn'
+    | GoogleDriveStatusKeySpecifier
+)[];
+export type GoogleDriveStatusFieldPolicy = {
+    configured?: FieldPolicy<any> | FieldReadFunction<any>;
+    fileName?: FieldPolicy<any> | FieldReadFunction<any>;
+    restorePending?: FieldPolicy<any> | FieldReadFunction<any>;
+    restoredBy?: FieldPolicy<any> | FieldReadFunction<any>;
+    selected?: FieldPolicy<any> | FieldReadFunction<any>;
+    signedIn?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type GroupFilterKeySpecifier = ('filters' | 'name' | GroupFilterKeySpecifier)[];
 export type GroupFilterFieldPolicy = {
     filters?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1290,6 +1351,7 @@ export type MultiSelectListPreferenceFieldPolicy = {
 export type MutationKeySpecifier = (
     | 'addExtensionStore'
     | 'applyMetadataMatch'
+    | 'approveGoogleDriveRestore'
     | 'bindTrack'
     | 'bindTrackRecord'
     | 'clearCachedImages'
@@ -1348,6 +1410,7 @@ export type MutationKeySpecifier = (
     | 'resetUserSettings'
     | 'resetWebUIUpdateStatus'
     | 'restoreBackup'
+    | 'restoreGoogleDriveCopy'
     | 'revokeUserCode'
     | 'searchMetadataProvider'
     | 'setCategoryMeta'
@@ -1356,15 +1419,19 @@ export type MutationKeySpecifier = (
     | 'setChapterMetas'
     | 'setGlobalMeta'
     | 'setGlobalMetas'
+    | 'setGoogleDriveFileName'
     | 'setMangaMeta'
     | 'setMangaMetas'
     | 'setPassword'
     | 'setSettings'
     | 'setSourceMeta'
     | 'setSourceMetas'
+    | 'setSyncService'
     | 'setUserSettings'
     | 'shutdownServer'
+    | 'signOutGoogleDrive'
     | 'startDownloader'
+    | 'startGoogleDriveSignIn'
     | 'startSync'
     | 'stopDownloader'
     | 'trackProgress'
@@ -1398,6 +1465,7 @@ export type MutationKeySpecifier = (
 export type MutationFieldPolicy = {
     addExtensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
     applyMetadataMatch?: FieldPolicy<any> | FieldReadFunction<any>;
+    approveGoogleDriveRestore?: FieldPolicy<any> | FieldReadFunction<any>;
     bindTrack?: FieldPolicy<any> | FieldReadFunction<any>;
     bindTrackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
     clearCachedImages?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1456,6 +1524,7 @@ export type MutationFieldPolicy = {
     resetUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     resetWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreBackup?: FieldPolicy<any> | FieldReadFunction<any>;
+    restoreGoogleDriveCopy?: FieldPolicy<any> | FieldReadFunction<any>;
     revokeUserCode?: FieldPolicy<any> | FieldReadFunction<any>;
     searchMetadataProvider?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1464,15 +1533,19 @@ export type MutationFieldPolicy = {
     setChapterMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setGlobalMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setGlobalMetas?: FieldPolicy<any> | FieldReadFunction<any>;
+    setGoogleDriveFileName?: FieldPolicy<any> | FieldReadFunction<any>;
     setMangaMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setMangaMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setPassword?: FieldPolicy<any> | FieldReadFunction<any>;
     setSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     setSourceMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setSourceMetas?: FieldPolicy<any> | FieldReadFunction<any>;
+    setSyncService?: FieldPolicy<any> | FieldReadFunction<any>;
     setUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     shutdownServer?: FieldPolicy<any> | FieldReadFunction<any>;
+    signOutGoogleDrive?: FieldPolicy<any> | FieldReadFunction<any>;
     startDownloader?: FieldPolicy<any> | FieldReadFunction<any>;
+    startGoogleDriveSignIn?: FieldPolicy<any> | FieldReadFunction<any>;
     startSync?: FieldPolicy<any> | FieldReadFunction<any>;
     stopDownloader?: FieldPolicy<any> | FieldReadFunction<any>;
     trackProgress?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1855,6 +1928,8 @@ export type QueryKeySpecifier = (
     | 'extensionStores'
     | 'extensions'
     | 'getWebUIUpdateStatus'
+    | 'googleDriveHistory'
+    | 'googleDriveStatus'
     | 'keptBackupData'
     | 'koSyncStatus'
     | 'lastSyncStatus'
@@ -1898,6 +1973,8 @@ export type QueryFieldPolicy = {
     extensionStores?: FieldPolicy<any> | FieldReadFunction<any>;
     extensions?: FieldPolicy<any> | FieldReadFunction<any>;
     getWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
+    googleDriveHistory?: FieldPolicy<any> | FieldReadFunction<any>;
+    googleDriveStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     keptBackupData?: FieldPolicy<any> | FieldReadFunction<any>;
     koSyncStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     lastSyncStatus?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2011,6 +2088,13 @@ export type RestoreBackupPayloadFieldPolicy = {
     id?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type RestoreGoogleDriveCopyPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | RestoreGoogleDriveCopyPayloadKeySpecifier
+)[];
+export type RestoreGoogleDriveCopyPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type RevokeUserCodePayloadKeySpecifier = ('clientMutationId' | RevokeUserCodePayloadKeySpecifier)[];
 export type RevokeUserCodePayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2086,6 +2170,15 @@ export type SetGlobalMetasPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type SetGoogleDriveFileNamePayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'fileName'
+    | SetGoogleDriveFileNamePayloadKeySpecifier
+)[];
+export type SetGoogleDriveFileNamePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    fileName?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type SetMangaMetaPayloadKeySpecifier = ('clientMutationId' | 'meta' | SetMangaMetaPayloadKeySpecifier)[];
 export type SetMangaMetaPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2126,6 +2219,15 @@ export type SetSourceMetasPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
     sources?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SetSyncServicePayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'googleDrive'
+    | SetSyncServicePayloadKeySpecifier
+)[];
+export type SetSyncServicePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    googleDrive?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type SetUserSettingsPayloadKeySpecifier = (
     | 'clientMutationId'
@@ -2607,6 +2709,10 @@ export type ShutdownServerPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     success?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type SignOutGoogleDrivePayloadKeySpecifier = ('clientMutationId' | SignOutGoogleDrivePayloadKeySpecifier)[];
+export type SignOutGoogleDrivePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type SortFilterKeySpecifier = ('default' | 'name' | 'values' | SortFilterKeySpecifier)[];
 export type SortFilterFieldPolicy = {
     default?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2684,6 +2790,15 @@ export type StartDownloaderPayloadKeySpecifier = (
 export type StartDownloaderPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     downloadStatus?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type StartGoogleDriveSignInPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'url'
+    | StartGoogleDriveSignInPayloadKeySpecifier
+)[];
+export type StartGoogleDriveSignInPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    url?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type StartSyncPayloadKeySpecifier = ('clientMutationId' | 'result' | StartSyncPayloadKeySpecifier)[];
 export type StartSyncPayloadFieldPolicy = {
@@ -3504,6 +3619,13 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | ApplyMetadataMatchPayloadKeySpecifier);
         fields?: ApplyMetadataMatchPayloadFieldPolicy;
     };
+    ApproveGoogleDriveRestorePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | ApproveGoogleDriveRestorePayloadKeySpecifier
+            | (() => undefined | ApproveGoogleDriveRestorePayloadKeySpecifier);
+        fields?: ApproveGoogleDriveRestorePayloadFieldPolicy;
+    };
     BackupCreateStatus?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | BackupCreateStatusKeySpecifier | (() => undefined | BackupCreateStatusKeySpecifier);
         fields?: BackupCreateStatusFieldPolicy;
@@ -3844,6 +3966,26 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | GlobalMetaTypeKeySpecifier | (() => undefined | GlobalMetaTypeKeySpecifier);
         fields?: GlobalMetaTypeFieldPolicy;
     };
+    GoogleDriveCopy?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | GoogleDriveCopyKeySpecifier | (() => undefined | GoogleDriveCopyKeySpecifier);
+        fields?: GoogleDriveCopyFieldPolicy;
+    };
+    GoogleDriveDevice?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | GoogleDriveDeviceKeySpecifier | (() => undefined | GoogleDriveDeviceKeySpecifier);
+        fields?: GoogleDriveDeviceFieldPolicy;
+    };
+    GoogleDriveHistory?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | GoogleDriveHistoryKeySpecifier | (() => undefined | GoogleDriveHistoryKeySpecifier);
+        fields?: GoogleDriveHistoryFieldPolicy;
+    };
+    GoogleDriveLogEntry?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | GoogleDriveLogEntryKeySpecifier | (() => undefined | GoogleDriveLogEntryKeySpecifier);
+        fields?: GoogleDriveLogEntryFieldPolicy;
+    };
+    GoogleDriveStatus?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | GoogleDriveStatusKeySpecifier | (() => undefined | GoogleDriveStatusKeySpecifier);
+        fields?: GoogleDriveStatusFieldPolicy;
+    };
     GroupFilter?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | GroupFilterKeySpecifier | (() => undefined | GroupFilterKeySpecifier);
         fields?: GroupFilterFieldPolicy;
@@ -4131,6 +4273,13 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | RestoreBackupPayloadKeySpecifier | (() => undefined | RestoreBackupPayloadKeySpecifier);
         fields?: RestoreBackupPayloadFieldPolicy;
     };
+    RestoreGoogleDriveCopyPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | RestoreGoogleDriveCopyPayloadKeySpecifier
+            | (() => undefined | RestoreGoogleDriveCopyPayloadKeySpecifier);
+        fields?: RestoreGoogleDriveCopyPayloadFieldPolicy;
+    };
     RevokeUserCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | RevokeUserCodePayloadKeySpecifier | (() => undefined | RevokeUserCodePayloadKeySpecifier);
         fields?: RevokeUserCodePayloadFieldPolicy;
@@ -4185,6 +4334,13 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | SetGlobalMetasPayloadKeySpecifier | (() => undefined | SetGlobalMetasPayloadKeySpecifier);
         fields?: SetGlobalMetasPayloadFieldPolicy;
     };
+    SetGoogleDriveFileNamePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | SetGoogleDriveFileNamePayloadKeySpecifier
+            | (() => undefined | SetGoogleDriveFileNamePayloadKeySpecifier);
+        fields?: SetGoogleDriveFileNamePayloadFieldPolicy;
+    };
     SetMangaMetaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SetMangaMetaPayloadKeySpecifier | (() => undefined | SetMangaMetaPayloadKeySpecifier);
         fields?: SetMangaMetaPayloadFieldPolicy;
@@ -4208,6 +4364,10 @@ export type StrictTypedTypePolicies = {
     SetSourceMetasPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SetSourceMetasPayloadKeySpecifier | (() => undefined | SetSourceMetasPayloadKeySpecifier);
         fields?: SetSourceMetasPayloadFieldPolicy;
+    };
+    SetSyncServicePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SetSyncServicePayloadKeySpecifier | (() => undefined | SetSyncServicePayloadKeySpecifier);
+        fields?: SetSyncServicePayloadFieldPolicy;
     };
     SetUserSettingsPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SetUserSettingsPayloadKeySpecifier | (() => undefined | SetUserSettingsPayloadKeySpecifier);
@@ -4253,6 +4413,13 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | ShutdownServerPayloadKeySpecifier | (() => undefined | ShutdownServerPayloadKeySpecifier);
         fields?: ShutdownServerPayloadFieldPolicy;
     };
+    SignOutGoogleDrivePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | SignOutGoogleDrivePayloadKeySpecifier
+            | (() => undefined | SignOutGoogleDrivePayloadKeySpecifier);
+        fields?: SignOutGoogleDrivePayloadFieldPolicy;
+    };
     SortFilter?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SortFilterKeySpecifier | (() => undefined | SortFilterKeySpecifier);
         fields?: SortFilterFieldPolicy;
@@ -4280,6 +4447,13 @@ export type StrictTypedTypePolicies = {
     StartDownloaderPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | StartDownloaderPayloadKeySpecifier | (() => undefined | StartDownloaderPayloadKeySpecifier);
         fields?: StartDownloaderPayloadFieldPolicy;
+    };
+    StartGoogleDriveSignInPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | StartGoogleDriveSignInPayloadKeySpecifier
+            | (() => undefined | StartGoogleDriveSignInPayloadKeySpecifier);
+        fields?: StartGoogleDriveSignInPayloadFieldPolicy;
     };
     StartSyncPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | StartSyncPayloadKeySpecifier | (() => undefined | StartSyncPayloadKeySpecifier);

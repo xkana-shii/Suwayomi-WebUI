@@ -573,6 +573,11 @@ msgstr "An entry can not be in the Default category and other categories at the 
 msgid "and"
 msgstr "and"
 
+#. placeholder {0}: status.restoredBy || t`unknown`
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Another device ({0}) restored an older copy of the library on Google Drive. Syncing is paused until you agree to use it here too."
+msgstr "Another device ({0}) restored an older copy of the library on Google Drive. Syncing is paused until you agree to use it here too."
+
 #: src/features/settings/screens/Appearance.tsx
 #: src/features/settings/screens/Settings.tsx
 msgid "Appearance"
@@ -1277,6 +1282,11 @@ msgstr "Copied to clipboard"
 msgid "Copy"
 msgstr "Copy"
 
+#. placeholder {0}: seconds(copy.savedAt)
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Copy from {0}"
+msgstr "Copy from {0}"
+
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Copy index url"
 msgstr "Copy index url"
@@ -1296,6 +1306,18 @@ msgstr "Could not add manga to library!"
 #: src/features/source/browse/screens/SourceMangas.tsx
 msgid "Could not add to library"
 msgstr "Could not add to library"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not approve the restore"
+msgstr "Could not approve the restore"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not change the file name"
+msgstr "Could not change the file name"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not change the sync service"
+msgstr "Could not change the sync service"
 
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Could not check for duplicated manga in your library.\n"
@@ -1452,6 +1474,10 @@ msgstr "Could not reset filters"
 msgid "Could not restore backup"
 msgstr "Could not restore backup"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not restore the copy"
+msgstr "Could not restore the copy"
+
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 msgid "Could not retry \"{title}\""
 msgstr "Could not retry \"{title}\""
@@ -1495,10 +1521,18 @@ msgstr "Could not search source"
 msgid "Could not send shutdown command"
 msgstr "Could not send shutdown command"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not sign out of Google"
+msgstr "Could not sign out of Google"
+
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/sync/components/SyncButton.tsx
 msgid "Could not start sync"
 msgstr "Could not start sync"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Could not start the Google sign-in"
+msgstr "Could not start the Google sign-in"
 
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Could not stop global update"
@@ -1771,6 +1805,10 @@ msgstr "Device"
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Devices"
 msgstr "Devices"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Devices, sync log and older copies"
+msgstr "Devices, sync log and older copies"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Disable authentication"
@@ -2212,6 +2250,10 @@ msgstr "Feel free to translate the project on Weblate (<0>WebUI</0> and <1>Serve
 msgid "Fifth to last read chapter"
 msgstr "Fifth to last read chapter"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "File name in Drive"
+msgstr "File name in Drive"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Filename"
 msgstr "Filename"
@@ -2383,6 +2425,14 @@ msgstr "global.error.label.failed_to_copy"
 msgid "global.label.copied"
 msgstr "global.label.copied"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Google brings you back to this server on this machine, so sign in from the machine it runs on."
+msgstr "Google brings you back to this server on this machine, so sign in from the machine it runs on."
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Google Drive"
+msgstr "Google Drive"
+
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 msgid "Gray"
 msgstr "Gray"
@@ -2413,6 +2463,10 @@ msgstr "H2"
 msgid "Has results"
 msgstr "Has results"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Has to be the name Komikku uses: its app name followed by _sync.proto.gz"
+msgstr "Has to be the name Komikku uses: its app name followed by _sync.proto.gz"
+
 #: src/features/settings/components/images/Processing.tsx
 msgid "Headers"
 msgstr "Headers"
@@ -2440,6 +2494,10 @@ msgstr "Hidden by Smart Scanlator Merge"
 #: src/features/chapter/components/ChapterSettingsSection.tsx
 msgid "Hidden categories keep their manga; when shown they appear as library tabs and subcategories again"
 msgstr "Hidden categories keep their manga; when shown they appear as library tabs and subcategories again"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Hide"
+msgstr "Hide"
 
 #. placeholder {0}: category.name
 #: src/features/category/components/CategorySettingsCard.tsx
@@ -2775,6 +2833,11 @@ msgstr "Last read chapter"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Last sync: {syncDate}"
 msgstr "Last sync: {syncDate}"
+
+#. placeholder {0}: seconds(device.lastSync)
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Last synced {0}"
+msgstr "Last synced {0}"
 
 #: src/features/updates/screens/Updates.tsx
 msgid "Last update: {date}"
@@ -3354,6 +3417,10 @@ msgstr "Nord"
 msgid "Not in the current chapter list"
 msgstr "Not in the current chapter list"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Not signed in to Google"
+msgstr "Not signed in to Google"
+
 #: src/features/tracker/components/TrackerIconRow.tsx
 msgid "Not tracked"
 msgstr "Not tracked"
@@ -3929,12 +3996,17 @@ msgid "Response fallback"
 msgstr "Response fallback"
 
 #: src/features/backup/component/BackupValidationDialog.tsx
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
 msgid "Restore"
 msgstr "Restore"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Restore Backup"
 msgstr "Restore Backup"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Restore this copy?"
+msgstr "Restore this copy?"
 
 #: src/features/backup/component/KeptBackupDataList.tsx
 msgid "Restored from a backup of another app (e.g. Komikku). Suwayomi doesn't use this data, but keeps it and writes it back into backups and sync."
@@ -4274,6 +4346,7 @@ msgid "Share"
 msgstr "Share"
 
 #: src/features/settings/components/DebugInformation.tsx
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
 msgid "Show"
 msgstr "Show"
 
@@ -4409,6 +4482,18 @@ msgstr "Shutdown command sent. The server should stop shortly."
 #: src/features/settings/screens/About.tsx
 msgid "Shutting down…"
 msgstr "Shutting down…"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Sign in"
+msgstr "Sign in"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Sign out"
+msgstr "Sign out"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Signed in to Google"
+msgstr "Signed in to Google"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Simple Login"
@@ -4665,6 +4750,10 @@ msgstr "Sync started"
 msgid "Sync status"
 msgstr "Sync status"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Sync through Google Drive"
+msgstr "Sync through Google Drive"
+
 #. placeholder {0}: primaryTracker.name
 #: src/features/tracker/components/cards/UnifiedTrackerCard.tsx
 msgid "Sync to {0}"
@@ -4754,6 +4843,10 @@ msgstr "The category is empty"
 msgid "The chapters of this manga have no scanlators"
 msgstr "The chapters of this manga have no scanlators"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "The copy was put back. Sync to use it here."
+msgstr "The copy was put back. Sync to use it here."
+
 #: src/features/backup/component/BackupValidationDialog.tsx
 msgid "The following sources are not installed:"
 msgstr "The following sources are not installed:"
@@ -4761,6 +4854,14 @@ msgstr "The following sources are not installed:"
 #: src/features/backup/component/BackupValidationDialog.tsx
 msgid "The following trackers are not logged in:"
 msgstr "The following trackers are not logged in:"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "The last 10 copies of the file are kept, and a backup is saved before every sync."
+msgstr "The last 10 copies of the file are kept, and a backup is saved before every sync."
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "The library on Google Drive goes back to the copy from {savedAt} on every device. The other devices ask before they use it, and this server takes it at its next sync. What is on Drive now is kept as a copy too."
+msgstr "The library on Google Drive goes back to the copy from {savedAt} on every device. The other devices ask before they use it, and this server takes it at its next sync. What is on Drive now is kept as a copy too."
 
 #: src/features/settings/Settings.constants.ts
 msgid "The login will be handled by the client."
@@ -4851,6 +4952,10 @@ msgstr "These options are slow and dangerous and may lead to restrictions from s
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Third to last read chapter"
 msgstr "Third to last read chapter"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "This build has no Google client. Add the GOOGLE_CLIENT_SECRETS_JSON secret to the build, or put client_secrets.json in the server's data folder."
+msgstr "This build has no Google client. Add the GOOGLE_CLIENT_SECRETS_JSON secret to the build, or put client_secrets.json in the server's data folder."
 
 #: src/features/browse/screens/BrowseSettings.tsx
 msgid "This does not prevent unofficial or potentially incorrectly flagged extensions from surfacing NSFW (18+) content within the app."
@@ -5083,6 +5188,10 @@ msgstr "Uninstall"
 msgid "Uninstalling"
 msgstr "Uninstalling"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "unknown"
+msgstr "unknown"
+
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
 #: src/features/manga/components/details/MangaDetails.tsx
@@ -5202,6 +5311,10 @@ msgid "Use a custom WebUI.\n"
 msgstr "Use a custom WebUI.\n"
 "To use a custom WebUI replace the content of the \"webUI\" directory in the root directory on the server with the files of the custom WebUI"
 
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Use it here"
+msgstr "Use it here"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Use SOCKS proxy"
 msgstr "Use SOCKS proxy"
@@ -5209,6 +5322,10 @@ msgstr "Use SOCKS proxy"
 #: src/features/settings/Settings.constants.ts
 msgid "Use the default WebUI"
 msgstr "Use the default WebUI"
+
+#: src/features/sync/components/GoogleDriveSyncSettings.tsx
+msgid "Use the file Komikku keeps in your Google Drive instead of a SyncYomi server. Needs the sync switch above."
+msgstr "Use the file Komikku keeps in your Google Drive instead of a SyncYomi server. Needs the sync switch above."
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Use the FlareSolverr response in case the server runs into a Cloudflare challenge while FlareSolverr does not and is therefore unable to solve the challenge (does not work for images)"

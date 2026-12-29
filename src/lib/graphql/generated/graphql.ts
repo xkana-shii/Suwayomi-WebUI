@@ -5197,6 +5197,96 @@ export type GetSourcesWithCountsQuery = {
     };
 };
 
+export type GetGoogleDriveStatusQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetGoogleDriveStatusQuery = {
+    __typename: 'Query';
+    googleDriveStatus: {
+        __typename: 'GoogleDriveStatus';
+        configured: boolean;
+        signedIn: boolean;
+        selected: boolean;
+        fileName: string;
+        restorePending: boolean;
+        restoredBy: string | null;
+    };
+};
+
+export type GetGoogleDriveHistoryQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetGoogleDriveHistoryQuery = {
+    __typename: 'Query';
+    googleDriveHistory: {
+        __typename: 'GoogleDriveHistory';
+        devices: Array<{ __typename: 'GoogleDriveDevice'; id: string; name: string; lastSync: string }>;
+        log: Array<{
+            __typename: 'GoogleDriveLogEntry';
+            at: string;
+            deviceName: string;
+            kind: string;
+            added: number;
+            updated: number;
+            removed: number;
+            received: number;
+        }>;
+        copies: Array<{ __typename: 'GoogleDriveCopy'; id: string; savedAt: string; size: string }>;
+    };
+};
+
+export type SetSyncServiceMutationVariables = Exact<{
+    input: Types.SetSyncServiceInput;
+}>;
+
+export type SetSyncServiceMutation = {
+    __typename: 'Mutation';
+    setSyncService: { __typename: 'SetSyncServicePayload'; googleDrive: boolean };
+};
+
+export type StartGoogleDriveSignInMutationVariables = Exact<{
+    input?: Types.StartGoogleDriveSignInInput | null | undefined;
+}>;
+
+export type StartGoogleDriveSignInMutation = {
+    __typename: 'Mutation';
+    startGoogleDriveSignIn: { __typename: 'StartGoogleDriveSignInPayload'; url: string };
+};
+
+export type SignOutGoogleDriveMutationVariables = Exact<{
+    input?: Types.SignOutGoogleDriveInput | null | undefined;
+}>;
+
+export type SignOutGoogleDriveMutation = {
+    __typename: 'Mutation';
+    signOutGoogleDrive: { __typename: 'SignOutGoogleDrivePayload'; clientMutationId: string | null };
+};
+
+export type SetGoogleDriveFileNameMutationVariables = Exact<{
+    input: Types.SetGoogleDriveFileNameInput;
+}>;
+
+export type SetGoogleDriveFileNameMutation = {
+    __typename: 'Mutation';
+    setGoogleDriveFileName: { __typename: 'SetGoogleDriveFileNamePayload'; fileName: string };
+};
+
+export type ApproveGoogleDriveRestoreMutationVariables = Exact<{
+    input?: Types.ApproveGoogleDriveRestoreInput | null | undefined;
+}>;
+
+export type ApproveGoogleDriveRestoreMutation = {
+    __typename: 'Mutation';
+    approveGoogleDriveRestore: { __typename: 'ApproveGoogleDriveRestorePayload'; clientMutationId: string | null };
+};
+
+export type RestoreGoogleDriveCopyMutationVariables = Exact<{
+    input: Types.RestoreGoogleDriveCopyInput;
+}>;
+
+export type RestoreGoogleDriveCopyMutation = {
+    __typename: 'Mutation';
+    restoreGoogleDriveCopy: { __typename: 'RestoreGoogleDriveCopyPayload'; clientMutationId: string | null };
+};
+
 export type SyncStatusFieldsFragment = {
     __typename: 'SyncStatus';
     backupRestoreId: string | null;

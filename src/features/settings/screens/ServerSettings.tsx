@@ -17,6 +17,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { plural, t as translate } from '@lingui/core/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { TextSetting } from '@/base/components/settings/text/TextSetting.tsx';
+import { GoogleDriveSyncSettings } from '@/features/sync/components/GoogleDriveSyncSettings.tsx';
 import { NumberSetting } from '@/base/components/settings/NumberSetting.tsx';
 import { SelectSetting } from '@/base/components/settings/SelectSetting.tsx';
 import { LoadingPlaceholder } from '@/base/components/feedback/LoadingPlaceholder.tsx';
@@ -982,6 +983,7 @@ export const ServerSettings = () => {
                         />
                     </ListItem>
                 </List>
+                <GoogleDriveSyncSettings />
             </List>
             <List
                 subheader={
