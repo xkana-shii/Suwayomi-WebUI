@@ -4873,6 +4873,143 @@ export type UpdateSourceMetadataMutation = {
     } | null;
 };
 
+export type GetSourceCategoriesQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetSourceCategoriesQuery = {
+    __typename: 'Query';
+    sourceCategories: Array<{
+        __typename: 'SourceCategoryType';
+        id: number;
+        name: string;
+        order: number;
+        sources: Array<string>;
+    }>;
+};
+
+export type CreateSourceCategoryMutationVariables = Exact<{
+    input: Types.CreateSourceCategoryInput;
+}>;
+
+export type CreateSourceCategoryMutation = {
+    __typename: 'Mutation';
+    createSourceCategory: {
+        __typename: 'SourceCategoryPayload';
+        category: {
+            __typename: 'SourceCategoryType';
+            id: number;
+            name: string;
+            order: number;
+            sources: Array<string>;
+        } | null;
+    };
+};
+
+export type UpdateSourceCategoryMutationVariables = Exact<{
+    input: Types.UpdateSourceCategoryInput;
+}>;
+
+export type UpdateSourceCategoryMutation = {
+    __typename: 'Mutation';
+    updateSourceCategory: {
+        __typename: 'SourceCategoryPayload';
+        category: {
+            __typename: 'SourceCategoryType';
+            id: number;
+            name: string;
+            order: number;
+            sources: Array<string>;
+        } | null;
+    };
+};
+
+export type DeleteSourceCategoryMutationVariables = Exact<{
+    input: Types.DeleteSourceCategoryInput;
+}>;
+
+export type DeleteSourceCategoryMutation = {
+    __typename: 'Mutation';
+    deleteSourceCategory: {
+        __typename: 'DeleteSourceCategoryPayload';
+        categories: Array<{
+            __typename: 'SourceCategoryType';
+            id: number;
+            name: string;
+            order: number;
+            sources: Array<string>;
+        }>;
+    };
+};
+
+export type GetSavedSearchesQueryVariables = Exact<{
+    source?: string | null | undefined;
+}>;
+
+export type GetSavedSearchesQuery = {
+    __typename: 'Query';
+    savedSearches: Array<{
+        __typename: 'SavedSearchType';
+        id: number;
+        source: string;
+        name: string;
+        query: string | null;
+        order: number;
+    }>;
+};
+
+export type GetSavedSearchFiltersQueryVariables = Exact<{
+    id: number;
+}>;
+
+export type GetSavedSearchFiltersQuery = {
+    __typename: 'Query';
+    savedSearchFilters: Array<{
+        __typename: 'FilterChange';
+        position: number;
+        selectState: number | null;
+        textState: string | null;
+        checkBoxState: boolean | null;
+        triState: Types.TriState | null;
+        sortState: { __typename: 'SortSelection'; index: number; ascending: boolean } | null;
+        groupChange: {
+            __typename: 'FilterChange';
+            position: number;
+            selectState: number | null;
+            textState: string | null;
+            checkBoxState: boolean | null;
+            triState: Types.TriState | null;
+            sortState: { __typename: 'SortSelection'; index: number; ascending: boolean } | null;
+        } | null;
+    }>;
+};
+
+export type SaveSearchMutationVariables = Exact<{
+    input: Types.SaveSearchInput;
+}>;
+
+export type SaveSearchMutation = {
+    __typename: 'Mutation';
+    saveSearch: {
+        __typename: 'SaveSearchPayload';
+        search: {
+            __typename: 'SavedSearchType';
+            id: number;
+            source: string;
+            name: string;
+            query: string | null;
+            order: number;
+        };
+    };
+};
+
+export type DeleteSavedSearchMutationVariables = Exact<{
+    input: Types.DeleteSavedSearchInput;
+}>;
+
+export type DeleteSavedSearchMutation = {
+    __typename: 'Mutation';
+    deleteSavedSearch: { __typename: 'DeleteSavedSearchPayload'; deleted: boolean };
+};
+
 export type GetSourceBrowseQueryVariables = Exact<{
     id: string;
 }>;

@@ -42,7 +42,7 @@ import {
 import { useLocalStorage, useSessionStorage } from '@/base/hooks/useStorage.tsx';
 import { MANGA_GRID_SNAPSHOT_KEY } from '@/features/manga/components/MangaGrid.tsx';
 import { createUpdateSourceMetadata, useGetSourceMetadata } from '@/features/source/services/SourceMetadata.ts';
-import type { IPos, RouteStateSourceBrowse, SourceIdInfo } from '@/features/source/Source.types.ts';
+import type { IPos, ISourceMetadata, RouteStateSourceBrowse, SourceIdInfo } from '@/features/source/Source.types.ts';
 import { SourceContentType } from '@/features/source/Source.types.ts';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 import { EmptyView } from '@/base/components/feedback/EmptyView.tsx';
@@ -58,7 +58,7 @@ import { VirtuosoUtil } from '@/lib/virtuoso/Virtuoso.util.tsx';
 import { IconWebView } from '@/assets/icons/IconWebView.tsx';
 import { MigrationManager } from '@/features/migration/MigrationManager.ts';
 import { ReactRouter } from '@/lib/react-router/ReactRouter.ts';
-import type { FilterChangeInput } from '@/lib/graphql/generated/graphql-base.types.ts';
+import { filterChangesToIpos, iposToFilterChanges } from '@/features/source/browse/SavedSearches.utils.ts';
 import { OffsetComponent } from '@/base/components/OffsetComponent.tsx';
 import { GET_SOURCE_BROWSE } from '@/lib/graphql/source/SourceQuery.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
@@ -136,31 +136,7 @@ const useSourceManga = (
             result = requestManager.useSourceSearch(
                 sourceId,
                 searchTerm ?? '',
-                filters.map((filter) => {
-                    const { positions, state } = filter;
-
-                    const isPartOfGroup = positions.length > 1;
-                    if (isPartOfGroup) {
-                        return positions.reduceRight((update, position, index) => {
-                            if (index === positions.length - 1) {
-                                return {
-                                    position: positions.slice(-1)[0],
-                                    [filter.type]: state,
-                                };
-                            }
-
-                            return {
-                                position,
-                                groupChange: update,
-                            };
-                        }, {} as FilterChangeInput);
-                    }
-
-                    return {
-                        position: positions[0],
-                        [filter.type]: state,
-                    };
-                }),
+                iposToFilterChanges(filters),
                 initialPages,
             );
             break;
@@ -341,44 +317,91 @@ export function SourceMangas() {
     // ---------- end selection setup ----------
 
     const filters = source?.filters ?? STABLE_EMPTY_ARRAY;
-    const { savedSearches = {} } = useGetSourceMetadata(source ?? DEFAULT_SOURCE);
+    // fork: the searches are kept by the server, so Komikku has them too; the ones this browser kept in the source's
+    // metadata are moved there once
+    const { data: savedSearchData, refetch: refetchSavedSearches } = requestManager.useGetSavedSearches(
+        sourceId ?? '-1',
+    );
+    const serverSearches = savedSearchData?.savedSearches;
+    const { savedSearches: legacySavedSearches = {} } = useGetSourceMetadata(source ?? DEFAULT_SOURCE);
     const updateSourceMetadata = createUpdateSourceMetadata<'savedSearches'>(source ?? { id: '-1' }, (e) =>
         Notifications.error(t`Failed to save changes`, getErrorMessage(e)),
     );
+    const savedSearches = useMemo(
+        () =>
+            Object.fromEntries(
+                (serverSearches ?? []).map((search) => [search.name, { query: search.query ?? undefined }]),
+            ) as ISourceMetadata['savedSearches'],
+        [serverSearches],
+    );
+
+    useEffect(() => {
+        const legacy = Object.entries(legacySavedSearches);
+        if (!serverSearches || !source || !legacy.length) {
+            return;
+        }
+
+        Promise.all(
+            legacy
+                .filter(([name]) => !serverSearches.some((search) => search.name === name))
+                .map(
+                    ([name, legacySearch]) =>
+                        requestManager.saveSearch({
+                            source: source.id,
+                            name,
+                            query: legacySearch.query,
+                            filters: iposToFilterChanges(legacySearch.filters ?? []),
+                        }).response,
+                ),
+        )
+            .then(() => updateSourceMetadata('savedSearches', {}))
+            .then(() => refetchSavedSearches())
+            .catch(defaultPromiseErrorHandler('SourceMangas::moveSavedSearches'));
+    }, [serverSearches, source?.id, legacySavedSearches]);
 
     const selectSavedSearch = useCallback(
         (savedSearch: string) => {
-            const { query: savedSearchQuery, filters: savedSearchFilters } = savedSearches[savedSearch];
-
-            if (savedSearchFilters) {
-                setDialogFiltersToApply(savedSearchFilters);
-                setFiltersToApply(savedSearchFilters);
+            const search = serverSearches?.find((item) => item.name === savedSearch);
+            if (!search) {
+                return;
             }
 
-            if (savedSearchQuery) {
-                searchParams.set(SearchParam.QUERY, savedSearchQuery);
-                setSearchParams(searchParams);
-            }
+            requestManager
+                .getSavedSearchFilters(search.id)
+                .response.then(({ data: filtersData }) => {
+                    const savedSearchFilters = filterChangesToIpos(filtersData?.savedSearchFilters ?? []);
+                    setDialogFiltersToApply(savedSearchFilters);
+                    setFiltersToApply(savedSearchFilters);
+
+                    if (search.query) {
+                        searchParams.set(SearchParam.QUERY, search.query);
+                        setSearchParams(searchParams);
+                    }
+                })
+                .catch(defaultPromiseErrorHandler('SourceMangas::selectSavedSearch'));
         },
-        [savedSearches, locationState],
+        [serverSearches, locationState],
     );
 
     const handleSavedSearchesUpdate = useCallback(
         (savedSearch: string, updateType: 'create' | 'delete') => {
-            if (updateType === 'delete') {
-                const savedSearchesCopy = { ...savedSearches };
-                delete savedSearchesCopy[savedSearch];
-                updateSourceMetadata('savedSearches', savedSearchesCopy);
-                return;
-            }
+            const request =
+                updateType === 'delete'
+                    ? requestManager.deleteSavedSearch(
+                          serverSearches?.find((item) => item.name === savedSearch)?.id ?? -1,
+                      ).response
+                    : requestManager.saveSearch({
+                          source: source?.id ?? sourceId ?? '-1',
+                          name: savedSearch,
+                          query: query ?? undefined,
+                          filters: iposToFilterChanges(dialogFiltersToApply),
+                      }).response;
 
-            const updatedSavedSearches = {
-                ...savedSearches,
-                [savedSearch]: { query: query ?? undefined, filters: dialogFiltersToApply },
-            };
-            updateSourceMetadata('savedSearches', updatedSavedSearches);
+            request
+                .then(() => refetchSavedSearches())
+                .catch((e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e)));
         },
-        [savedSearches, query, dialogFiltersToApply],
+        [serverSearches, query, dialogFiltersToApply, source?.id],
     );
 
     const message = !isLoading ? t(SOURCE_CONTENT_TYPE_TO_ERROR_MSG_KEY[contentType]) : undefined;

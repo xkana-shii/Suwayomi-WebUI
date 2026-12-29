@@ -141,6 +141,11 @@ msgstr "{0} / {1}{2}"
 msgid "{0} has no metadata for this entry"
 msgstr "{0} has no metadata for this entry"
 
+#. placeholder {0}: category.sources.length
+#: src/features/source/components/SourceCategoriesButton.tsx
+msgid "{0} sources"
+msgstr "{0} sources"
+
 #. placeholder {0}: updateStatus.progress
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "{0}% | Updating…"
@@ -466,6 +471,7 @@ msgstr "Active setting ({title})"
 #: src/features/reader/hotkeys/settings/components/ReaderSettingHotkey.tsx
 #: src/features/settings/components/images/KeyValueItems.tsx
 #: src/features/settings/screens/ImageProcessingSetting.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 msgid "Add"
 msgstr "Add"
 
@@ -1165,6 +1171,7 @@ msgstr "Client data"
 #: src/features/app-updates/components/VersionUpdateInfoDialog.tsx
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 msgid "Close"
 msgstr "Close"
 
@@ -1723,6 +1730,7 @@ msgstr "Default category when adding new manga to the library"
 #: src/features/settings/components/images/KeyValueItem.tsx
 #: src/features/settings/components/images/Processing.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 #: src/features/theme/components/ThemePreview.tsx
 msgid "Delete"
 msgstr "Delete"
@@ -2212,6 +2220,7 @@ msgstr "Failed to reset metadata"
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/settings/screens/WebUISettings.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 #: src/features/source/components/SourceLanguageSelect.tsx
 #: src/features/source/configuration/screens/SourceConfigure.tsx
 #: src/features/source/services/Sources.ts
@@ -3308,6 +3317,7 @@ msgid "Multiply"
 msgstr "Multiply"
 
 #: src/features/settings/components/images/KeyValueItem.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Name"
 msgstr "Name"
@@ -3318,6 +3328,7 @@ msgid "Never"
 msgstr "Never"
 
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 msgid "New category"
 msgstr "New category"
 
@@ -4594,6 +4605,7 @@ msgid "Source"
 msgstr "Source"
 
 #: src/features/backup/component/KeptBackupDataList.tsx
+#: src/features/source/components/SourceCategoriesButton.tsx
 msgid "Source categories"
 msgstr "Source categories"
 

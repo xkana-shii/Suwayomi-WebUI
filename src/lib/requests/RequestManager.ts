@@ -104,6 +104,22 @@ import type {
     GetSourceMangasFetchMutationVariables,
     GetSourcesListQuery,
     GetSourcesListQueryVariables,
+    GetSourceCategoriesQuery,
+    GetSourceCategoriesQueryVariables,
+    GetSavedSearchesQuery,
+    GetSavedSearchesQueryVariables,
+    GetSavedSearchFiltersQuery,
+    GetSavedSearchFiltersQueryVariables,
+    CreateSourceCategoryMutation,
+    CreateSourceCategoryMutationVariables,
+    UpdateSourceCategoryMutation,
+    UpdateSourceCategoryMutationVariables,
+    DeleteSourceCategoryMutation,
+    DeleteSourceCategoryMutationVariables,
+    SaveSearchMutation,
+    SaveSearchMutationVariables,
+    DeleteSavedSearchMutation,
+    DeleteSavedSearchMutationVariables,
     GetGoogleDriveStatusQuery,
     GetGoogleDriveStatusQueryVariables,
     GetGoogleDriveHistoryQuery,
@@ -425,6 +441,16 @@ import { assertIsDefined } from '@/base/Asserts.ts';
 import { GET_EXTENSION_STORE, GET_EXTENSION_STORES } from '@/lib/graphql/extension/store/ExtensionStoreQuery.ts';
 import { SYNC_SUBSCRIPTION } from '@/lib/graphql/sync/SyncSubscription.ts';
 import { START_SYNC } from '@/lib/graphql/sync/SyncMutation.ts';
+import {
+    CREATE_SOURCE_CATEGORY,
+    DELETE_SAVED_SEARCH,
+    DELETE_SOURCE_CATEGORY,
+    GET_SAVED_SEARCH_FILTERS,
+    GET_SAVED_SEARCHES,
+    GET_SOURCE_CATEGORIES,
+    SAVE_SEARCH,
+    UPDATE_SOURCE_CATEGORY,
+} from '@/lib/graphql/source/SourceOrganization.ts';
 import {
     APPROVE_GOOGLE_DRIVE_RESTORE,
     GET_GOOGLE_DRIVE_HISTORY,
@@ -4386,6 +4412,87 @@ export class RequestManager {
             GQLMethod.MUTATION,
             START_SYNC,
             {},
+            options,
+        );
+    }
+
+    // fork: groups of sources and the searches saved for a source, both shared with Komikku
+    public useGetSourceCategories(
+        options?: QueryHookOptions<GetSourceCategoriesQuery, GetSourceCategoriesQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetSourceCategoriesQuery, GetSourceCategoriesQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_SOURCE_CATEGORIES, {}, options);
+    }
+
+    public createSourceCategory(
+        input: CreateSourceCategoryMutationVariables['input'],
+        options?: MutationOptions<CreateSourceCategoryMutation, CreateSourceCategoryMutationVariables>,
+    ): AbortableApolloMutationResponse<CreateSourceCategoryMutation> {
+        return this.doRequest<CreateSourceCategoryMutation, CreateSourceCategoryMutationVariables>(
+            GQLMethod.MUTATION,
+            CREATE_SOURCE_CATEGORY,
+            { input },
+            options,
+        );
+    }
+
+    public updateSourceCategory(
+        input: UpdateSourceCategoryMutationVariables['input'],
+        options?: MutationOptions<UpdateSourceCategoryMutation, UpdateSourceCategoryMutationVariables>,
+    ): AbortableApolloMutationResponse<UpdateSourceCategoryMutation> {
+        return this.doRequest<UpdateSourceCategoryMutation, UpdateSourceCategoryMutationVariables>(
+            GQLMethod.MUTATION,
+            UPDATE_SOURCE_CATEGORY,
+            { input },
+            options,
+        );
+    }
+
+    public deleteSourceCategory(
+        id: number,
+        options?: MutationOptions<DeleteSourceCategoryMutation, DeleteSourceCategoryMutationVariables>,
+    ): AbortableApolloMutationResponse<DeleteSourceCategoryMutation> {
+        return this.doRequest<DeleteSourceCategoryMutation, DeleteSourceCategoryMutationVariables>(
+            GQLMethod.MUTATION,
+            DELETE_SOURCE_CATEGORY,
+            { input: { id } },
+            options,
+        );
+    }
+
+    public useGetSavedSearches(
+        source: string,
+        options?: QueryHookOptions<GetSavedSearchesQuery, GetSavedSearchesQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetSavedSearchesQuery, GetSavedSearchesQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_SAVED_SEARCHES, { source }, options);
+    }
+
+    public getSavedSearchFilters(
+        id: number,
+        options?: QueryOptions<GetSavedSearchFiltersQueryVariables, GetSavedSearchFiltersQuery>,
+    ): AbortabaleApolloQueryResponse<GetSavedSearchFiltersQuery> {
+        return this.doRequest(GQLMethod.QUERY, GET_SAVED_SEARCH_FILTERS, { id }, options);
+    }
+
+    public saveSearch(
+        input: SaveSearchMutationVariables['input'],
+        options?: MutationOptions<SaveSearchMutation, SaveSearchMutationVariables>,
+    ): AbortableApolloMutationResponse<SaveSearchMutation> {
+        return this.doRequest<SaveSearchMutation, SaveSearchMutationVariables>(
+            GQLMethod.MUTATION,
+            SAVE_SEARCH,
+            { input },
+            options,
+        );
+    }
+
+    public deleteSavedSearch(
+        id: number,
+        options?: MutationOptions<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>,
+    ): AbortableApolloMutationResponse<DeleteSavedSearchMutation> {
+        return this.doRequest<DeleteSavedSearchMutation, DeleteSavedSearchMutationVariables>(
+            GQLMethod.MUTATION,
+            DELETE_SAVED_SEARCH,
+            { input: { id } },
             options,
         );
     }

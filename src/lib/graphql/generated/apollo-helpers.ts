@@ -492,6 +492,24 @@ export type DeleteMangaMetasPayloadFieldPolicy = {
     mangas?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type DeleteSavedSearchPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'deleted'
+    | DeleteSavedSearchPayloadKeySpecifier
+)[];
+export type DeleteSavedSearchPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleted?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type DeleteSourceCategoryPayloadKeySpecifier = (
+    | 'categories'
+    | 'clientMutationId'
+    | DeleteSourceCategoryPayloadKeySpecifier
+)[];
+export type DeleteSourceCategoryPayloadFieldPolicy = {
+    categories?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type DeleteSourceMetaPayloadKeySpecifier = (
     | 'clientMutationId'
     | 'meta'
@@ -804,6 +822,25 @@ export type FetchTrackPayloadKeySpecifier = ('clientMutationId' | 'trackRecord' 
 export type FetchTrackPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type FilterChangeKeySpecifier = (
+    | 'checkBoxState'
+    | 'groupChange'
+    | 'position'
+    | 'selectState'
+    | 'sortState'
+    | 'textState'
+    | 'triState'
+    | FilterChangeKeySpecifier
+)[];
+export type FilterChangeFieldPolicy = {
+    checkBoxState?: FieldPolicy<any> | FieldReadFunction<any>;
+    groupChange?: FieldPolicy<any> | FieldReadFunction<any>;
+    position?: FieldPolicy<any> | FieldReadFunction<any>;
+    selectState?: FieldPolicy<any> | FieldReadFunction<any>;
+    sortState?: FieldPolicy<any> | FieldReadFunction<any>;
+    textState?: FieldPolicy<any> | FieldReadFunction<any>;
+    triState?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type GlobalMetaNodeListKeySpecifier = (
     | 'edges'
@@ -1364,6 +1401,7 @@ export type MutationKeySpecifier = (
     | 'createCategory'
     | 'createRecoveryCode'
     | 'createRegistrationCode'
+    | 'createSourceCategory'
     | 'deleteCategory'
     | 'deleteCategoryMeta'
     | 'deleteCategoryMetas'
@@ -1375,6 +1413,8 @@ export type MutationKeySpecifier = (
     | 'deleteGlobalMetas'
     | 'deleteMangaMeta'
     | 'deleteMangaMetas'
+    | 'deleteSavedSearch'
+    | 'deleteSourceCategory'
     | 'deleteSourceMeta'
     | 'deleteSourceMetas'
     | 'dequeueChapterDownload'
@@ -1405,6 +1445,8 @@ export type MutationKeySpecifier = (
     | 'removeExtensionStore'
     | 'reorderChapterDownload'
     | 'reorderChapterDownloads'
+    | 'reorderSavedSearches'
+    | 'reorderSourceCategories'
     | 'resetMangaMetadataToSource'
     | 'resetSettings'
     | 'resetUserSettings'
@@ -1412,6 +1454,7 @@ export type MutationKeySpecifier = (
     | 'restoreBackup'
     | 'restoreGoogleDriveCopy'
     | 'revokeUserCode'
+    | 'saveSearch'
     | 'searchMetadataProvider'
     | 'setCategoryMeta'
     | 'setCategoryMetas'
@@ -1453,6 +1496,7 @@ export type MutationKeySpecifier = (
     | 'updateMangaScanlatorSettings'
     | 'updateMangas'
     | 'updateMangasCategories'
+    | 'updateSourceCategory'
     | 'updateSourcePreference'
     | 'updateStop'
     | 'updateTrack'
@@ -1478,6 +1522,7 @@ export type MutationFieldPolicy = {
     createCategory?: FieldPolicy<any> | FieldReadFunction<any>;
     createRecoveryCode?: FieldPolicy<any> | FieldReadFunction<any>;
     createRegistrationCode?: FieldPolicy<any> | FieldReadFunction<any>;
+    createSourceCategory?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteCategory?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteCategoryMetas?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1489,6 +1534,8 @@ export type MutationFieldPolicy = {
     deleteGlobalMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteMangaMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteMangaMetas?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleteSavedSearch?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleteSourceCategory?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteSourceMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteSourceMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     dequeueChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1519,6 +1566,8 @@ export type MutationFieldPolicy = {
     removeExtensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownloads?: FieldPolicy<any> | FieldReadFunction<any>;
+    reorderSavedSearches?: FieldPolicy<any> | FieldReadFunction<any>;
+    reorderSourceCategories?: FieldPolicy<any> | FieldReadFunction<any>;
     resetMangaMetadataToSource?: FieldPolicy<any> | FieldReadFunction<any>;
     resetSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     resetUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1526,6 +1575,7 @@ export type MutationFieldPolicy = {
     restoreBackup?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreGoogleDriveCopy?: FieldPolicy<any> | FieldReadFunction<any>;
     revokeUserCode?: FieldPolicy<any> | FieldReadFunction<any>;
+    saveSearch?: FieldPolicy<any> | FieldReadFunction<any>;
     searchMetadataProvider?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMetas?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1567,6 +1617,7 @@ export type MutationFieldPolicy = {
     updateMangaScanlatorSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangasCategories?: FieldPolicy<any> | FieldReadFunction<any>;
+    updateSourceCategory?: FieldPolicy<any> | FieldReadFunction<any>;
     updateSourcePreference?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStop?: FieldPolicy<any> | FieldReadFunction<any>;
     updateTrack?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1940,9 +1991,12 @@ export type QueryKeySpecifier = (
     | 'meta'
     | 'metas'
     | 'restoreStatus'
+    | 'savedSearchFilters'
+    | 'savedSearches'
     | 'searchTracker'
     | 'settings'
     | 'source'
+    | 'sourceCategories'
     | 'sources'
     | 'trackRecord'
     | 'trackRecords'
@@ -1985,9 +2039,12 @@ export type QueryFieldPolicy = {
     meta?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreStatus?: FieldPolicy<any> | FieldReadFunction<any>;
+    savedSearchFilters?: FieldPolicy<any> | FieldReadFunction<any>;
+    savedSearches?: FieldPolicy<any> | FieldReadFunction<any>;
     searchTracker?: FieldPolicy<any> | FieldReadFunction<any>;
     settings?: FieldPolicy<any> | FieldReadFunction<any>;
     source?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceCategories?: FieldPolicy<any> | FieldReadFunction<any>;
     sources?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecords?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2054,6 +2111,15 @@ export type ReorderChapterDownloadPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     downloadStatus?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ReorderSavedSearchesPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'searches'
+    | ReorderSavedSearchesPayloadKeySpecifier
+)[];
+export type ReorderSavedSearchesPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    searches?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ResetMangaMetadataToSourcePayloadKeySpecifier = (
     | 'clientMutationId'
     | 'manga'
@@ -2098,6 +2164,26 @@ export type RestoreGoogleDriveCopyPayloadFieldPolicy = {
 export type RevokeUserCodePayloadKeySpecifier = ('clientMutationId' | RevokeUserCodePayloadKeySpecifier)[];
 export type RevokeUserCodePayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SaveSearchPayloadKeySpecifier = ('clientMutationId' | 'search' | SaveSearchPayloadKeySpecifier)[];
+export type SaveSearchPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    search?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SavedSearchTypeKeySpecifier = (
+    | 'id'
+    | 'name'
+    | 'order'
+    | 'query'
+    | 'source'
+    | SavedSearchTypeKeySpecifier
+)[];
+export type SavedSearchTypeFieldPolicy = {
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+    order?: FieldPolicy<any> | FieldReadFunction<any>;
+    query?: FieldPolicy<any> | FieldReadFunction<any>;
+    source?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ScanlatorRangeRuleTypeKeySpecifier = ('from' | 'scanlator' | 'to' | ScanlatorRangeRuleTypeKeySpecifier)[];
 export type ScanlatorRangeRuleTypeFieldPolicy = {
@@ -2723,6 +2809,18 @@ export type SortSelectionKeySpecifier = ('ascending' | 'index' | SortSelectionKe
 export type SortSelectionFieldPolicy = {
     ascending?: FieldPolicy<any> | FieldReadFunction<any>;
     index?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SourceCategoryPayloadKeySpecifier = ('category' | 'clientMutationId' | SourceCategoryPayloadKeySpecifier)[];
+export type SourceCategoryPayloadFieldPolicy = {
+    category?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SourceCategoryTypeKeySpecifier = ('id' | 'name' | 'order' | 'sources' | SourceCategoryTypeKeySpecifier)[];
+export type SourceCategoryTypeFieldPolicy = {
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+    order?: FieldPolicy<any> | FieldReadFunction<any>;
+    sources?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type SourceEdgeKeySpecifier = ('cursor' | 'node' | SourceEdgeKeySpecifier)[];
 export type SourceEdgeFieldPolicy = {
@@ -3823,6 +3921,20 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | DeleteMangaMetasPayloadKeySpecifier);
         fields?: DeleteMangaMetasPayloadFieldPolicy;
     };
+    DeleteSavedSearchPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | DeleteSavedSearchPayloadKeySpecifier
+            | (() => undefined | DeleteSavedSearchPayloadKeySpecifier);
+        fields?: DeleteSavedSearchPayloadFieldPolicy;
+    };
+    DeleteSourceCategoryPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | DeleteSourceCategoryPayloadKeySpecifier
+            | (() => undefined | DeleteSourceCategoryPayloadKeySpecifier);
+        fields?: DeleteSourceCategoryPayloadFieldPolicy;
+    };
     DeleteSourceMetaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
             | false
@@ -3957,6 +4069,10 @@ export type StrictTypedTypePolicies = {
     FetchTrackPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | FetchTrackPayloadKeySpecifier | (() => undefined | FetchTrackPayloadKeySpecifier);
         fields?: FetchTrackPayloadFieldPolicy;
+    };
+    FilterChange?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | FilterChangeKeySpecifier | (() => undefined | FilterChangeKeySpecifier);
+        fields?: FilterChangeFieldPolicy;
     };
     GlobalMetaNodeList?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | GlobalMetaNodeListKeySpecifier | (() => undefined | GlobalMetaNodeListKeySpecifier);
@@ -4251,6 +4367,13 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | ReorderChapterDownloadPayloadKeySpecifier);
         fields?: ReorderChapterDownloadPayloadFieldPolicy;
     };
+    ReorderSavedSearchesPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | ReorderSavedSearchesPayloadKeySpecifier
+            | (() => undefined | ReorderSavedSearchesPayloadKeySpecifier);
+        fields?: ReorderSavedSearchesPayloadFieldPolicy;
+    };
     ResetMangaMetadataToSourcePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
             | false
@@ -4283,6 +4406,14 @@ export type StrictTypedTypePolicies = {
     RevokeUserCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | RevokeUserCodePayloadKeySpecifier | (() => undefined | RevokeUserCodePayloadKeySpecifier);
         fields?: RevokeUserCodePayloadFieldPolicy;
+    };
+    SaveSearchPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SaveSearchPayloadKeySpecifier | (() => undefined | SaveSearchPayloadKeySpecifier);
+        fields?: SaveSearchPayloadFieldPolicy;
+    };
+    SavedSearchType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SavedSearchTypeKeySpecifier | (() => undefined | SavedSearchTypeKeySpecifier);
+        fields?: SavedSearchTypeFieldPolicy;
     };
     ScanlatorRangeRuleType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ScanlatorRangeRuleTypeKeySpecifier | (() => undefined | ScanlatorRangeRuleTypeKeySpecifier);
@@ -4427,6 +4558,14 @@ export type StrictTypedTypePolicies = {
     SortSelection?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SortSelectionKeySpecifier | (() => undefined | SortSelectionKeySpecifier);
         fields?: SortSelectionFieldPolicy;
+    };
+    SourceCategoryPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SourceCategoryPayloadKeySpecifier | (() => undefined | SourceCategoryPayloadKeySpecifier);
+        fields?: SourceCategoryPayloadFieldPolicy;
+    };
+    SourceCategoryType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SourceCategoryTypeKeySpecifier | (() => undefined | SourceCategoryTypeKeySpecifier);
+        fields?: SourceCategoryTypeFieldPolicy;
     };
     SourceEdge?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SourceEdgeKeySpecifier | (() => undefined | SourceEdgeKeySpecifier);

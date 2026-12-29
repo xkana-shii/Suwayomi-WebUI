@@ -31,6 +31,9 @@ import { StyledGroupHeader } from '@/base/components/virtuoso/StyledGroupHeader.
 import { StyledGroupItemWrapper } from '@/base/components/virtuoso/StyledGroupItemWrapper.tsx';
 import { SourceLanguageSelect } from '@/features/source/components/SourceLanguageSelect.tsx';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
+import { SourceCategoriesButton } from '@/features/source/components/SourceCategoriesButton.tsx';
+
+const CATEGORY_GROUP_PREFIX = 'category:';
 
 export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
     const { t } = useLingui();
@@ -60,21 +63,33 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
             }),
         [sources],
     );
+    const { data: categoryData } = requestManager.useGetSourceCategories();
+    const sourceCategories = categoryData?.sourceCategories ?? STABLE_EMPTY_ARRAY;
+
     const sourcesByLanguage = useMemo(() => {
         const lastUsedSource = SourceService.getLastUsedSource(lastUsedSourceId, filteredSources);
         const groupedByLanguageTuple = Object.entries(
             SourceService.groupByLanguage(filteredSources, { withPinnedGroup: true }),
         );
 
+        // fork: the groups of sources of the user (shared with Komikku) come before the languages
+        const byCategory = sourceCategories
+            .map((category) => [
+                `${CATEGORY_GROUP_PREFIX}${category.name}`,
+                filteredSources.filter((source) => category.sources.includes(source.id)),
+            ])
+            .filter(([, categorySources]) => categorySources.length) as typeof groupedByLanguageTuple;
+
         if (lastUsedSource) {
             return [
                 [DefaultLanguage.LAST_USED_SOURCE, [lastUsedSource]],
+                ...byCategory,
                 ...groupedByLanguageTuple,
             ] satisfies typeof groupedByLanguageTuple;
         }
 
-        return groupedByLanguageTuple;
-    }, [filteredSources]);
+        return [...byCategory, ...groupedByLanguageTuple];
+    }, [filteredSources, sourceCategories]);
 
     const sourceLanguages = useMemo(
         () => SourceService.getLanguages(sourcesForLanguageFilter, { excludeLocalSource: true }),
@@ -111,6 +126,7 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
                     <TravelExploreIcon />
                 </IconButton>
             </CustomTooltip>
+            <SourceCategoriesButton sources={sourcesForLanguageFilter} />
             <SourceLanguageSelect
                 selectedLanguages={shownLangs}
                 setSelectedLanguages={setShownLangs}
@@ -152,7 +168,9 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
                 return (
                     <StyledGroupHeader isFirstItem={!index}>
                         <Typography variant="h5" component="h2">
-                            {translateExtensionLanguage(language)}
+                            {language.startsWith(CATEGORY_GROUP_PREFIX)
+                                ? language.slice(CATEGORY_GROUP_PREFIX.length)
+                                : translateExtensionLanguage(language)}
                         </Typography>
                     </StyledGroupHeader>
                 );

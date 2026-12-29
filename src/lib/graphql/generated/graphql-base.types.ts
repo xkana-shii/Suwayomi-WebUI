@@ -589,6 +589,12 @@ export type CreateRegistrationCodePayload = {
     expiresAt: Scalars['LongString']['output'];
 };
 
+export type CreateSourceCategoryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    name: Scalars['String']['input'];
+    sources: Array<Scalars['LongString']['input']>;
+};
+
 export enum DatabaseType {
     H2 = 'H2',
     Postgresql = 'POSTGRESQL',
@@ -742,6 +748,28 @@ export type DeleteMangaMetasPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
     mangas: Array<MangaType>;
     metas: Array<MangaMetaType>;
+};
+
+export type DeleteSavedSearchInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    id: Scalars['Int']['input'];
+};
+
+export type DeleteSavedSearchPayload = {
+    __typename?: 'DeleteSavedSearchPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    deleted: Scalars['Boolean']['output'];
+};
+
+export type DeleteSourceCategoryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    id: Scalars['Int']['input'];
+};
+
+export type DeleteSourceCategoryPayload = {
+    __typename?: 'DeleteSourceCategoryPayload';
+    categories: Array<SourceCategoryType>;
+    clientMutationId?: Maybe<Scalars['String']['output']>;
 };
 
 export type DeleteSourceMetaInput = {
@@ -1198,6 +1226,17 @@ export type Filter =
     | SortFilter
     | TextFilter
     | TriStateFilter;
+
+export type FilterChange = {
+    __typename?: 'FilterChange';
+    checkBoxState?: Maybe<Scalars['Boolean']['output']>;
+    groupChange?: Maybe<FilterChange>;
+    position: Scalars['Int']['output'];
+    selectState?: Maybe<Scalars['Int']['output']>;
+    sortState?: Maybe<SortSelection>;
+    textState?: Maybe<Scalars['String']['output']>;
+    triState?: Maybe<TriState>;
+};
 
 export type FilterChangeInput = {
     checkBoxState?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1877,6 +1916,7 @@ export type Mutation = {
     createRecoveryCode: CreateRecoveryCodePayload;
     /** Issues a one-time registration code. */
     createRegistrationCode: CreateRegistrationCodePayload;
+    createSourceCategory: SourceCategoryPayload;
     deleteCategory?: Maybe<DeleteCategoryPayload>;
     deleteCategoryMeta?: Maybe<DeleteCategoryMetaPayload>;
     deleteCategoryMetas?: Maybe<DeleteCategoryMetasPayload>;
@@ -1888,6 +1928,8 @@ export type Mutation = {
     deleteGlobalMetas?: Maybe<DeleteGlobalMetasPayload>;
     deleteMangaMeta?: Maybe<DeleteMangaMetaPayload>;
     deleteMangaMetas?: Maybe<DeleteMangaMetasPayload>;
+    deleteSavedSearch: DeleteSavedSearchPayload;
+    deleteSourceCategory: DeleteSourceCategoryPayload;
     deleteSourceMeta?: Maybe<DeleteSourceMetaPayload>;
     deleteSourceMetas?: Maybe<DeleteSourceMetasPayload>;
     dequeueChapterDownload?: Maybe<DequeueChapterDownloadPayload>;
@@ -1922,6 +1964,8 @@ export type Mutation = {
     removeExtensionStore?: Maybe<RemoveExtensionStorePayload>;
     reorderChapterDownload?: Maybe<ReorderChapterDownloadPayload>;
     reorderChapterDownloads?: Maybe<ReorderChapterDownloadPayload>;
+    reorderSavedSearches: ReorderSavedSearchesPayload;
+    reorderSourceCategories: DeleteSourceCategoryPayload;
     resetMangaMetadataToSource?: Maybe<ResetMangaMetadataToSourcePayload>;
     resetSettings: ResetSettingsPayload;
     resetUserSettings: ResetUserSettingsPayload;
@@ -1930,6 +1974,7 @@ export type Mutation = {
     restoreGoogleDriveCopy: RestoreGoogleDriveCopyPayload;
     /** Revokes an outstanding user code. */
     revokeUserCode: RevokeUserCodePayload;
+    saveSearch: SaveSearchPayload;
     searchMetadataProvider?: Maybe<SearchMetadataProviderPayload>;
     setCategoryMeta?: Maybe<SetCategoryMetaPayload>;
     setCategoryMetas?: Maybe<SetCategoryMetasPayload>;
@@ -1971,6 +2016,7 @@ export type Mutation = {
     updateMangaScanlatorSettings: UpdateMangaScanlatorSettingsPayload;
     updateMangas?: Maybe<UpdateMangasPayload>;
     updateMangasCategories?: Maybe<UpdateMangasCategoriesPayload>;
+    updateSourceCategory: SourceCategoryPayload;
     updateSourcePreference?: Maybe<UpdateSourcePreferencePayload>;
     updateStop: UpdateStopPayload;
     updateTrack: UpdateTrackPayload;
@@ -2040,6 +2086,10 @@ export type MutationCreateRegistrationCodeArgs = {
     input: CreateRegistrationCodeInput;
 };
 
+export type MutationCreateSourceCategoryArgs = {
+    input: CreateSourceCategoryInput;
+};
+
 export type MutationDeleteCategoryArgs = {
     input: DeleteCategoryInput;
 };
@@ -2082,6 +2132,14 @@ export type MutationDeleteMangaMetaArgs = {
 
 export type MutationDeleteMangaMetasArgs = {
     input: DeleteMangaMetasInput;
+};
+
+export type MutationDeleteSavedSearchArgs = {
+    input: DeleteSavedSearchInput;
+};
+
+export type MutationDeleteSourceCategoryArgs = {
+    input: DeleteSourceCategoryInput;
 };
 
 export type MutationDeleteSourceMetaArgs = {
@@ -2204,6 +2262,14 @@ export type MutationReorderChapterDownloadsArgs = {
     input: ReorderChapterDownloadsInput;
 };
 
+export type MutationReorderSavedSearchesArgs = {
+    input: ReorderSavedSearchesInput;
+};
+
+export type MutationReorderSourceCategoriesArgs = {
+    input: ReorderSourceCategoriesInput;
+};
+
 export type MutationResetMangaMetadataToSourceArgs = {
     input: ResetMangaMetadataToSourceInput;
 };
@@ -2226,6 +2292,10 @@ export type MutationRestoreGoogleDriveCopyArgs = {
 
 export type MutationRevokeUserCodeArgs = {
     input: RevokeUserCodeInput;
+};
+
+export type MutationSaveSearchArgs = {
+    input: SaveSearchInput;
 };
 
 export type MutationSearchMetadataProviderArgs = {
@@ -2390,6 +2460,10 @@ export type MutationUpdateMangasArgs = {
 
 export type MutationUpdateMangasCategoriesArgs = {
     input: UpdateMangasCategoriesInput;
+};
+
+export type MutationUpdateSourceCategoryArgs = {
+    input: UpdateSourceCategoryInput;
 };
 
 export type MutationUpdateSourcePreferenceArgs = {
@@ -2937,9 +3011,12 @@ export type Query = {
     meta: GlobalMetaType;
     metas: GlobalMetaNodeList;
     restoreStatus?: Maybe<BackupRestoreStatus>;
+    savedSearchFilters: Array<FilterChange>;
+    savedSearches: Array<SavedSearchType>;
     searchTracker: SearchTrackerPayload;
     settings: SettingsType;
     source: SourceType;
+    sourceCategories: Array<SourceCategoryType>;
     sources: SourceNodeList;
     trackRecord: TrackRecordType;
     trackRecords: TrackRecordNodeList;
@@ -3063,6 +3140,14 @@ export type QueryMetasArgs = {
 
 export type QueryRestoreStatusArgs = {
     id: Scalars['String']['input'];
+};
+
+export type QuerySavedSearchFiltersArgs = {
+    id: Scalars['Int']['input'];
+};
+
+export type QuerySavedSearchesArgs = {
+    source?: InputMaybe<Scalars['LongString']['input']>;
 };
 
 export type QuerySearchTrackerArgs = {
@@ -3227,6 +3312,23 @@ export type ReorderChapterDownloadsInput = {
     reorders: Array<ChapterDownloadReorderInput>;
 };
 
+export type ReorderSavedSearchesInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    ids: Array<Scalars['Int']['input']>;
+    source: Scalars['LongString']['input'];
+};
+
+export type ReorderSavedSearchesPayload = {
+    __typename?: 'ReorderSavedSearchesPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    searches: Array<SavedSearchType>;
+};
+
+export type ReorderSourceCategoriesInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    ids: Array<Scalars['Int']['input']>;
+};
+
 export type ResetMangaMetadataToSourceInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     id: Scalars['Int']['input'];
@@ -3290,6 +3392,29 @@ export type RevokeUserCodeInput = {
 export type RevokeUserCodePayload = {
     __typename?: 'RevokeUserCodePayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
+};
+
+export type SaveSearchInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    filters?: InputMaybe<Array<FilterChangeInput>>;
+    name: Scalars['String']['input'];
+    query?: InputMaybe<Scalars['String']['input']>;
+    source: Scalars['LongString']['input'];
+};
+
+export type SaveSearchPayload = {
+    __typename?: 'SaveSearchPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    search: SavedSearchType;
+};
+
+export type SavedSearchType = {
+    __typename?: 'SavedSearchType';
+    id: Scalars['Int']['output'];
+    name: Scalars['String']['output'];
+    order: Scalars['Int']['output'];
+    query?: Maybe<Scalars['String']['output']>;
+    source: Scalars['LongString']['output'];
 };
 
 export type ScanlatorRangeRuleInput = {
@@ -3916,6 +4041,20 @@ export type SortSelection = {
 export type SortSelectionInput = {
     ascending: Scalars['Boolean']['input'];
     index: Scalars['Int']['input'];
+};
+
+export type SourceCategoryPayload = {
+    __typename?: 'SourceCategoryPayload';
+    category?: Maybe<SourceCategoryType>;
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+};
+
+export type SourceCategoryType = {
+    __typename?: 'SourceCategoryType';
+    id: Scalars['Int']['output'];
+    name: Scalars['String']['output'];
+    order: Scalars['Int']['output'];
+    sources: Array<Scalars['LongString']['output']>;
 };
 
 export type SourceConditionInput = {
@@ -4751,6 +4890,13 @@ export type UpdateMangasPayload = {
     __typename?: 'UpdateMangasPayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
     mangas: Array<MangaType>;
+};
+
+export type UpdateSourceCategoryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    id: Scalars['Int']['input'];
+    name?: InputMaybe<Scalars['String']['input']>;
+    sources?: InputMaybe<Array<Scalars['LongString']['input']>>;
 };
 
 export type UpdateSourcePreferenceInput = {
