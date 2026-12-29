@@ -1475,6 +1475,7 @@ export type MutationKeySpecifier = (
     | 'removeExtensionStore'
     | 'reorderChapterDownload'
     | 'reorderChapterDownloads'
+    | 'reorderFeeds'
     | 'reorderSavedSearches'
     | 'reorderSourceCategories'
     | 'resetMangaMetadataToSource'
@@ -1599,6 +1600,7 @@ export type MutationFieldPolicy = {
     removeExtensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownloads?: FieldPolicy<any> | FieldReadFunction<any>;
+    reorderFeeds?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderSavedSearches?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderSourceCategories?: FieldPolicy<any> | FieldReadFunction<any>;
     resetMangaMetadataToSource?: FieldPolicy<any> | FieldReadFunction<any>;

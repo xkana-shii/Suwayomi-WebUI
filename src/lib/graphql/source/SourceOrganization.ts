@@ -156,3 +156,13 @@ export const DELETE_FEED = gql`
         }
     }
 `;
+
+export const REORDER_FEEDS = gql`
+    mutation REORDER_FEEDS($input: ReorderFeedsInput!) {
+        reorderFeeds(input: $input) {
+            feeds {
+                id
+            }
+        }
+    }
+`;

@@ -5052,6 +5052,15 @@ export type DeleteFeedMutation = {
     deleteFeed: { __typename: 'DeleteFeedPayload'; feeds: Array<{ __typename: 'FeedType'; id: number }> };
 };
 
+export type ReorderFeedsMutationVariables = Exact<{
+    input: Types.ReorderFeedsInput;
+}>;
+
+export type ReorderFeedsMutation = {
+    __typename: 'Mutation';
+    reorderFeeds: { __typename: 'DeleteFeedPayload'; feeds: Array<{ __typename: 'FeedType'; id: number }> };
+};
+
 export type GetSourceBrowseQueryVariables = Exact<{
     id: string;
 }>;

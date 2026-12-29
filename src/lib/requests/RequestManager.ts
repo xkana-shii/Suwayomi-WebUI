@@ -105,6 +105,8 @@ import type {
     GetSourcesListQuery,
     GetSourcesListQueryVariables,
     GetFeedsQuery,
+    ReorderFeedsMutation,
+    ReorderFeedsMutationVariables,
     GetFeedsQueryVariables,
     AddFeedMutation,
     AddFeedMutationVariables,
@@ -455,6 +457,7 @@ import {
     DELETE_FEED,
     DELETE_SAVED_SEARCH,
     GET_FEEDS,
+    REORDER_FEEDS,
     DELETE_SOURCE_CATEGORY,
     GET_SAVED_SEARCH_FILTERS,
     GET_SAVED_SEARCHES,
@@ -4499,6 +4502,18 @@ export class RequestManager {
             GQLMethod.MUTATION,
             ADD_FEED,
             { input },
+            options,
+        );
+    }
+
+    public reorderFeeds(
+        ids: number[],
+        options?: MutationOptions<ReorderFeedsMutation, ReorderFeedsMutationVariables>,
+    ): AbortableApolloMutationResponse<ReorderFeedsMutation> {
+        return this.doRequest<ReorderFeedsMutation, ReorderFeedsMutationVariables>(
+            GQLMethod.MUTATION,
+            REORDER_FEEDS,
+            { input: { ids } },
             options,
         );
     }

@@ -19,6 +19,8 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import AddIcon from '@mui/icons-material/Add';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { Link } from 'react-router-dom';
 import { useLingui } from '@lingui/react/macro';
@@ -42,12 +44,15 @@ const FeedRow = ({
     searchName,
     query,
     onDelete,
+    onMove,
 }: {
     feed: FeedItem;
     sourceName: string;
     searchName?: string;
     query?: string | null;
     onDelete: () => void;
+    /** moves the feed one place up (-1) or down (1); null when it can't go that way */
+    onMove: { up: (() => void) | null; down: (() => void) | null };
 }) => {
     const { t } = useLingui();
     const [filters, setFilters] = useState<FilterChangeInput[] | undefined>(feed.savedSearchId ? undefined : []);
@@ -89,9 +94,17 @@ const FeedRow = ({
                     {sourceName}
                     {searchName ? ` · ${searchName}` : ` · ${t`Latest`}`}
                 </Typography>
-                <IconButton aria-label={t`Remove`} onClick={onDelete}>
-                    <DeleteIcon />
-                </IconButton>
+                <Box>
+                    <IconButton aria-label={t`Move up`} disabled={!onMove.up} onClick={() => onMove.up?.()}>
+                        <ArrowUpwardIcon />
+                    </IconButton>
+                    <IconButton aria-label={t`Move down`} disabled={!onMove.down} onClick={() => onMove.down?.()}>
+                        <ArrowDownwardIcon />
+                    </IconButton>
+                    <IconButton aria-label={t`Remove`} onClick={onDelete}>
+                        <DeleteIcon />
+                    </IconButton>
+                </Box>
             </Stack>
             {error ? (
                 <Typography color="error" variant="body2">
@@ -192,6 +205,15 @@ export const Feed = () => {
             .response.then(() => refetch())
             .catch((e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e)));
 
+    const move = (index: number, by: number) => {
+        const ids = feeds.map((feed) => feed.id);
+        [ids[index], ids[index + by]] = [ids[index + by], ids[index]];
+        requestManager
+            .reorderFeeds(ids)
+            .response.then(() => refetch())
+            .catch((e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e)));
+    };
+
     if (loading) {
         return <LoadingPlaceholder />;
     }
@@ -204,7 +226,7 @@ export const Feed = () => {
                 </Button>
             </Stack>
             {!feeds.length && <EmptyViewAbsoluteCentered message={t`No feeds yet`} />}
-            {feeds.map((feed) => {
+            {feeds.map((feed, index) => {
                 const search = searches.find((item) => item.id === feed.savedSearchId);
                 return (
                     <FeedRow
@@ -214,6 +236,10 @@ export const Feed = () => {
                         searchName={search?.name}
                         query={search?.query}
                         onDelete={() => remove(feed.id)}
+                        onMove={{
+                            up: index > 0 ? () => move(index, -1) : null,
+                            down: index < feeds.length - 1 ? () => move(index, 1) : null,
+                        }}
                     />
                 );
             })}

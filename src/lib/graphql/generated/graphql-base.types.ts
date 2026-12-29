@@ -2010,6 +2010,7 @@ export type Mutation = {
     removeExtensionStore?: Maybe<RemoveExtensionStorePayload>;
     reorderChapterDownload?: Maybe<ReorderChapterDownloadPayload>;
     reorderChapterDownloads?: Maybe<ReorderChapterDownloadPayload>;
+    reorderFeeds: DeleteFeedPayload;
     reorderSavedSearches: ReorderSavedSearchesPayload;
     reorderSourceCategories: DeleteSourceCategoryPayload;
     resetMangaMetadataToSource?: Maybe<ResetMangaMetadataToSourcePayload>;
@@ -2318,6 +2319,10 @@ export type MutationReorderChapterDownloadArgs = {
 
 export type MutationReorderChapterDownloadsArgs = {
     input: ReorderChapterDownloadsInput;
+};
+
+export type MutationReorderFeedsArgs = {
+    input: ReorderFeedsInput;
 };
 
 export type MutationReorderSavedSearchesArgs = {
@@ -3369,6 +3374,11 @@ export type ReorderChapterDownloadPayload = {
 export type ReorderChapterDownloadsInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     reorders: Array<ChapterDownloadReorderInput>;
+};
+
+export type ReorderFeedsInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    ids: Array<Scalars['Int']['input']>;
 };
 
 export type ReorderSavedSearchesInput = {

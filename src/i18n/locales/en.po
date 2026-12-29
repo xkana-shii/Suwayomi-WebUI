@@ -3316,6 +3316,7 @@ msgstr "Move {scanlator} down"
 msgid "Move {scanlator} up"
 msgstr "Move {scanlator} up"
 
+#: src/features/browse/feed/Feed.tsx
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Move down"
 msgstr "Move down"
@@ -3336,6 +3337,7 @@ msgstr "Move to bottom"
 msgid "Move to top"
 msgstr "Move to top"
 
+#: src/features/browse/feed/Feed.tsx
 #: src/features/chapter/components/ScanlatorSettingsDialog.tsx
 msgid "Move up"
 msgstr "Move up"
